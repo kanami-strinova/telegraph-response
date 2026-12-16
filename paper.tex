@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{123C50}
+\definecolor{blue}{HTML}{036B72}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Cumulant separation and exact response classes for binary controls under telegraph noise}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\join}{\mathbin{\Vert}}
+\newcommand{\st}{^{*}}
+\newcommand{\word}{\mathtt}
+\newcommand{\K}{\mathcal K}
+\newcommand{\head}[1]{\section{\color{navy}#1}}
+\begin{document}
+\begin{center}
+{\small\color{blue}\textsc{Research note}\quad / \quad 17 December 2026 \quad / \quad v1}\\[10pt]
+{\LARGE\bfseries\color{navy} Cumulant separation and exact response classes\\[3pt]
+for binary controls under telegraph noise}
+\end{center}
+
+\begin{abstract}
+We consider sums of a stationary symmetric two-state Markov chain weighted by a binary word. A substitution on pairs of words increases the first unequal cumulant order by exactly two, when cumulants are regarded as polynomials in the chain correlation. Thus no truncation uniform in word length detects equality of the full response. We give two balanced words of length 54 whose second and fourth cumulants agree identically and whose sixth cumulants differ at every nondegenerate nonzero correlation. For exact equality we give a classification by reciprocal factors of a bivariate integer polynomial. The main point of the classification is a closure property. Every such factor choice admits a binary realization, which can be read off at a single specialization.
+\end{abstract}
+
+\head{Model and scope}
+Let $X_1$ be a uniform sign and $X_{j+1}=\epsilon_j X_j$, where the $\epsilon_j$ are independent signs, independent of $X_1$, with $\E\epsilon_j=r\in[-1,1]$. For $s\in\{\pm1\}^n$, $n\geq1$, write
+\[
+ Y_s=\sum_{j=1}^n s_jX_j,\qquad W_s(g,r)=\E e^{igY_s},\qquad
+ \log W_s(g,r)=\sum_{m\geq1}\frac{(ig)^m}{m!}\kappa_m(s;r)
+\]
+near $g=0$. We compare equal-length words. Equality of responses means equality for every $g,r$. Equality of cumulants of a given order means identity in $r$ unless a value is specified. All odd cumulants vanish by sign symmetry. A discrete slot contributes one sample. An integrated continuous-time phase would require a separate model.
+
+Write $C_s(d)=\sum_{j=1}^{n-d}s_js_{j+d}$. Then
+\[
+ \kappa_2(s;r)=n+2\sum_{d=1}^{n-1} C_s(d)r^d .
+\]
+Thus agreement through order two is precisely aperiodic autocorrelation equality. The same controls give identical characteristic functions for every centered stationary Gaussian input, by the covariance formula. A nonzero mean requires matched signed sums for equality of the phases.
+
+\textbf{Two questions.} How long can two distinct responses agree in the expansion at $g=0$? Which other binary words have exactly the same response as a given one? Sections 2--4 treat the first question. Sections 5--6 answer the second. We distinguish a nonzero polynomial from a function nonzero at each point of a specified interval. The distinction is substantive even for a 72-slot example.
+
+\newpage
+\head{A polynomial encoding}
+Put $z=y^2$ and define
+\[
+ F_s(r,z)=\E\prod_{j=1}^{n}(1+y s_jX_j),\qquad
+ W_s(g,r)=\cos^n(g) F_s(r,-\tan^2g).
+\]
+The last identity extends by continuity when $\cos g=0$. For $i_1<\cdots<i_{2k}$ the expectation of the product of the corresponding $X$'s is
+$r^{\sum_{j=1}^k(i_{2j}-i_{2j-1})}$, by cancellation of independent signs. Hence $F_s\in\Z[r,z]$, with $r$-degree at most $n-1$ and $z$-degree at most $\lfloor n/2\rfloor$. Both $F_s(0,z)$ and $F_s(r,0)$ equal 1. Equality of $W$ for every $g,r$ is equivalent to identity of $F$ since the substitution covers open intervals in both variables.
+
+Use $\Delta$ for first word minus second word. If $\Delta F=z^kD(r)+O(z^{k+1})$, $D\ne0$, then
+\begin{equation}\label{eq:order}
+ \Delta W=(-1)^k g^{2k}D(r)+O(g^{2k+2}),\qquad
+ \Delta\kappa_{2k}=(2k)!\,D(r).
+\end{equation}
+Indeed the first difference persists on taking the logarithm since $W(0,r)=1$. This also proves that at fixed $n$, cumulants through order $2\lfloor n/2\rfloor$ suffice.
+
+For a single sign $\sigma$ and a word $s$, define
+\[
+ M(\sigma)=\begin{pmatrix}1&\sigma y\\ r\sigma y&r\end{pmatrix},\qquad
+ M_s=M(s_1)\cdots M(s_n)=\begin{pmatrix}a_s&b_s\\c_s&d_s\end{pmatrix}.
+\]
+The paths starting and ending in state 1 in this product switch at the selected times in the moment expansion. Thus $a_s=F_s$. Set $G_s=c_s/(ry)$ and $S_s(r)=\sum_{j=1}^n s_j r^{j-1}$. With $(F_\varnothing,G_\varnothing)=(1,0)$ the first column gives
+\begin{equation}\label{eq:forward}
+ F_{\sigma t}=F_t+\sigma rzG_t,\qquad G_{\sigma t}=\sigma F_t+rG_t.
+\end{equation}
+In particular $G_s(r,0)=S_s(r)$. In $G_s$, the coefficients of $r^0$ and $r^{n-1}$ are $s_1$ and $s_n$, and $\deg_rG_s=n-1$.
+
+Write $P^*(r,z)=P(1/r,z)$ and $P^R=r^{\deg_r P}P^*$ for nonzero polynomials. Work in the Laurent ring before specializing $r$. Let $K$ exchange the two coordinates and let $D_0=\operatorname{diag}(1,r)$. The identities
+$KM_s(r)K=r^n M_s(1/r)$ and $M_{s^\rev}=D_0M_s^{\mathsf T}D_0^{-1}$ follow slot by slot. Thus
+\begin{equation}\label{eq:matrix}
+ d_s=r^n F_s^*,\quad b_s=yG_s^R,\quad G_{s^\rev}=G_s^R,\quad
+ \det M_s=\delta_n:=r^n(1-z)^n .
+\end{equation}
+The determinant, divided by $r^n$, gives the key norm identity
+\begin{equation}\label{eq:norm}
+ F_sF_s^* - zG_sG_s^*=(1-z)^n .
+\end{equation}
+
+\newpage
+\head{Separation at an arbitrarily late even order}
+Write $\join$ for concatenation and let $h=(+,+,-)$. For a sign word $u$, $u\otimes T$ concatenates the blocks $u_jT$. Define
+\[
+ L(T)=T\join T\join(-T),\qquad R(T)=(-T)\join T\join T,\qquad E_T=d_T^2-a_T^2.
+\]
+These substitutions use $h$ and $h^\rev$, respectively. With $Z=\operatorname{diag}(1,-1)$, $M_{-T}=ZM_TZ$. Multiplying $M_T^2 ZM_TZ$ and, separately, $ZM_TZ M_T^2$ gives the same diagonal entries and
+\begin{align}
+ (b_{L(T)},c_{L(T)})&=(b_T(\delta_n+E_T),\,c_T(\delta_n-E_T)),\nonumber\\
+ (b_{R(T)},c_{R(T)})&=(b_T(\delta_n-E_T),\,c_T(\delta_n+E_T)),\label{eq:block}
+\end{align}
+where $|T|=n$. For instance the multiplier of $b_T$ in the first line is $-a_T^2-b_Tc_T+a_Td_T+d_T^2$.
+
+\begin{theorem}[Order raising]\label{th:raise}
+Suppose $U,V$ have length $n$ and $F_U-F_V=z^kD(r)+O(z^{k+1})$ with $D\ne0$. Form
+\[
+ A=L(U)\join L(V),\qquad B=R(U)\join R(V).
+\]
+Then $F_A-F_B$ has first nonzero coefficient in degree $k+1$ in $z$. It equals
+\begin{equation}\label{eq:raise}
+ 4r^{n+1} S_{U^\rev}(r)S_V(r)
+ \big[r^{2n}D(1/r)-D(r)\big].
+\end{equation}
+\end{theorem}
+\begin{proof}
+The diagonal contributions cancel in the upper left entry. Equation \eqref{eq:block} gives the exact identity $F_A-F_B=2\delta_n b_U c_V(E_U-E_V)$. By \eqref{eq:matrix},
+\begin{align*}
+ b_U c_V &=rz S_{U^\rev}(r)S_V(r)+O(z^2),\\
+ E_U-E_V&=2z^k\big[r^{2n}D(1/r)-D(r)\big]+O(z^{k+1}).
+\end{align*}
+The powers in $D$ lie between 1 and $n-1$, while those in its shifted reciprocal are at least $n+1$. Thus the bracket is nonzero. The other factors in \eqref{eq:raise} are nonzero polynomials.
+\end{proof}
+\begin{corollary}\label{cor:main}
+For every $k\ge1$ there is a pair of length $2\cdot6^{k-1}$ first differing at cumulant order $2k$ as polynomials in $r$. No fixed finite truncation suffices over all lengths.
+\end{corollary}
+\begin{proof}
+Start at $U=(+,+),\,V=(+,-)$, for which $F_U-F_V=2rz$, and iterate Theorem \ref{th:raise}. Apply \eqref{eq:order}.
+\end{proof}
+
+\newpage
+\head{Pointwise limits and a balanced counterexample}
+\textbf{A failed strengthening.} Theorem \ref{th:raise} guarantees its order at all but finitely many $r$ for each step. In the second step of the corollary, the word $V$ of length 12 has
+\[
+ S_V(r)=(-1+r^2+r^4)\big(1+r+r^6(1-r)\big).
+\]
+At $r_0=\sqrt{(\sqrt5-1)/2}$ the predicted sixth-order coefficient vanishes. In fact this particular pair of length 72 first differs in order ten at $r_0$. For an exact check, reduce the coefficients of $\Delta F$ modulo $r^4+r^2-1$. Degrees 1 through 4 in $z$ give zero, and degree 5 gives
+\[
+ 189923328r^3-50126848r^2-117379072r+30980096.
+\]
+The quartic is irreducible over $\mathbb Q$. It has no rational root, and a factorization into monic quadratics would have opposite linear coefficients and either equal constant terms or both linear coefficients zero, both impossible. These remainders are reproducible with \texttt{exceptional.py}.
+
+\begin{theorem}[A uniform sixth-order example]\label{th:54}
+Let $U=(+,+)$, $V=(+,-)$ and $t\in\{h,h^\rev\}$. Define
+\[
+ X_t=h\otimes t\otimes U,\qquad Y_t=h\otimes t\otimes V,\qquad
+ T_t=X_t\join Y_t\join(-X_t).
+\]
+The two words $A=T_h$ and $B=T_{h^\rev}$ are balanced, each of length 54. Their second and fourth cumulants agree for all $r$. Their sixth-cumulant difference divided by $720$ equals
+\begin{equation}\label{eq:54}
+ 64r^{11}(1-r^2)^3(r^4-r^2+1)(3r^4+5r^2+3).
+\end{equation}
+This is nonzero for every $0<|r|<1$.
+\end{theorem}
+\begin{proof}
+Balance follows from the outer opposite blocks and the zero sum of $V$. Put $P=L(U), Q=L(V), X=L(P), Y=L(Q)$. For any two blocks,
+\[
+ F_{X\join Y\join(-X)}
+ =a_X^2 a_Y-b_X c_X d_Y+a_X(b_Xc_Y-c_Xb_Y).
+\]
+Replacing the inner $L$ by $R$ preserves the first two terms by \eqref{eq:block}. Using $b_Uc_V=-c_Ub_V=rz(1-r^2)$, the difference of the last terms factors as
+\[
+ \Delta F=4rz(1-r^2)\delta_2\delta_6 a_X(E_U-E_V)(E_P-E_Q).
+\]
+Both $E$ differences vanish at $z=0$. By \eqref{eq:matrix}, their coefficients of $z$ are $-4r(1-r^2)$ and $-4r(1-r^2)(r^4-r^2+1)(3r^4+5r^2+3)$, respectively. The latter follows from $[z](F_P-F_Q)=6r-2r^3-2r^5$. Since $a_X(r,0)=1$, \eqref{eq:order} gives \eqref{eq:54}. Finally $r^4-r^2+1=(r^2-1/2)^2+3/4$.
+\end{proof}
+
+\newpage
+\head{Reciprocity and the binary realization problem}
+Factor $G_s$ in $\Z[r,z]$. Its two extreme coefficients in $r$ are units, so the same holds for each factor. A \emph{flip} replaces an irreducible factor $P$ by $P^R$, leaving $z$ unchanged. Treat repeated copies separately. Normalize the product $J$ by a global sign so that $J(0,z)=1$.
+
+\begin{theorem}[Binary realization and classification]\label{th:class}
+Every such $J$ is realized by a unique sign word $t$ with $F_t=F_s$ and $G_t=J$. Its entries are
+\[
+ t_j=[r^{j-1}]J(r,0),\qquad 1\le j\le n .
+\]
+All words having the full response of $s$ arise this way up to global sign.
+\end{theorem}
+
+\textbf{Reduction to factors.}
+By \eqref{eq:norm}, $F_t=F_s$ gives $G_tG_t^*=G_sG_s^*$. Conversely, if $F_t-F_s$ first differs at $z^k$ with coefficient $D$, the difference of the two $FF^*$ at that order is $D+D^*$. The powers are strictly positive in $D$ and strictly negative in $D^*$, so equality of the $GG^*$ rules this out.
+
+Multiplying the $GG^*$ equality by $r^{n-1}$ gives an equality of polynomial products $G G^R$. Reversal preserves irreducibility up to a unit because all factors are prime to $r$. Unique factorization therefore gives precisely the stated candidates. This is standard spectral factorization, as in \cite[Thm.~1.1]{krw}. One can identify $\mathbb Q(z)$ with a real subfield by taking $z$ transcendental and use Gauss's lemma. The substantive issue is whether every candidate is realized.
+
+Even binary coefficients at $z=0$ require justification. Ordinary one-variable flips can leave the alphabet. For example, let $p=1+r-r^3$ and $q=1+r^2-r^3$. Then $pq=1+r+r^2-r^3-r^4-r^5+r^6$, whereas $p^Rq=-1+2r^3+r^4-r^6$.
+
+\begin{lemma}\label{lem:parity}
+Every candidate satisfies $J\equiv G_s\bmod 2$. All $n$ coefficients of $J(r,0)$ are signs.
+\end{lemma}
+\begin{proof}
+Modulo 2 all slot matrices coincide. Let $\lambda,\mu$ be their formal eigenvalues, with $\lambda+\mu=1+r$ and $\lambda\mu=r(1+z)$. Cayley--Hamilton gives $G_s=(\lambda^n-\mu^n)/(\lambda-\mu)$ in characteristic two. Write $n=2^a m$ with $m$ odd. Pairing nontrivial $m$th roots of unity with their inverses gives, over $\overline{\mathbb F}_2$,
+\[
+ (1+r)^{2^a-1}
+ \prod_{\{\zeta,\zeta^{-1}\}}
+ \big((1+r)^2+(\zeta+\zeta^{-1})r(1+z)\big)^{2^a}.
+\]
+Each factor is reciprocal in $r$. Each quadratic in $r$ is irreducible as a bivariate polynomial since it is linear in $z$ with coprime coefficients, using $\zeta+\zeta^{-1}\ne0$. Thus every divisor obtained by reducing an integer factor is reciprocal, with degree preserved by the unit extreme coefficients. Flips preserve the reduction. At $z=0$ all coefficients are therefore odd. Their squared sum is $[r^0]JJ^*|_{z=0}=n$, forcing each to be $\pm1$.
+\end{proof}
+
+\newpage
+\head{Proof of binary realization}
+\begin{proof}[Proof of Theorem \ref{th:class}, continued]
+Start with $(F,G)=(F_s,J)$ and remaining length $\ell=n$. Maintain the following properties through successive removals of the first sign.
+\begin{enumerate}
+\item The pair consists of integer polynomials of $r$-degree at most $\ell-1$ satisfying $FF^*-zGG^*=(1-z)^\ell$. We have $F(0,z)=1$, $F(r,0)=1$ and $G(r,0)$ has $\ell$ sign coefficients.
+\item In each polynomial every monomial $r^i z^j$ satisfies $j\le i$.
+\item For each real $0<z<1$, $F$ is zero-free on the closed complex disk $|r|\le1$.
+\end{enumerate}
+The first property follows initially from Lemma \ref{lem:parity} and \eqref{eq:norm}. For the second, \eqref{eq:forward} proves the bound for $F_s,G_s$ and also for $G_s^R=G_{s^\rev}$. The maximum weight $j-i$ is additive under products since the leading weighted parts multiply in an integral domain. Every factor has weight at least zero by its constant term. Apply this argument separately to $G_s$ and $G_s^R$ to obtain the bound for each possible orientation, hence for $J$.
+
+For the third property take $a=\sqrt z\in(0,1)$ and $f=aG/F$. For the original word, prepending a sign sends $F$ to $F(1+\sigma ar f)$ and $f$ to $(\sigma a+r f)/(1+\sigma ar f)$. The latter maps $|rf|<1$ into the unit disk. Starting at $(1,0)$ proves zero-freeness for the original $F_s$, which the flips leave fixed. For any current pair, the norm identity gives $|f|<1$ on $|r|=1$ since $z$ is real, and hence in the disk by the maximum principle. Positive $z$ here is an auxiliary polynomial specialization.
+
+Now $\sigma=G(0,z)$ is constant by property 2 and is a sign by property 1. Apply Schwarz's lemma to $(f-\sigma a)/(1-\sigma af)$ to get
+\[
+ |f(r)-\sigma a|\le |r|\,|1-\sigma af(r)|,\qquad
+ |f(r)-\sigma|\le\frac{1+|r|}{1-|r|}(1-a).
+\]
+For fixed $|r|<1$, pass to the limit $a\uparrow1$ in $aG=fF$ to obtain $G(r,1)=\sigma F(r,1)$ as a polynomial identity. This avoids any division at $z=1$. For $\ell>1$ set
+\[
+ F_-=\frac{F-\sigma zG}{1-z},\qquad
+ G_-=\frac{G-\sigma F}{r(1-z)} .
+\]
+Both quotients are integral polynomials. The coefficient of $r^{\ell-1}$ in the norm identity gives $[r^{\ell-1}]F=\sigma z[r^{\ell-1}]G$. Thus both degree bounds drop. Substitution reduces the norm exponent by one. At $z=0$ the new $G$ drops precisely the first sign, and $F_-(0,z)=F_-(r,0)=1$. For both numerators, after removing $r$ in the second quotient, the $r^i$ coefficient has $z$-degree at most $i+1$. Division by $1-z$ restores property 2. Finally $F_-=F(1-\sigma af)/(1-z)$ preserves property 3. At $\ell=1$ the pair is $(1,\sigma)$. Reversing the steps using \eqref{eq:forward} proves realization and uniqueness.
+\end{proof}
+
+\newpage
+\head{Counting, prior work and reproducibility}
+\textbf{Counting.}
+Group non-self-reciprocal irreducibles into unordered reciprocal pairs up to units. Let $m_j$ be the total multiplicity of a pair in $G_s$. Up to global sign there are $\prod_j(m_j+1)$ words. Further quotienting by reversal takes the ceiling of half this number. Indeed reversal exchanges the two counts in each pair, with one fixed allocation exactly when every $m_j$ is even. This is the count of \cite{krw} applied to the admissible factors. Theorem \ref{th:class} shows there is no further loss to binary realizability.
+
+\textbf{Relation to other reconstructions.}
+Acharya et al.\ \cite[Thm.~12 and Cor.~31 in the linked manuscript]{ach} established automatic realization for a different polynomial encoding substring compositions. Their interleaving includes the edge-word construction of Theorem \ref{th:raise} when the input edge words have the same composition. Recording sign changes as bits, the edge word of $L(T)$ comprises three copies of the edge word of $T$ separated by two bits determined by $T_1T_n$ and the transitions of $h$. Reversing $h$ reverses the separators. The join between $U$ and $V$ blocks is unchanged. This does not give the nonvanishing coefficient \eqref{eq:raise}.
+
+Decode the two 23-bit examples following Corollary 31 in \cite{ach} as sign changes, starting with $+$. They have equal substring compositions but $[r^7 z^2]\Delta F=8$. Conversely, the two words of Theorem \ref{th:54} have 13 and 12 edge windows of length 9 containing exactly two changes. Thus edge equicomposability and matching through fourth order are incomparable. Whether full response equality implies edge equicomposability is left open.
+
+Root flips and inverse pulse synthesis occur in RF design \cite{slr}. Schur-type inversion for fixed parameter values is familiar in nonlinear Fourier analysis \cite{tt}. The restriction in Theorem \ref{th:class} is realization by one sign word simultaneously in both variables. For noise sensing, telegraph trispectrum reconstruction \cite{ramon} and higher-cumulant cancellation using multiple settings \cite{curtis} are established. Here the substitution uses two full-length binary words at each step and depends on the Markov moment law. It does not separate arbitrary higher-order spectra.
+
+\textbf{Checks and limitations.}
+Independent path counts check the 54-slot pair and raw moments check the hierarchy through length 432. Enumeration through length 27 finds 1,001 nontrivial autocorrelation pairs modulo sign and reversal. The 563 matching through fourth order all agree fully. The first counterexample length is therefore between 28 and 54 inclusive, subject to the finite computation. No optimal length or experimental sensitivity is claimed. This AI-assisted research draft has not undergone external peer review.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{krw} D.~J. Katz, A. Rahman and M.~J. Ward. \href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}.
+\bibitem{ach} J. Acharya et al. \href{https://people.csail.mit.edu/jayadev/papers/str_rcn_sidma.pdf}{String reconstruction from substring compositions}. \href{https://doi.org/10.1137/140962486}{SIAM J. Discrete Math. (2015)}.
+\bibitem{slr} A. Sharma et al. \href{https://doi.org/10.1002/mrm.25629}{Root-flipped multiband refocusing pulses}.
+\bibitem{tt} T. Tao and C. Thiele. \href{https://arxiv.org/abs/1201.5129}{Nonlinear Fourier analysis}. arXiv:1201.5129.
+\bibitem{ramon} G. Ramon. \href{https://doi.org/10.1103/PhysRevB.100.161302}{Trispectrum reconstruction of non-Gaussian noise}. Phys. Rev. B (2019).
+\bibitem{curtis} J.~B. Curtis, A. Yacoby and E. Demler. \href{https://arxiv.org/html/2505.03877v3\#A2}{Non-Gaussian noise magnetometry using local spin qubits}, Appendix B.
+\end{thebibliography}}
+\end{document}
