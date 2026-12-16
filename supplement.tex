@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=23mm,bottom=24mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{123C50}
+\definecolor{blue}{HTML}{036B72}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdftitle={Pointwise cumulant separation and affine response classes}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\join}{\mathbin{\Vert}}
+\newcommand{\note}{\href{https://github.com/kanami-strinova/telegraph-response/blob/0fab17b953031de17dfe1af82af567e7541cf94e/paper.pdf}{original note}}
+\begin{document}
+\begin{center}
+{\small\color{blue}\textsc{Supplement to the telegraph control note}\quad / \quad 17 December 2026}\\[7pt]
+{\LARGE\bfseries\color{navy} Pointwise cumulant separation\\[2pt] and affine response classes}
+\end{center}
+We use the discrete stationary symmetric sign chain of the \note, with nearest-neighbor correlation $r$. Write $F_s(r,y^2)=\mathbb{E}\prod_i(1+y s_iX_i)$ and $S_s(r)=\sum_i s_i r^{i-1}$. Set $z=y^2$, $P^*=P(1/r,z)$ and $P^R=r^{\deg_r P}P^*$. The reciprocal leaves $z$ fixed.
+
+\section*{\color{navy}1\quad A single pair for all interior nonzero correlations}
+\begin{theorem}
+For every $k\ge1$, two balanced sign words of length $4\cdot6^{k-1}$ agree in every cumulant of order below $2k$ for every $r$. Their cumulants of order $2k$ differ at \emph{every} $0<|r|<1$. In particular no finite cutoff works over unbounded lengths even at a single fixed such $r$.
+\end{theorem}
+\textbf{Construction.} Start from $U=(-,+,-,+)$ and $V=(+,-,-,+)$. Return this pair if $k=1$. Let $L(T)=T\join T\join(-T)$ and $R(T)=(-T)\join T\join T$, with $\join$ denoting concatenation. Apply
+\[
+ \Phi(U,V)=\big(L(U)\join L(V),\ R(U)\join R(V)\big)
+\]
+$k-2$ times for $k\ge2$. Then output $\Phi(U^\rev,V^\rev)$. Only the last step reverses the inputs. Each step preserves balance and multiplies length by six.
+
+\begin{proof}
+For the current length $n$ let $z^jD$ be the first unequal term of $F_U-F_V$ as a polynomial in $z$. Put
+\[
+ K=D-r^{2n}D^*,\qquad H=S_{U^\rev}S_V,\qquad C=S_U+r^{3n}S_V.
+\]
+A prime denotes the next ordinary step. By Theorem 1 of the \note, the degree of the first difference increases by one, with
+\[
+ D'=-4r^{n+1}HK,\qquad K'=-4r^{n+1}K(H+r^{6n}H^R).
+\]
+The second identity uses $K^*=-r^{-2n}K$, $\deg H=2n-2$ and the new length $6n$. The output step instead gives $-4r^{n+1}H^RK$ since reversing both inputs preserves each $F$.
+
+Fix $0<|r|<1$. At the seed,
+\begin{align*}
+ D_0&=-2r(1-r)^2,\qquad K_0=D_0(1-r^4)\ne0,\\
+ H_0&=(1-r)^3(1+r)(1+r^2)=-H_0^R>0,\\
+ C_0&=-(1-r)[1+r^2-r^{12}(1-r^2)]<0,\\
+ C_0^R&=(1-r)[1-r^2+r^{12}(1+r^2)]>0 .
+\end{align*}
+In particular the initial bracket in $K'$ is $H_0(1-r^{24})>0$.
+
+\newpage
+At every ordinary step $x=r^n\in(0,1)$ since $n$ is even. Write $p(x)=1+x-x^2$ and $q(x)=-1+x+x^2$. Direct concatenation yields
+\[
+ S_{U'}=p(x)C,\quad S_{V'}=q(x)C,\quad C'=C\,[p(x)+x^{18}q(x)] .
+\]
+The bracket is self-reciprocal of degree 20 in $x$, and positive since $p(x)>1$ and $q(x)>-1$. Hence $C<0<C^R$ persists. As $p$ and $q$ are reciprocals, we obtain
+\[
+ H'=q(x)^2 C C^R\le0,\qquad (H')^R=p(x)^2 C C^R<0 .
+\]
+Thus every subsequent bracket in the recursion for $K$ is strictly negative. It follows that $K$ and $H^R$ never vanish, even where $H$ does. The final coefficient is nonzero. Multiplying it by $(2k)!$ gives the first cumulant difference by equation (1) of the \note.
+\end{proof}
+
+\section*{\color{navy}2\quad Independent sign changes within a response class}
+Use $G_\varnothing=0$, $G_{\sigma t}=\sigma F_t+rG_t$ for $\sigma=\pm1$. Fix $s_1=+1$. Factor $G_s$ in $\mathbb Z[r,z]$ and normalize every factor to have constant coefficient 1 in $r$. Its leading coefficient in $r$ is a unit, so its reversal can be normalized in the same way.
+
+\begin{theorem}
+Each non-self-reciprocal pair of irreducibles present in $G_s$ has total multiplicity one. If there are $d$ such pairs, the words with first sign positive and $F_t=F_s$ form an affine $d$-dimensional subspace over $\mathbb F_2$ under the encoding $t_i\mapsto(1-t_i)/2$. Their number is $2^d$, or $2^{\max(d-1,0)}$ up to reversal.
+\end{theorem}
+\begin{proof}
+Write $G_s=\prod_i P_i$ with copies indexed separately. By the parity argument in Lemma 1 of the \note, each normalized reversal is $P_i+2B_i$ for some integer polynomial $B_i$. For a subset $I$ of flips the normalized candidate satisfies
+\[
+ J_I\equiv G_s+2\sum_{i\in I} B_i\prod_{j\ne i}P_j\pmod4 .
+\]
+By Theorem 3 of the \note, $J_I$ is the actual $G$ of a word, read from the signs of $J_I(r,0)$. Modulo 4 determines each sign. Its change bit is the corresponding coefficient of $(J_I-G_s)/2$ at $z=0$ modulo 2. The displayed formula makes this mask linear in the flip bits.
+
+If a non-self-reciprocal pair had two copies in total, choose a realized starting word with both copies in the same orientation. Flipping both would give zero change mask, hence the same word, yet a different $G$ by unique factorization. This is impossible. For the remaining $d$ choices, distinct subsets give distinct products and hence distinct words. The linear map therefore has rank $d$. Normalized word reversal complements all $d$ bits, proving the count.
+\end{proof}
+
+{\small\textbf{Scope and checks.} Reciprocal allocations are classical (\href{https://arxiv.org/abs/2308.07467}{Katz, Rahman and Ward}). For the different invariant of substring compositions, see \href{https://doi.org/10.1137/140962486}{Acharya et al.} on power-of-two classes and \href{https://doi.org/10.5281/zenodo.25112025}{Fathi's preprint} on prefix signs and independent reversals. The script \texttt{uniform.py} checks all raw moment coefficients through the target order for $k=1,\ldots,4$ and affine closure through length 12. No optimal length or lower bound on signal strength is asserted. This AI-assisted draft has not undergone external peer review.}
+\end{document}
