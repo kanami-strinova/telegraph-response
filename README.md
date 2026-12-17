@@ -1,6 +1,8 @@
 # Cumulant separation and exact response classes for binary controls under telegraph noise
 
-**kanami-strinova** · Nine English preprints and a research note · 17 December 2026
+**kanami-strinova** · Ten English preprints and a research note · 17 December 2026
+
+**[Binary autocorrelation classes at deficit one and a rank test for tensor decomposition (PDF, 9 pages)](deficit.pdf)** · [LaTeX source](deficit.tex) · [Verification](#deficit-one-checks)
 
 **[Simultaneous reversals and three-row descent for telegraph responses (PDF, 11 pages)](stack.pdf)** · [LaTeX source](stack.tex) · [Verification](#three-row-checks)
 
@@ -27,6 +29,18 @@ For a stationary symmetric two-state Markov chain with nearest-neighbor correlat
 $$W_s(g,r)=\mathbb E\exp\left(ig\sum_{j=1}^n s_j X_j\right).$$
 
 How many cumulants are needed to distinguish two responses? Which words have identical responses for **all** couplings and correlations?
+
+## Exact classification at deficit one
+
+[Theorems 1 and 2](deficit.pdf) give **$K_1=2$**. Fix the first sign, keep distinct reversals, and suppose at least $2^{a-1}$ length-$3^a$ words share an autocorrelation. Within that class the fourth cumulant, as a polynomial in the correlation, determines the entire telegraph response. At length 27 some pairs require fourth order.
+
+The largest class has $2^a$ words. In every class of exactly half that size, removing all free ternary digits leaves either one palindromic triple or one nonseparable $3\times3$ sign table that differs from its normalized reversal. The table's two positions may be adjacent or separated.
+
+For $a\ge1$ the numbers of autocorrelation and full response classes of size at least $2^{a-1}$ are
+
+$$A_1(a)=1+2a+114\binom{a}{2},\qquad T_1(a)=1+2a+114(a-1)+12\binom{a-1}{2}.$$
+
+At arbitrary deficit, Theorem 6 gives a rank condition on the sign changes caused by reversing low factors. It must hold at every indicated cut in a shortest counterexample to a linear bound. **The growth of $K_t$ for general $t$ remains open.** The preprint received AI-assisted internal review and has not undergone external peer review.
 
 ## Simultaneous reversals and three-row descent
 
@@ -179,6 +193,14 @@ B = --++++--++++++---- -++-+--++-+-+--+-+ ++----++------++++
 ## Reproducibility
 
 Run the commands from the repository root with Python 3.10 or newer and assertions enabled.
+
+### Deficit-one checks
+
+~~~bash
+python deficit_checks.py
+~~~
+
+[The standard-library script](deficit_checks.py) reconstructs 320 possible factor and mask pairs by exact rational elimination. It checks the nine-slot continuations using both directed graphs and matrix ranks, scans all 8,191 nonzero symmetric masks with zero endpoints at length 27, and groups the predicted classes by exact response polynomials for $a=1,2,3$.
 
 ### Three-row checks
 
@@ -352,9 +374,17 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild each PDF by passing its source to Tectonic, for example `tectonic stack.tex`. The [stack-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stack-2026-12-17) tag adds the three-row descent theorem and simultaneous changes. The [doubling-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/doubling-2026-12-17) tag adds the polynomial-length construction and odd-stack theorem. The [orientations-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/orientations-2026-12-17) tag gives the all-orientation criterion and the exact single-pair limit. The [depth-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17) tag adds the sharp bound for fixed tables and the exact family-size limit. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild each PDF by passing its source to Tectonic, for example `tectonic deficit.tex`. The [deficit-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/deficit-2026-12-17) tag adds the classification at deficit one and the general rank test. The [stack-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stack-2026-12-17) tag adds the three-row descent theorem and simultaneous changes. The [doubling-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/doubling-2026-12-17) tag adds the polynomial-length construction and odd-stack theorem. The [orientations-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/orientations-2026-12-17) tag gives the all-orientation criterion and the exact single-pair limit. The [depth-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17) tag adds the sharp bound for fixed tables and the exact family-size limit. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
+@misc{kanami2026deficit,
+  author = {{kanami-strinova}},
+  title = {Binary autocorrelation classes at deficit one and a rank test for tensor decomposition},
+  year = {2026},
+  note = {Preprint, 17 December 2026},
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/deficit-2026-12-17/deficit.pdf}
+}
+
 @misc{kanami2026stack,
   author = {{kanami-strinova}},
   title = {Simultaneous reversals and three-row descent for telegraph responses},
@@ -439,6 +469,10 @@ Rebuild each PDF by passing its source to Tectonic, for example `tectonic stack.
 The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](https://github.com/kanami-strinova/telegraph-response/commit/0fab17b953031de17dfe1af82af567e7541cf94e)) and [supplement](supplement.pdf) ([source](supplement.tex), [second commit](https://github.com/kanami-strinova/telegraph-response/commit/051c89f4d55e9d4478b15a28eda304bc79456025)) remain available. The unified paper supersedes both and has its own theorem numbering.
 
 ## 中文摘要
+
+[亏损一的完整分类与张量分解秩判据](deficit.pdf)证明 **$K_1=2$**。对任意 $3^a$ 长度，固定首符号后，若至少 $2^{a-1}$ 条序列共享同一自相关，则类内第四阶累积量关于相关系数的多项式已能确定全阶电报响应。长度 27 时确实存在必须用到第四阶的序列对。
+
+大小恰为最大值一半的类，在移除全部自由位后，只会剩一个回文三元组或一张不可分离且与归一化反转不同的双位符号表。两位可以相邻，也可以分隔。对 $a\ge1$，达到上述阈值的自相关类和全响应类分别恰有 $1+2a+114\binom{a}{2}$ 和 $1+2a+114(a-1)+12\binom{a-1}{2}$ 个。定理 6 给出了任意亏损下最短反例必须满足的秩条件。一般的 $K_t=O(t)$ 仍未解决。
 
 [同步反转与三行归约](stack.pdf)处理长度 $3^a$、最高位下方连续两个位置都是自由位的全部自相关伙伴。令 $t=a-\log_2|\mathcal A(s)|$，首差指标 $\nu$ 为首次不同的累积量阶数的一半。若 $t+1<\nu<\infty$，一定存在更短的等自相关序列对，亏损 $t'\le t$，有限首差满足 $\nu\le\nu'+\min\{1,t-t'\}$。因此对任意固定 $C\ge1$，若 $\nu\le1+Ct$ 存在有限首差反例，最短反例不可能具有这两个自由位。
 

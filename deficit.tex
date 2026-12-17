@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00686B}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Binary autocorrelation classes at deficit one and a rank test for tensor decomposition},
+ pdfauthor={kanami-strinova}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Binary autocorrelation classes at deficit one}
+\fancyhead[R]{\small\color{ink}kanami-strinova}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{3pt}\linespread{1.08}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\head}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\AC}{\mathcal A}
+\newcommand{\TC}{\mathcal T}
+\newcommand{\dg}{^\dagger}
+\newcommand{\hm}{\mathcal M}
+\newcommand{\thresh}{\Lambda}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathbb A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\infm}{\infty}
+\newcommand{\pp}{\mathcal P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Binary autocorrelation classes at deficit one\\[3pt]and a rank test for tensor decomposition}\\[10pt]
+{\large\href{https://github.com/kanami-strinova}{kanami-strinova}}\\[3pt]
+{\small Research preprint \enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+
+
+\begin{abstract}
+At length $3^a$ with $a\ge1$, the largest aperiodic autocorrelation class of sign words has size $2^a$ after fixing the first sign. We classify every class of half that size. Removing the independent ternary factors leaves either one digit or a nonseparable table on two digits. There are exactly $2a+114\binom a2$ classes of half-maximal size. Combined with the known test on a single pair of positions, this gives the sharp uniform cutoff $K_1=2$ for symmetric telegraph noise. The classification uses a finite certificate on nine consecutive slots. We also obtain a necessary condition at every ternary cut of an indecomposable word, expressed by ranks at roots of unity in characteristic two. This constrains shortest counterexamples to a linear cutoff at larger deficits.
+\end{abstract}
+
+\head{Results}
+A sign word $s=(s_0,\ldots,s_{n-1})$ has symbol $S_s=\sum_i s_ix^i$. Write $P^*(x)=P(1/x)$. We count words with $s_0=1$, keeping distinct reversals. The class $\AC(s)$ fixes $S_sS_s^*$, equivalently the aperiodic autocorrelation at all lags. Throughout $n=3^a$. The deficit of the class is
+\[
+ t(s)=a-\log_2|\AC(s)|.
+\]
+It is a nonnegative integer. In the ternary expansion of the slot index, digit zero is the least significant. A digit is \emph{free} if the sign function is the product of a function of the remaining digits and the triple $h_\epsilon=(1,\epsilon,-1)$ at that digit, $\epsilon=\pm1$. All free digits can be removed simultaneously by restricting each to zero.
+
+An \emph{admissible} table is a $3\times3$ sign matrix of rank greater than one, with upper left entry one, whose simultaneous row and column reversal differs from it even after normalization. The higher digit indexes the rows. A normalized reversal reverses the word and multiplies all entries by its original last sign.
+
+\begin{theorem}[Classification]\label{class}
+At length $3^a$, deficit zero gives one class with all digits free. Deficit one holds exactly for the following words, with all unlisted digits free.
+\begin{enumerate}
+ \item One digit carries $(1,\pm1,1)$.
+ \item Two digits, adjacent or separated, carry an admissible table.
+\end{enumerate}
+The positions are uniquely determined. Within a class one may choose all free orientations independently, and in the second case also reverse the table. These are all choices.
+\end{theorem}
+
+\paragraph{The telegraph response.}
+Let $X_0$ be a fair sign. The successive ratios $X_{i+1}/X_i$ are independent signs of mean $x$ and independent of $X_0$. Write
+\[
+ F_s(x,y^2)=\E\prod_{i=0}^{n-1}(1+ys_i X_i),\qquad
+ \nu(s,v)=\ord_{z=0}(F_s(x,z)-F_v(x,z))
+\]
+over $\Q(x)$, with $\ord 0=\infty$. The characteristic function at $u$ is $\cos^n(u)F_s(x,-\tan^2u)$. Thus $2\nu$ is the first unequal cumulant order when finite, taking equality as a polynomial identity in $x$. The coefficient of $z$ records the positive autocorrelation lags. Let $\TC(s)$ fix the full $F_s$, so $\TC(s)\subseteq\AC(s)$.
+
+For $t\in\Z_{\ge0}$ let $K_t$ be the least positive integer bounding all finite indices in classes of deficit at most $t$ uniformly in $a$. Earlier work gives $t+1\le K_t<\infty$ \cite{finite,cutoff}. Let $A_t(a),T_t(a)$ count autocorrelation and full response classes respectively of size at least $2^{a-t}$.
+
+\begin{theorem}[Exact counts and cutoff]\label{counts}
+For every $a\ge1$,
+\[
+ \boxed{\begin{aligned}
+ A_1(a)&=1+2a+114\binom a2,\\
+ T_1(a)&=1+2a+114(a-1)+12\binom{a-1}2 .
+ \end{aligned}}
+ \qquad\boxed{K_1=2.}
+\]
+At $a=0$ both counts are one. In every qualifying autocorrelation class, equality of the fourth cumulant as a polynomial in $x$ is equivalent to equality of the full response.
+\end{theorem}
+
+\paragraph{Prior results and scope.}
+Katz, Rahman and Ward \cite[Table 1, Lemma 5.2]{katz} gave the length-27 autocorrelation count and a general product construction. The earlier paper \cite{large} in this series obtained eventual polynomial counts, their leading coefficients, and the fourth-order test for one separated pair of positions. The remaining case at deficit one was a single uninterrupted run of potentially many nonfree digits. We exclude such a run of length greater than two. This makes the fourth-order criterion uniform, and gives exact polynomials starting at $a=1$. The proof here needs no small Mahler measure classification.
+
+Fathi \cite[Theorems 11.1 and 11.3]{fathi} groups positions by residue and imposes simultaneous linear equations on displacements for substring composition records. We use a related idea with the binary masks of ordinary autocorrelation reversals. Our test uses the common divisors of the residue polynomials and specializes at nontrivial roots in characteristic two. Section~\ref{global} applies it to all deficits. We do not obtain an upper bound linear in $t$.
+
+\head{Factors, products and compression}
+Set $H_m(x)=1+x+\cdots+x^{m-1}$. A bar denotes reduction modulo two. Normalize all integral factors of a word symbol at the constant term. Their leading coefficients are signs. For such a factor $P$ of degree $d$ write $P^\dagger=P_d x^d P^*$, where $P_d$ is its leading coefficient. An irreducible factor is \emph{active} if $P^\dagger\ne P$.
+
+\paragraph{Orientation choices.}
+The elementary factor rule of \cite{large} takes a particularly simple form here. We have
+\[
+ \bar S_s=H_{3^a}=\prod_{j=0}^{a-1}\Phi_{3^{j+1}}(x),\qquad
+ \Phi_{3^{j+1}}(x)=1+x^{3^j}+x^{2\cdot3^j}.
+\]
+These factors are distinct, reciprocal and irreducible over $\F_2$. Indeed $2$ has order $2\cdot3^j$ modulo $3^{j+1}$, by cubing from $4=1+3$. Thus each integral factor consumes a disjoint set of digit positions, defined by its modular factors. Degrees survive reduction. Reversing any subset of active factors preserves the reduction, so all coefficients remain odd. The squared coefficient sum remains $3^a$ by the autocorrelation identity, hence all coefficients are signs. Conversely unique factorization of $S_s S_s^*$ gives all partners by these choices. No two factors of $S_s$ can be reciprocal to each other by modular squarefreeness. In particular
+\begin{equation}\label{budget}
+ t(s)=\sum_{P}\big(\#\{\text{positions consumed by }P\}
+                     -{\bf1}_{P\ \mathrm{active}}\big),
+\end{equation}
+summing over integral irreducibles.
+
+A free digit $j$ is equivalent to a factor $1\pm x^{3^j}-x^{2\cdot3^j}$. To see the reverse implication, switch this factor. The difference of the two sign words is twice a shifted copy of the quotient up to sign. Thus the quotient has coefficients of modulus at most one. Modulo two its support consists precisely of indices with digit $j$ zero. This proves the claimed sign pattern and makes freedom a class property. In particular an active factor consuming position zero alone gives a free digit. It must be $1+cx-x^2$ with $c$ odd. If $|c|\ge3$ it has a root of modulus below $1/2$, impossible since the nonconstant terms of a finite sign word have absolute sum less than one on that disk.
+
+\begin{lemma}[Tensor cuts]\label{tensor}
+Suppose $h=3^b$ divides $3^a$ and $S_s=U(x)V(x^h)$ with sign symbols of lengths $h$ and $3^{a-b}$. Then all partners have precisely this product form with independent choices of partners for $U,V$. The deficits add. In particular deficit zero is equivalent to having every digit free.
+\end{lemma}
+\begin{proof}
+The factors of $U$ and $V(x^h)$ consume disjoint positions. Choices in $U$ give its own class. A reversal choice in $V(x^h)$ preserves its reduction $H_{3^{a-b}}(x^h)$ and squared coefficient sum $3^{a-b}$. The odd slots at multiples of $h$ already exhaust this sum. Hence the result is $V'(x^h)$ for a sign symbol $V'$ with the same autocorrelation as $V$. All product choices work by multiplication, and normalized factors are read off from the first block and the first sign of each block. This proves additivity. At deficit zero \eqref{budget} gives an active singleton at position zero, so remove it and induct using additivity. The converse follows from the free factors.
+\end{proof}
+
+A tensor cut is called proper if $1<h<3^a$. The index for two product words of the same shape is the minimum of the two component indices \cite[Theorem 6]{product}. In particular, adding common exterior factors does not change an index, and exterior factors with identical full response may be used on opposite sides.
+
+\begin{lemma}[Deletion]\label{delete}
+Remove every free digit and pack the remaining $r$ positions consecutively in their original order. The resulting word has no free digit and has deficit at most $t(s)$.
+\end{lemma}
+\begin{proof}
+Any free position after packing would still be free in the original sign function. For class sizes, group consecutive retained positions into runs of lengths $b_i$, starting at positions $j_i$. The remaining symbol with exponents left in place is a sign array polynomial $D$ evaluated at variables $x^{3^{j_i}}$. After cancelling free factors in an autocorrelation identity, equality of $DD^*$ holds in independent variables. In fact a difference of two distinct lag vectors cannot specialize to the same exponent. Below the highest run at which they differ, the absolute contribution to the difference is at most $2(3^{j_i-1}-1)<3^{j_i}$ when that run has a predecessor, since there is an intervening free position. With no predecessor there is nothing to cancel.
+
+Consequently packing preserves all autocorrelation equalities among the retained arrays. It is injective on distinct sign arrays. At most $2^{a-r}$ original words map to one packed word, so its class has size at least $|\AC(s)|/2^{a-r}$. This argument only requires one direction of preservation.
+\end{proof}
+
+\head{A finite test at the two lowest positions}\label{nine}
+\begin{theorem}\label{low}
+Let $a\ge3$. If some active irreducible factor consumes only positions from $\{0,1\}$, then at least one of these positions is free or the word admits a proper tensor cut at $h=9$.
+\end{theorem}
+
+We give a finite proof that works for every number of higher digits. The computation below is part of the proof. A second certificate using ranks is given in Section~\ref{second}.
+
+\paragraph{The mask of a reversal.}
+More generally, let $h=3^b$ with $1\le b<a$. Let $P$ be a product of one or more active factors consuming only positions below $b$. Write $S_s=PQ$ and $S_v=P^\dagger Q$. Put
+\[
+ W=(P-P^\dagger)/2,\qquad
+ N=\bar W H_h/\bar P\quad\text{in }\F_2[x].
+\]
+Then $\deg P<h$. The coefficients of $(S_s-S_v)/2=WQ$ are zero or signs, and its reduction is $N(x)H_{3^{a-b}}(x^h)$. Thus the mask of changed signs has period $h$, with one period the coefficient vector of $N$. The vector is nonzero by unique factorization. It is symmetric with zero endpoints, since $W$ reverses up to sign in degree $\deg P$ and has zero end coefficients. This pattern is independent of the other orientations.
+
+\paragraph{Recovering candidates from a prefix.}
+The degree-two case was settled above. At $h=9$ take $d=\deg P\in\{6,8\}$. Its reduction is respectively $\Phi_9$ or $H_9$. For each nonzero symmetric nine-bit mask with zero endpoints, choose a prefix $u$ of $d+1$ signs starting at one and set $v_i=(-1)^{N_i}u_i$. Use the same letters for their polynomials. For each $e=\pm1$ solve the linear equations
+\begin{equation}\label{prefix}
+ P_0=1,\qquad P_d=e,\qquad
+ u(x)\,e x^dP(1/x)-v(x)P(x)\equiv0\pmod{x^{d+1}} .
+\end{equation}
+A genuine irreducible active factor is the unique solution at its input. Indeed another solution $B$ would give $P^\dagger B-B^\dagger P$ vanishing through degree $d$, as $u$ is a unit at zero. The difference is anti-reciprocal in degree $2d$, hence zero. Since $P$ is coprime to $P^\dagger$, it divides $B$, forcing equality.
+
+Keep only unique solutions over $\Q$ with integral coefficients and the specified reduction. Count distinct $(N,P)$, with no irreducibility test required.
+
+\paragraph{Testing all continuations.}
+For each candidate use all $2^9$ sign blocks $u$ of length nine, now allowing either first sign, and their masked versions $v$. Form the coefficients $R_i$ of
+\[
+ R=P^\dagger u-Pv.
+\]
+Reject the block if any $R_d,\ldots,R_8$ is nonzero. Otherwise enter the directed edge
+\begin{equation}\label{edge}
+ -(R_0,\ldots,R_{d-1})\ \longrightarrow\ (R_9,\ldots,R_{8+d})
+\end{equation}
+with label $u$. The identity $P^\dagger S_s=P S_v$ says exactly that the consecutive blocks form a path from the zero vector to itself. Indeed only neighboring blocks overlap, with the high coefficients of one cancelling the low coefficients of the next.
+
+The following counts use \eqref{prefix} and \eqref{edge}. In every graph the intersection of the states reachable from zero and those reaching zero is the singleton consisting of zero. The last three columns count candidates by the number of labeled loops at zero.
+\[
+\begin{array}{crrrr}
+\toprule
+ d & (N,P) & 0\text{ loops}&2\text{ loops}&8\text{ loops}\\
+\midrule
+6&54&8&44&2\\
+8&266&78&188&0\\
+\bottomrule
+\end{array}
+\]
+For clarity, the calculation can be reproduced by the following bounded procedure. The accompanying \texttt{deficit\_checks.py} uses rational elimination and two graph traversals.
+\begin{quote}\small
+For each $d$, loop over 15 masks, $2^d$ prefixes and two endpoint signs. Solve the $d$ coefficient equations in the $d-1$ internal coefficients and insert the retained pairs in a set. For each pair, construct the edges above. Start two sets at zero. Close one under taking targets and the other under taking sources. Check that their intersection has size one and count all labels with both endpoints zero.
+\end{quote}
+No complete word can occur with zero loops. Two loops have opposite labels by sign symmetry, forcing a tensor cut at nine. The two eight-loop candidates are exactly $1\pm x^3-x^6$, giving a free digit at position one. This proves Theorem~\ref{low}.
+
+\head{Classification and exact counts}
+\paragraph{Proof of Theorem~\ref{class}.}
+Pack the $r$ nonfree positions by Lemma~\ref{delete}. Suppose $r\ge3$ and the original deficit is at most one. By \eqref{budget}, the packed word has only active singletons except possibly one inactive singleton or one active factor consuming two positions. In all cases an active factor lies entirely in the lowest two positions. Theorem~\ref{low} forces a proper tensor cut at nine since there are no free digits. Both factors would have positive deficit by Lemma~\ref{tensor}, contradicting additivity. Hence $r\le2$.
+
+With $r=0$ we have the unique largest class. For $r=1$ both possible nonfree triples are palindromic, and exterior free positions give exactly the stated class by Lemma~\ref{tensor}. For $r=2$ a rank-one table would be a product of two nonfree triples, of packed deficit two. A table fixed by normalized reversal has no active factor in its packed symbol, because reversal switches every active factor. Again its packed deficit is two. Thus the table is admissible.
+
+Conversely an admissible table has no free position. Its length-nine packed word has at least two orientations by reversal, and cannot attain the maximum by Lemma~\ref{tensor}. It has exactly two partners counting itself. At the chosen positions, possibly separated, the table and its simultaneous reversal give the same autocorrelation by substitution in the bivariate norm. This gives at least $2\cdot 2^{a-2}$ words. Lemma~\ref{delete} bounds the original class by the same number, using the packed class size. This proves the classification, including uniqueness from the set of nonfree positions.
+
+\paragraph{Proof of Theorem~\ref{counts}.}
+Of the 256 normalized tables, 16 have rank one and 16 are fixed by normalized reversal, with four in the intersection. Indeed rank one requires just the first row and column, and the central entry excludes a negative sign in a reversal symmetry. The intersection consists of products of palindromic triples. This leaves $(256-16-16+4)/2=114$ choices modulo reversal. The largest class and the $2a$ one-position classes therefore give, together with the table classes, the stated $A_1(a)$.
+
+For the telegraph comparison, the following single-table result is already proved in \cite[Section 7]{large}. When the two positions have $g\ge1$ intervening free digits, 12 of the 114 classes remain intact. These are the tables with equal row autocorrelations. Each of the other 102 classes splits into $2^g$ full classes distinguished by their fourth-order polynomials. In particular none of the split classes can reach the threshold $2^{a-1}$. For adjacent positions the packed comparison is just a reversal, surrounded by exterior products of free triples. Reversal preserves the response by stationarity and reversibility of the symmetric chain, and exterior products preserve equality by \cite[Theorem 6]{product}. The same applies to all words with at most one nonfree position.
+
+There are $a-1$ adjacent pairs and $\binom{a-1}2$ separated pairs for $a\ge1$. This gives $T_1(a)$ and $K_1\le2$. At $a=3$ one separated pair is available, so the split classes witness equality. Concretely, take rows $P=Q=(1,1,1)$ and $R=(1,1,-1)$ and concatenate $h_e\otimes P,h_e\otimes Q,h_e\otimes R$, where $h_e\otimes P$ denotes the concatenation of the signed copies $(h_e)_iP$. Changing $e=+1$ to $-1$ gives two autocorrelation partners. Directly $[x^5z^2](F_+-F_-)=-8$, as in \cite{large}.
+
+\[
+\begin{array}{rrrr}
+\toprule
+a & 3^a & A_1(a)& T_1(a)\\
+\midrule
+1&3&3&3\\
+2&9&119&119\\
+3&27&349&247\\
+4&81&693&387\\
+5&243&1151&539\\
+\bottomrule
+\end{array}
+\]
+The length-27 value $349$ consists of the $348$ half-maximal classes and the single largest class in \cite[Table 1]{katz}. The counts give each class the same weight.
+
+\head{A simultaneous test at every ternary cut}\label{global}
+The finite proof above concerns two positions. We now obtain a different necessary condition using all the low factors at once, valid even when other factors straddle the cut.
+
+Fix $h=3^b$ with $1\le b<a$, put $M=3^{a-b}$, $Y=x^h$, and use the masks of Section~\ref{nine} for all active irreducibles supported below $b$. In particular their reductions divide $H_h$. The masks depend only on the class. Indeed replacing a factor by its reversal changes $W$ to $-W$ and preserves its reduction. Let $\mathcal N_b$ be this list of masks. For a nontrivial $M$-th root of unity $\mu$ in characteristic two define the matrix
+\begin{equation}\label{test}
+ B_N(\mu)_{ij}=(N_{(i-j)\bmod h}+N_i)\mu^{{\bf1}_{i<j}},
+ \qquad 0\le i,j<h .
+\end{equation}
+Let $\rho_b(\mu)$ be the rank of the vertical stack of these matrices, zero for an empty list. The first column is zero. The rank depends only on the order of $\mu$ by Frobenius transitivity.
+
+\begin{theorem}[Rank obstruction]\label{obstruct}
+If $S_s$ has no proper tensor cut, then $\mathcal N_1$ is empty when $a\ge2$. At the final cut $b=a-1\ge1$, one has $\rho_b(\mu)\le h-2$ at order three. At every $2\le b\le a-2$ there exists an integer
+\[
+ 2\le j\le\min(b,a-b)
+ \qquad\text{with}\qquad \rho_b(\mu)\le h-2
+ \quad\text{for $\mu$ of order $3^j$}.
+\]
+Thus full rank $h-1$ at each indicated order forces a proper tensor cut.
+\end{theorem}
+
+\begin{proof}
+At $b=1$ any active low factor makes the lowest digit free, hence a proper tensor cut. For any $1\le b<a$, write
+\[
+ S_s=\sum_{i=0}^{h-1}x^i S_i(Y),\qquad S_i=D(Y)C_i(Y),
+\]
+where $D$ is the normalized gcd of the sections $S_i$ in $\Z[Y]$. All $S_i$ are sign polynomials of length $M$. Their unit endpoints pass to $D$ and each $C_i$, so degrees survive reduction and
+\[
+ \bar C_i=J(Y)=H_M(Y)/\bar D(Y)
+\]
+for every $i$. If $J=1$, the $C_i$ are constant signs and we have a tensor cut at $h$.
+
+\paragraph{The case $J=1+Y+Y^2$.}
+If $M=3$ we keep this case for the rank argument below. Suppose $M\ge9$. Here every normalized $C_i$ is a sign triple. Its middle coefficient is odd, and modulus at least three would give a root of modulus below $1/2$, impossible for a divisor of $S_i$. If any normalized $C_i$ is $1\pm Y-Y^2$, its reversal also gives a sign word after multiplication by $D$, by the orientation rule. Subtraction shows all coefficients of $D$ have modulus at most one. Otherwise the normalized triples are palindromic. Both must occur since the $C_i$ are coprime, and subtraction gives the same bound. Now $\bar D=H_{M/3}(Y^3)$ forces $D$ to be a sign polynomial in $Y^3$ on exactly that support. Hence $S_s$ is a product of sign words with a cut at $3h$, proper because $a-b\ge2$.
+
+\paragraph{A common divisor of the minors.}
+Use the basis $1,x,\ldots,x^{h-1}$ over $\Q(Y)$, and let $T$ denote multiplication by $x$, wrapping the last basis vector to $Y$ times the first. Let $D_N$ be the diagonal matrix with entries the bits of $N$, lifted to integers. The mask identity is
+\[
+ WQ=D_N S_s,\qquad \big(W(T)-P(T)D_N\big)S_s=0
+\]
+in vector notation. Stack these last matrices into $L(Y)$. The vector $C=(C_i)_i$ belongs to the kernel after dividing by $D$. Each entry of $L$ has degree at most one in $Y$ since $\deg P<h$.
+
+We claim that every $(h-1)$-minor of $L$ is divisible by $J$ after reduction modulo two. Choose any $h-1$ rows. If their signed vector of maximal minors is nonzero, it spans their right kernel over $\Q(Y)$, so it equals $f C$. Since the entries of $C$ have gcd one in the unique factorization domain $\Z[Y]$, the scalar $f$ is in $\Z[Y]$. Reducing proves the claim, which is immediate for a zero vector of minors.
+
+If $M=3$, absence of a cut gives $J=\Phi_3$, so the minors vanish at order three. For $M\ge9$ and $b\ge2$ with no tensor cut, $J$ must contain some $\Phi_{3^j}$ with $j\ge2$ by the first two cases and squarefreeness. If at least one minor survives reduction, then $\deg J\le h-1$, so $2\cdot 3^{j-1}\le 3^b-1$, giving $j\le b$. Also $j\le a-b$ because $J\mid H_M$. At a root $\mu$ of this factor the reduced stack has rank at most $h-2$. If all minors vanish identically modulo two, use any root of order nine instead.
+
+\paragraph{Eliminating the factors.}
+At $Y=\mu\ne1$ the matrices $H_h(T)$ and $\bar P(T)$ are invertible, since $T^h=\mu I$ and $\bar P\mid H_h$. Multiply each reduced block on the left by $(H_h/\bar P)(T)$. It becomes $N(T)-H_h(T)D_N$. On the right multiply the entire stack by $H_h(T)$ and on the left each block by its inverse $H_h(T)^{-1}$. The resulting block is $N(T)-D_N H_h(T)$, exactly \eqref{test} in characteristic two. This proves the assertion.
+\end{proof}
+
+\paragraph{Effect on shortest counterexamples.}
+Fix any constant $c\ge1$ and consider a shortest finite-index violation of $\nu(s,v)\le1+c\,t(s)$ within one autocorrelation class, if such a violation exists. Lemma~\ref{tensor} and the minimum rule exclude every proper tensor cut. Indeed one component realizes the same finite index at no larger deficit. Thus Theorem~\ref{obstruct} holds simultaneously at all the indicated cuts. Also Theorem~\ref{low} implies that any active factor confined to the bottom two digits requires a free position there. The bottom digit itself cannot be free, as it gives a tensor cut.
+
+\paragraph{What the rank test excludes.}
+For $h=9$ the only nonzero symmetric masks with zero endpoints failing full column rank after removing column zero at order nine are $000111000$ and $010010010$. For $h=27$ the following counts use all $2^{13}-1$ such masks, including masks that may have no realization by a word. Each test uses a single mask.
+\[
+\begin{array}{lrr}
+\toprule
+ & \rho(27)=26 & \rho(27)<26\\
+\midrule
+\rho(9)=26 &7085&6\\
+\rho(9)<26 &969&131\\
+\bottomrule
+\end{array}
+\]
+Here the arguments denote the orders of the roots. For $a\ge6$ any of the 7,085 masks in the first cell arising from a low factor forces a cut, since stacking further masks cannot lower rank. The counts give no probability law for actual words. For example, at any $b$ with no active factor supported below it the test gives no restriction at that cut. This is one obstruction to deriving a general growth rate for $K_t$ from the criterion.
+
+\head{A second certificate for the low factors}\label{second}
+For the same prefix candidates we can replace directed graphs by a matrix calculation. Now apply the mask equation to $Q$ instead of $S_s$, with $h=9$. Its matrix is
+\[
+ A(Y)=W(T)-D_N P(T).
+\]
+Evaluate at $Y=2$ modulo $1009$. Build column $j$ by placing
+\[
+  (W_i-N_{(i+j)\bmod9}P_i)2^{\lfloor(i+j)/9\rfloor}
+  \quad\text{in row } (i+j)\bmod9,\qquad 0\le i\le d ,
+\]
+with the remaining entries zero. The computed ranks are lower bounds over $\Q(Y)$.
+\[
+\begin{array}{crrr}
+\toprule
+ d & \text{rank 9}&\text{rank 8}&\text{rank 6}\\
+\midrule
+ 6&4&48&2\\
+ 8&32&222&12\\
+\bottomrule
+\end{array}
+\]
+Rank nine is impossible for a nonzero $Q$. For rank eight, test the constant vectors $1\pm x+x^2$ for $d=6$ and $1$ for $d=8$ in the original equation over the integers. All but four candidates admit such a solution $q$. The four exceptions have $d=6$ and $P$ or $P^\dagger$ negative at one of $\pm1/2$, impossible for a divisor of a normalized sign word. For the others the kernel has dimension one, so $Q=qD(x^9)$ with $D\in\Z[Y]$ by the zeroth component of $q$. The product $Pq$ has degree eight, forcing a tensor cut since all output slots are signs.
+
+For the rank-six entries at $d=6$ we obtain the two free factors. At $d=8$ the twelve candidates are sign polynomials with mask $010010010$. Write $P=A_0+x^3 A_1+x^6 A_2$ in consecutive blocks of length three. For each candidate the coefficient vectors of $A_0,A_1$ are nonproportional. Also $W\in x\Z[x^3]$ by its parity and sign bounds, and $WQ\in x\Z[x^3]$ by the mask. Since $W\ne0$, grouping residues gives $Q\in\Z[x^3]$.
+
+Write $Q=\sum d_j x^{3j}$, with missing coefficients zero. Each length-three output block has vector $d_j A_0+d_{j-1} A_1+d_{j-2} A_2$. Starting with $d_0=1$, suppose the previous two coefficients before $d_{3i}$ vanish. Then $d_{3i}=\pm1$ when present. The next output forces $d_{3i+1}=0$, since $A_0,A_1$ are nonproportional sign vectors. A nonzero $d_{3i+2}$ would have to be $\pm2$, making $d_{3i+3}A_0+d_{3i+2}A_1$ impossible as a sign vector by the same nonproportionality. This proves by induction that $Q\in\Z[x^9]$ and finishes the second certificate.
+
+\paragraph{Reproducibility.}
+Run \texttt{python deficit\_checks.py} with Python 3.10 or later and assertions enabled. It verifies both certificates using a shared rational prefix enumeration. For the mask scan it encodes multiplication by a root of order $3^j$ as a binary shift modulo $\Phi_{3^j}$. It checks independence of columns $1,\ldots,h-1$ and all their multiples by a basis of the extension over $\F_2$. Finally it generates the predicted large classes for $a=1,2,3$ and groups by exact response coefficients from the signed edge-subset recurrence of \cite{product}. These last examples check the formulas on the constructed words. Completeness follows from the structural proof.
+
+\begingroup
+\setlength{\parskip}{1pt}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{10}
+\bibitem{large} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/stack-2026-12-17/extremal.pdf}{Large classes of binary words with identical autocorrelation or telegraph response}. Preprint, 2026.
+\bibitem{finite} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/finite-2026-12-17/finite.pdf}{Finite cumulant classes of binary controls under telegraph noise}. Preprint, 2026.
+\bibitem{cutoff} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/cutoff-2026-12-17/cutoff.pdf}{A uniform cumulant cutoff from large autocorrelation classes}. Preprint, 2026.
+\bibitem{katz} D. J. Katz, A. Rahman and M. J. Ward.
+\href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}. IEEE Trans. Inform. Theory 71 (2025), 3194--3202.
+\bibitem{product} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/stack-2026-12-17/structure.pdf}{Peak contrast, length bounds and product structure for binary telegraph controls}. Research note, 2026.
+\bibitem{fathi} K. Fathi.
+\href{https://doi.org/10.5281/zenodo.25112025}{How many strings share a substring record? The sharp power bound and independent reversals}. Zenodo preprint, 12 December 2026.
+\end{thebibliography}
+\endgroup
+
+\paragraph{Availability and disclosure.}
+The \href{https://github.com/kanami-strinova/telegraph-response/tree/deficit-2026-12-17}{project repository} provides source and verification code. AI tools assisted with research, proofs, internal review, writing and code. This preprint has not undergone external peer review.
+\end{document}
