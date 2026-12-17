@@ -1,6 +1,8 @@
 # Cumulant separation and exact response classes for binary controls under telegraph noise
 
-**kanami-strinova** · Three English preprints and a research note · 17 December 2026
+**kanami-strinova** · Four English preprints and a research note · 17 December 2026
+
+**[Finite cumulant classes of binary controls under telegraph noise (PDF, 15 pages)](finite.pdf)** · [LaTeX source](finite.tex) · [Verification](#finite-cumulant-checks)
 
 **[Large classes of binary words with identical autocorrelation or telegraph response (PDF, 24 pages)](extremal.pdf)** · [LaTeX source](extremal.tex) · [Verification](#large-class-checks)
 
@@ -15,6 +17,22 @@ For a stationary symmetric two-state Markov chain with nearest-neighbor correlat
 $$W_s(g,r)=\mathbb E\exp\left(ig\sum_{j=1}^n s_j X_j\right).$$
 
 How many cumulants are needed to distinguish two responses? Which words have identical responses for **all** couplings and correlations?
+
+## Finite cumulant classes
+
+[Finite cumulant classes of binary controls under telegraph noise](finite.pdf) studies a truncated class $\mathcal J_k(s)$, which records cumulants through order $2k$ as polynomials in the correlation. Fix the first sign and take length $3^a$. Then $\mathcal J_1$ is the autocorrelation class and $\mathcal T$ is the full response class.
+
+* **Stabilization at the observed order (Theorem 1).** For each fixed integer $t\ge0$ there is a computable $K(t)$, independent of $a$, such that for every $k\ge K(t)$,
+
+$$|\mathcal J_k(s)|\ge2^{a-t}\quad\Longrightarrow\quad \mathcal J_k(s)=\mathcal T(s).$$
+
+The size condition is checked after truncation. The bound is very large. Whether a uniform cutoff holds knowing only $|\mathcal J_1(s)|\ge2^{a-t}$ remains open for $t\ge2$.
+
+* **Delayed separation (Theorem 2).** Among autocorrelation classes of size at least $2^{a-t}$ sampled uniformly, the lower limit of the fraction containing a pair first distinguished at order $2t+2$ is at least
+
+$$\frac{102\cdot12^{t-1}}{(2t-1)!!\,114^t}\qquad(t\ge1).$$
+
+For $t=2$ the bound is $34/1083$ (about 3.14%) for first separation at order six. A family with overlapping ternary digit pairs gives a stronger statement. For any fixed $0<\alpha<1$, multiplying the bound by $(1-\alpha)^{2t}$ gives a lower bound for classes containing at least $2^{\lceil\alpha a\rceil}$ words with that same order for every distinct pair.
 
 ## Largest classes and the number of large classes
 
@@ -79,6 +97,20 @@ B = --++++--++++++---- -++-+--++-+-+--+-+ ++----++------++++
 ## Reproducibility
 
 Run the commands from the repository root with Python 3.10 or newer and assertions enabled.
+
+### Finite cumulant checks
+
+~~~bash
+python jet_checks.py
+python chain_checks.py --all-orientations
+~~~
+
+| Program | Independent check |
+|---|---|
+| [jet_checks.py](jet_checks.py) | Rank 24 in eight finite-field cases and two truncated slot-product comparisons up to length 4,782,969 |
+| [chain_checks.py](chain_checks.py) | All 4,896 orientations of the compact 243-slot family, further exact edge-subset checks at lengths 243 and 2,187, and modular witnesses through length 177,147 |
+
+Distinct residues certify a difference. Agreement at a single evaluation cannot prove polynomial equality.
 
 ### Large class checks
 
@@ -187,9 +219,17 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild each PDF by passing its source to Tectonic, for example `tectonic extremal.tex`. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the uniform cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild each PDF by passing its source to Tectonic, for example `tectonic extremal.tex`. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the uniform cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
+@misc{kanami2026finite,
+  author = {{kanami-strinova}},
+  title = {Finite cumulant classes of binary controls under telegraph noise},
+  year = {2026},
+  note = {Preprint, 17 December 2026},
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/finite-2026-12-17/finite.pdf}
+}
+
 @misc{kanami2026extremal,
   author = {{kanami-strinova}},
   title = {Large classes of binary words with identical autocorrelation or telegraph response},
@@ -226,6 +266,10 @@ Rebuild each PDF by passing its source to Tectonic, for example `tectonic extrem
 The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](https://github.com/kanami-strinova/telegraph-response/commit/0fab17b953031de17dfe1af82af567e7541cf94e)) and [supplement](supplement.pdf) ([source](supplement.tex), [second commit](https://github.com/kanami-strinova/telegraph-response/commit/051c89f4d55e9d4478b15a28eda304bc79456025)) remain available. The unified paper supersedes both and has its own theorem numbering.
 
 ## 中文摘要
+
+[有限阶判别续稿](finite.pdf)把大类的判别条件推进到有限阶。长度为 $3^a$ 时，固定非负整数 $t$，存在只依赖于 $t$ 的有限界 $K(t)$。当 $k\ge K(t)$，若前 $2k$ 阶累积量一致的序列仍有至少 $2^{a-t}$ 条，它们全阶都相同。判别使用关于相关系数的多项式。所得界很大，仅根据初始自相关类大小推断统一阶数上界的问题在 $t\ge2$ 时仍未解决。
+
+对每个固定正整数 $t$，在规模至少为 $2^{a-t}$ 的自相关类中，存在正比例的类能选出多条序列，前 $2t$ 阶相同，到 $2t+2$ 阶才两两分开。按类等权计数，$t=2$ 时需要六阶才能区分至少一对序列的类所占比例的下极限至少为 $34/1083$，约为 3.14%。
 
 [极值与计数英文稿](extremal.pdf)证明，固定首符号后，每个全响应类均有 $2^d$ 个成员，且 $3^d\le n$。奇数长度下，普通非周期自相关类也满足此结论。等号只在三槽序列 $(+,+,-)$ 和 $(+,-,-)$ 的逐层张量积所形成的唯一等价类取得。证明采用 [Fathi 关于子串记录的预印本](https://doi.org/10.5281/zenodo.25112025)中的小因子分类和投影方法。
 

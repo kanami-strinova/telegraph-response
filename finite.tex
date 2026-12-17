@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00686B}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Finite cumulant classes of binary controls under telegraph noise},
+ pdfauthor={kanami-strinova}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Finite cumulant classes under telegraph noise}
+\fancyhead[R]{\small\color{ink}kanami-strinova}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{3pt}\linespread{1.08}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\head}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\AC}{\mathcal A}
+\newcommand{\TC}{\mathcal T}
+\newcommand{\dg}{^\dagger}
+\newcommand{\hm}{\mathcal M}
+\newcommand{\thresh}{\Lambda}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Finite cumulant classes of binary controls\\[3pt]under telegraph noise}\\[11pt]
+{\large\href{https://github.com/kanami-strinova}{kanami-strinova}}\\[3pt]
+{\small Research preprint \enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+
+\begin{abstract}
+For sign words of length $3^a$ with first sign positive, group words by the first $2k$ cumulants of a signed sum of a symmetric telegraph chain, compared as polynomials in the correlation. For each fixed $t$ we prove that, beyond a computable order independent of $a$, every class of size at least $2^{a-t}$ is already a full response class. This criterion uses the size at the measured order. The proof compares two orientations of a run of ternary digits via moving roots and a rank calculation in characteristic three. We also construct a positive fraction of the autocorrelation classes above the same threshold in which exponentially many responses in $a$ first separate at order $2t+2$. The construction uses a chain of overlapping digit pairs.
+\end{abstract}
+
+\head{Two ways to ask about finite order}
+Let $X_0$ be a fair sign and let the ratios $X_{j+1}/X_j$ be independent signs of mean $x$, independent of $X_0$. For $s\in\{\pm1\}^N$ set
+\[
+ F_s(x,y^2)=\E\prod_{j=0}^{N-1}(1+ys_j X_j),\qquad z=y^2 .
+\]
+Write $\nu$ for the order in $z$ over $\mathbb Q(x)$, with $\nu(0)=\infty$. For $k\ge1$ define
+\[
+ \J_k(s)=\{w:\nu(F_s-F_w)>k\},\qquad
+ \TC(s)=\{w:F_s=F_w\}.
+\]
+Classes are formed at a fixed length with first sign positive. Blocks in a calculation may have either initial sign. Since
+\[
+ \E\exp\left(\mathrm i u\sum_j s_jX_j\right)=
+ \cos^N(u)F_s(x,-\tan^2 u),
+\]
+taking the logarithm at zero identifies $\J_k$ with agreement through cumulant order $2k$. The first class $\J_1=\AC$ fixes the aperiodic autocorrelations. All equalities are polynomial in $x$. Specializing $x$ can delay a first difference.
+
+\newpage
+At length $N=3^a$ the maximum class size is $2^a$ for $\AC$ and $\TC$, hence for every intermediate partition \cite[Theorems 1--2]{large}. We consider two questions. Does a class that is still large at order $2k$ split at any higher order? How long can two words in a large \emph{initial} class agree before they separate?
+
+\begin{theorem}[Stabilization at the observed order]\label{th:main}
+For every fixed integer $t\ge0$ there is a computable $K(t)$ such that for all $a\ge0$, $k\ge K(t)$ and words of length $3^a$,
+\[
+ \boxed{\quad |\J_k(s)|\ge2^{a-t}\quad\Longrightarrow\quad
+               \J_k(s)=\TC(s).\quad}
+\]
+\end{theorem}
+The earlier cutoff \cite[Theorem 8]{large} assumed $|\TC(s)|\ge2^{a-t}$. The new hypothesis can be checked within the truncated partition. The bound from the proof is very large. The question under the weaker assumption $|\AC(s)|\ge2^{a-t}$ remains open for $t\ge2$.
+
+\begin{theorem}[Delayed separation in large initial classes]\label{th:chain}
+Fix an integer $t\ge1$ and $0<\alpha<1$. Choose an autocorrelation class uniformly among those of size at least $2^{a-t}$. The lower limit as $a\to\infty$ of the probability that the class contains at least $2^{\lceil\alpha a\rceil}$ words with every distinct pair satisfying $\nu(F_s-F_w)=t+1$ is at least
+\[
+ (1-\alpha)^{2t}\,
+ \frac{102\cdot12^{t-1}}{(2t-1)!!\,114^t}.
+\]
+For the existence of at least one such pair the factor $(1-\alpha)^{2t}$ can be omitted.
+\end{theorem}
+For $t=2$ the last lower bound is $34/1083$ for a first difference at order six. Thus the conclusion for $t=1$ that fourth order suffices with probability tending to one \cite[Section 7]{large} does not extend to any $t\ge2$.
+
+\paragraph{Relation to prior work.}
+Katz, Rahman and Ward \cite{krw} study the ordinary autocorrelation ambiguity. Fathi \cite{fathi} proves a sharp bound for substring composition records. The reduction used below relies on the adaptation in \cite{large} of his small-factor argument. The two new ingredients are a comparison within a fixed family of orientations and an iteration along overlapping pairs. Earlier constructions \cite{base} give a pair at each order, including pointwise guarantees, without the class counts in Theorem~\ref{th:chain}.
+
+The substring composition problem \cite{ach} retains counts of both letters on contiguous intervals. In particular, the compatibility question for several reversals in \cite[Section 18]{fathi} concerns that full record. Here an edge carries the sign $s_i s_{i+1}$. The coefficient $[x^p z^j]F_s$ sums products over $p$ selected edges in $j$ runs, by pairing the $2j$ endpoints. Section~\ref{sec:square} gives an explicit distinction at fourth order. For a different form of truncation, Aliste-Prieto, de Mier and Zamora \cite{trees} construct nonisomorphic trees agreeing on a restricted $U$-polynomial at each prescribed order.
+
+\newpage
+\head{Transfer matrices and ternary digits}
+Put $S_s(x)=\sum_j s_jx^j$ and $D^*(x)=D(1/x)$, leaving $z$ unchanged. Write $\rev$ for ordinary reversal. We use the transfer product from \cite{base,large}
+\begin{equation}\label{eq:slot}
+ M_s=\prod_j\begin{pmatrix}1&s_j y\\xs_j y&x\end{pmatrix}
+ =\begin{pmatrix}F_s&yG_{s^\rev}\\ xyG_s&x^N F_s^*\end{pmatrix},
+ \qquad G_s(x,0)=S_s(x).
+\end{equation}
+Its determinant is $x^N(1-z)^N$. Prepending a sign $\sigma$ sends $(F,G)$ to $(F+\sigma xzG,\sigma F+xG)$, giving the identity by conditioning. For words $H,U$ write $H\otimes U$ for the concatenation of the signed copies $H_iU$. Define $h_\varepsilon=(1,\varepsilon,-1)$, $\varepsilon=\pm1$. With
+\[
+ M_U=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad \delta=ad-bc,\qquad E=d^2-a^2,
+\]
+the entries of $M_{h_\varepsilon\otimes U}$ are
+\begin{equation}\label{eq:triple}
+ a'=a^3-dbc,\quad d'=d^3-abc,\quad
+ b'=(E+\varepsilon\delta)b,\quad c'=(\varepsilon\delta-E)c .
+\end{equation}
+In particular the two diagonals and $b'c'$ are independent of $\varepsilon$.
+
+Consider two inputs of length $L$ whose responses agree modulo $z^\ell$ with difference $D$ at $z^\ell$, where $\ell\ge1$. Their new difference at this order is
+\begin{equation}\label{eq:linear}
+ 3D-x^{2L}(D+D^*).
+\end{equation}
+This follows by differentiating the polynomial in $a,d,\delta$ in \eqref{eq:triple} at $a=1,d=x^L$, holding the common determinant fixed. The support of $D$ lies in $[1,L-1]$. Thus a nonzero difference retains its lowest $x$-degree.
+
+\paragraph{A gap of removable digits.}
+Index the slots in base three, starting with digit zero at the least significant end. A removable digit contributes a separate factor $h_\varepsilon$ to the sign table. With $g$ consecutive removable digits we write
+\[
+ H=h_{\varepsilon_{g-1}}\otimes\cdots\otimes h_{\varepsilon_0},\qquad
+ s_H=(H\otimes U_0)\cat\cdots\cat(H\otimes U_{d-1}).
+\]
+Here $\cat$ denotes concatenation. In this representation $L=|U_i|$ and the number $d$ of blocks are powers of three, including one. Each application of \eqref{eq:triple} starts with the shortest blocks.
+
+
+\newpage
+\head{Comparing two orientations in the same gap}
+Keep the list $U_i$ fixed. A long common prefix of gap orientations gives the following restriction on any disagreement above that prefix.
+
+\begin{proposition}\label{prop:gap}
+Suppose $\ell=\min_i\nu(F_{U_i}-F_{U_0})<\infty$. If $H,H'$ agree in the lowest $2d+2$ digits of the gap and differ somewhere above them, then
+\[
+ \nu(F_{s_H}-F_{s_{H'}})\le 2\ell+1 .
+\]
+\end{proposition}
+First we establish a rank calculation independent of the words. Put $\phi=(1+\sqrt5)/2$. For $j\ge5$ let $n=3^j$, $Y=\pm\phi$ and
+\[
+ P_j(X)=\prod_{r=0}^{j-1}(3-X^{2\cdot3^r}-X^{-2\cdot3^r})=n+P_++P_- ,
+\]
+where $P_+,P_-$ are the strictly positive and negative parts. The constant coefficient follows from uniqueness of balanced ternary expansions. Put
+\[
+ \theta=P_+-Y^2P_-,\qquad \eta=Y^{-2}P_+-Y^2P_- .
+\]
+
+\begin{lemma}\label{lem:rank}
+In $\mathbb Q(\phi)[X]/(X^n-Y)$ the following 24 elements are linearly independent over $\mathbb Q(\phi)$.
+\[
+ X^i,\quad X^iP_+,\quad X^iP_-,\quad X^i\theta\eta,\qquad 0\le i\le5 .
+\]
+\end{lemma}
+\begin{proof}
+Since $Y$ is a unit in $\Z[\phi]$, it suffices to exhibit full rank modulo three. We work in $\F_9$ since $v^2-v-1$ has no root modulo three. Here $Y^4=-1$. Let $h=n/3$ and set
+\[
+ V=\prod_{r=0}^{j-2}(1+X^{4\cdot3^r}),\qquad Z=YX^h .
+\]
+The highest digit in each term decides the sign of the exponent. Factoring out the lowest power in each part gives
+\[
+ P_+=(-1)^j X^{h+1}V,\qquad P_-=(-1)^jY^{-1}XV .
+\]
+Also $(1+X^4)V^2=1+X^{4h}=1+Z$ by cubing in characteristic three.
+
+\newpage
+Since $Z^3=-1$, we obtain
+\[
+ (1+X^4)\theta\eta
+ =X^2(Y^2-Z)(1+Z)^2=X^2(1+Y^2)(1+Z)^2 .
+\]
+Suppose $A+B P_++C P_-+D\theta\eta=0$ with coefficient polynomials of degree at most five. Multiply by $1+X^4$. The terms from $A,D$ lie in the bands $[0,9]$, $[h+2,h+7]$ and $[2h+2,2h+7]$. The $B$ term begins at $h+1$ or later and can wrap only into $[0,8]$, since $\deg V=2h-2$.
+
+If $C\ne0$, let $r$ be the lowest exponent of $(1+X^4)C$. The term $X^{36}$ of $V$ has coefficient one and all preceding exponents are at most 16. At degree $37+r$ the $C$ term therefore contributes alone, since $h\ge81$. This is impossible. With $C=0$ the same argument at degree $h+37+r$, now using the lowest exponent of $(1+X^4)B$, excludes $B\ne0$. The band beginning at $h+2$ forces $D=0$ as $2(1+Y^2)\ne0$, then $A=0$.
+\end{proof}
+
+\subsection{Lifting a root of the whole word}
+Assume for contradiction that the two responses in Proposition~\ref{prop:gap} agree modulo $z^{2\ell+2}$. Set
+\[
+ D_i=[z^\ell](F_{U_i}-F_{U_0}),\quad S_i=S_{U_i},\quad X=x^L.
+\]
+Fix $5\le j\le2d+1$, take $Y=\varepsilon_j\phi$ and set $u=Y^{3^{g-j}}$. At every $x_0$ with $x_0^{Ln}=Y$ the polynomial
+\begin{equation}\label{eq:factor}
+ S_{s_H}(x)=\prod_{0\le k<g}(1+\varepsilon_k X^{3^k}-X^{2\cdot3^k})
+ \sum_i X^{3^g i}S_i(x)
+\end{equation}
+has a simple root. Indeed a sign polynomial of odd length reduces modulo two to a squarefree geometric sum and has unit endpoints. The same holds for $s_{H'}$. The factor for $j$ is irreducible over $\mathbb Q$ since its reduction is the cyclotomic polynomial of order $3Ln$, irreducible over $\F_2$ \cite[Section 4]{large}. Its distinct reversal has the same reduction, so neither reversed word has a root at $x_0$.
+
+\newpage
+Lift $x_0$ to a series $x(z)$ annihilating $G_{s_H}(x(z),z)$. This is possible since the derivative at $x_0$ of \eqref{eq:factor} is nonzero, so each new coefficient is determined by a linear equation. The determinant identity \eqref{eq:slot} and the assumed agreement of both diagonals imply
+\[
+ G_{s_{H'}}(x(z),z)=O(z^{2\ell+1}),
+\]
+because the reversed factor is a unit and the off-diagonal product contains $xz$. Below, expressions at the moving root are series in $z$ after removing the indicated $y$ factors. Leading coefficients on the right are evaluated at $x_0$. Reversals in $x$ are always taken before substitution.
+
+For block $i$ let $a_{ik},d_{ik}$ be the diagonals after $k$ digits. Put $E_{ik}=d_{ik}^2-a_{ik}^2$, $\delta_k=x^{L3^k}(1-z)^{L3^k}$. The lower-left entry of $H\otimes U_i$ divided by $xy$ is
+\[
+ C_i=G_{U_i}\prod_{0\le k<g}(\varepsilon_k\delta_k-E_{ik}).
+\]
+Write $D_{i,k}=[z^\ell](a_{ik}-a_{0k})$, so $D_{i,0}=D_i$ and \eqref{eq:linear} applies successively. The multiplier at $j$ differs from its value on block zero by
+\[
+ 2z^\ell W_i+O(z^{\ell+1}),\qquad
+ W_i=D_{i,j}-Y^2D_{i,j}^* .
+\]
+Every other multiplier has a common nonzero constant term by \eqref{eq:factor}. At the moving root the reference multiplier at $j$ is $O(z^\ell)$. Indeed modulo $z^\ell$ it is common and factors out of the lower-left entry of the full product. After division by $xy$ the quotient has nonzero constant term, the product of the other multipliers at zero times $\sum_i u^i S_i(x_0)\ne0$ by simplicity. Since $G_{s_H}=0$ there, the assertion follows.
+
+Consequently $C_i=O(z^\ell)$. Paths with two or more lower-left steps contribute $O(z^{2\ell+1})$ after division by $xy$, since each extra lower-left step also requires an upper-right step. In a path with one lower-left step at block $i$ the diagonals at zero contribute $u^i$. Writing $w_i=u^iS_i(x_0)$, we get
+\begin{equation}\label{eq:mean}
+ [z^\ell]C_i=c\, S_i(x_0)(W_i-\overline W),\qquad
+ \overline W=\frac{\sum_i w_i W_i}{\sum_i w_i}
+\end{equation}
+for a common nonzero scalar $c$. Indeed the common additive term in the multiplier is determined by $\sum_i u^i[z^\ell]C_i=0$.
+
+
+\newpage
+\subsection{How the higher orientations enter}
+Let $\rho_i$ be the product over changed digits $k$ of the new lower-left multiplier divided by the old one on block $i$. Each such $k$ exceeds $j$ and the ratios are units at the moving root. Thus the new normalized lower-left entries are $\rho_i C_i$. Put $T_i=D_{i,j+1}$. At $x_0$ we have
+\[
+ T_i+T_i^*=(3-Y^2-Y^{-2})(D_{i,j}+D_{i,j}^*)=0.
+\]
+By \eqref{eq:linear}, $D_{i,k}=3^{k-j-1}T_i$ and $D_{i,k}^*=-D_{i,k}$ at $x_0$ for every $k>j$. Hence
+\begin{align}
+ \rho_i/\rho_0&=1+z^\ell\lambda T_i+O(z^{\ell+1}),\label{eq:rho}\\
+ \lambda&=\sum_{\text{changed } k}
+ 4\varepsilon_k 3^{k-j-1}\frac{v_k(1+v_k^2)}{v_k^4-3v_k^2+1},
+ \qquad v_k=Y^{3^{k-j}}.\notag
+\end{align}
+Indeed each ratio is $(E_{ik}+\varepsilon_k\delta_k)/(E_{ik}-\varepsilon_k\delta_k)$. Its logarithmic derivative in $E_{ik}$ is $-2\varepsilon_k\delta_k/(E_{ik}^2-\delta_k^2)$, while $[z^\ell](E_{ik}-E_{0k})=2(v_k^2D_{i,k}^*-D_{i,k})$ at the root.
+
+The first changed digit dominates. For $v\ge\phi^3$ the absolute rational factor is $v^{-1}(1+v^{-2})/(1-3v^{-2}+v^{-4})$. The fraction following $v^{-1}$ increases as a function of $v^{-2}$ on this range. Thus from one index to the next the absolute summand decreases by a ratio at most $3/\phi^6<1/5$. In particular $\lambda\ne0$.
+
+The diagonals of corresponding blocks are identical. Subtract $\rho_0G_{s_H}$ from $G_{s_{H'}}$ at the moving root. Up to degree $2\ell$ only paths with one lower-left step matter. By \eqref{eq:mean} and \eqref{eq:rho} the coefficient at $2\ell$ is a nonzero scalar times $\sum_i w_i(W_i-\overline W)T_i$. It must vanish. Multiplying by $\sum_i w_i$ gives
+\begin{equation}\label{eq:cov}
+ \sum_{i<r}u^{i+r}S_i S_r(W_i-W_r)(T_i-T_r)=0
+ \qquad\text{at every }x_0 .
+\end{equation}
+
+\newpage
+\subsection{Extracting a square}\label{sec:square}
+Iterating \eqref{eq:linear} gives $D_{i,j}=nD_i+P_+(X)(D_i+D_i^*)$. Indeed its sum with its reversal is $P_j(X)(D_i+D_i^*)$, and taking positive powers recovers $D_{i,j}$. Write $B_i=D_i+D_i^*$. At $X^n=Y$,
+\[
+ W_i=n(D_i-Y^2D_i^*)+\theta B_i,\qquad
+ T_i=n(Y^{-2}D_i-Y^2D_i^*)+\eta B_i.
+\]
+Substitute in \eqref{eq:cov}, now a congruence modulo $x^{Ln}-Y$ because all $Ln$ roots are distinct. The coefficients of $1,P_+,P_-,\theta\eta$ have $x$-support in $[2-2L,4L-4]$ since $\deg S_i\le L-1$ and $D_i$ has support in $[1,L-1]$. Multiply by $X^2$ and group powers of $x$ by residue modulo $L$. In each residue the four coefficients become polynomials in $X$ of degree at most five. Reduction modulo $X^n-Y$ preserves these residues. Lemma~\ref{lem:rank} now implies, as an ordinary Laurent polynomial identity,
+\[
+ \sum_{i<r}u^{i+r}S_i S_r(B_i-B_r)^2=0 .
+\]
+For $j=5,\ldots,2d+1$ we obtain $2d-3$ distinct values of $u$ by magnitude, and the powers range from $1$ to $2d-3$. Dividing by $u$ and interpolating kills every coefficient. Take the least $r$ with $D_r\ne0$. The coefficient at $u^r$ is $S_0 S_r B_r^2\ne0$ since $D_r$ has only positive powers. This contradiction proves Proposition~\ref{prop:gap}. \hfill$\square$
+
+\paragraph{Sharpness at $\ell=1$.}
+Take rows $P,Q,P$ with $P=(+,+,+)$ and $Q=(+,-,+)$. All orientations of $H$ agree through $z^2$. To see this, changing $H$ multiplies the lower-left entry on each row by a ratio and its upper-right entry by the inverse. The ratio at $z=0$ is independent of the row. For the adjacent products $b_P c_Q$ and $b_Q c_P$ after tensoring, the coefficients at $z$ agree by palindromicity of the original rows. Their changes therefore cancel at $z^2$, and the outer product $b_P c_P$ stays fixed. Thus fixing the lowest eight orientations gives $2^{g-8}$ words, for $g\ge9$, with every pair first separating at order six by Proposition~\ref{prop:gap}. The entire fourth-order class has at least $2^g=2^{a-2}$ members for $a=g+2$.
+
+\paragraph{Comparison with substring records.}
+Take the same rows and $H=h_\pm\otimes h_+$. In the two length-81 words count intervals of 13 edges containing exactly two negative edges. The counts are 19 and 17 respectively, although the responses agree through fourth order. Conversely, the length-24 example of \cite[Section 6]{base} has equal substring compositions of the edge words but different coefficients at $x^7z^2$.
+
+
+\newpage
+\head{From a large truncated class to full equality}
+We specify the inputs from \cite{large} so that the dependence on its classification is explicit. A qualifying $\AC$ class has at most $2^a$ members. Each consists of a choice of core array and independent orientations in every removable digit. After deleting those digits at most
+\[
+ R_t=\left\lfloor t\log(\Lambda)/\log(\Lambda/3)\right\rfloor,\qquad
+ \Lambda=3+1/324,
+\]
+digits remain, forming at most $2t$ consecutive runs \cite[Section 4]{large}. The intervening and exterior gaps contain exactly the removable digits. If no digit remains, there is one gap.
+
+\paragraph{Two consequences of the earlier transfer calculation.}
+Consider two words $s_H,w_{H'}$ with lower lists $U_i,V_i$ of length-$L$ blocks and $g\ge d+2$.
+
+\begin{enumerate}
+\item If every $F_{U_i}$ equals a common $A$ modulo $z^m$, with $A=F_{U_0}$ and $m\ge1$, then
+\begin{equation}\label{eq:transport}
+ \nu(F_{s_H}-F_{w_{H'}})\ge m+1
+ \quad\Longrightarrow\quad
+ F_{V_i}\equiv A\pmod{z^m}\quad\text{for all }i.
+\end{equation}
+This is the finite-precision form of \cite[Lemma 11]{large}. To verify the change, suppose the first discrepancy on the right has order $l<m$. At the lifted reference roots in that proof the digit multiplier computed from $A$ vanishes. For every $U_i$ the corresponding multiplier is therefore $O(z^m)$ by \eqref{eq:triple}, on the same side in all blocks. Thus $G_{s_H}G_{s_H^\rev}=O(z^m)$ there. By the determinant and the hypothesis, $G_{w_{H'}}=O(z^m)$, since the reversed factor is a unit. This is enough for equation (9) of \cite{large} at order $l$. Its coefficient extraction and interpolation use only the $V_i$ and the reference $A$, and give the same contradiction.
+\item At a gap with exactly common lower responses across both words, the rule of \cite[Lemma 10 and Section 6.4]{large} removes the gap from a homogeneous test of degree $D$ when $g\ge D+2$. Each monomial must contain equal numbers of upper-right and lower-left factors within each source word. The order of the test is then the minimum of orders of tests of degrees at most $D$ on the shorter blocks.
+\end{enumerate}
+
+\newpage
+For the second rule the tests have rational coefficients in the transfer entries. In \eqref{eq:triple} the two off-diagonal multipliers have orientation-independent product. Balance cancels the orientation and the interpolation lemma separates the remaining coefficients. Expanding a fixed digit as a product of three matrices triples the degree and preserves balance since path endpoints determine the excess of one type of off-diagonal step. The source label of each child is inherited.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Work inside the common $\AC$ class of the words of $\J_k(s)$. Scan from the highest digit downwards with budget $D=1$. Each retained digit multiplies it by three. At a gap of size $g$ use the following rule.
+\[
+ \begin{array}{ll}
+ g\ge t+2D+3 &: \text{declare the gap long and keep } D,\\
+ g<t+2D+3 &: \text{fix its size and replace }D\text{ by }3^gD .
+ \end{array}
+\]
+There are finitely many patterns of retained runs, and branching on each possible short size gives a finite tree. Write $b$ for the number of digits outside long gaps, $q$ for the number of long gaps. Take
+\[
+ K(t)=\max 2^q(3^b+1)
+\]
+over the resulting cases, including the empty pattern. This is an effective, deliberately coarse choice.
+
+Initially the whole class agrees modulo $z^N$ with $N=k+1$. At a long gap suppose that all current parent blocks across the class agree modulo $z^N$. There are $d\le D$ upper assignments within each parent, corresponding to the fixed digits between the preceding long gap and this one. At the first gap these are all digits above it. The parent blocks are indexed by assignments above the preceding gap. Copies from previously processed long digits only change overall signs and we may keep the copies with these digits zero.
+
+Fix every choice except the orientations of the current gap. Among all such fixings at most $2^{a-g}$ occur in the whole $\AC$ class, by independence of the $g$ choices and the size bound. Thus some fixing has at least $2^{g-t}>2^{2d+2}$ members of $\J_k(s)$. Two agree on the lowest $2d+2$ orientations and differ above them. Take the same parent assignment in this pair. Its two lower lists are identical because every choice outside this gap was fixed.
+
+\newpage
+Proposition~\ref{prop:gap} forces the lower responses in that list to agree modulo $z^{\lfloor N/2\rfloor}$, including the case of exact equality. Use this one parent as reference and apply \eqref{eq:transport} to every parent block in every word, including other assignments of the same word. All lower responses now agree jointly to precision $\lfloor N/2\rfloor$. This argument can use a different pair at each gap. No lower block needs a large class of its own.
+
+After the last long gap the precision is at least $3^b+1$. The remaining blocks have length at most $3^b$, so their responses agree exactly. Return upwards. Once all lower cuts are jointly common, test the difference of the upper-left entries of any two parent products. The second rule and fixed-digit expansion reduce it to tests on slots of degree at most $3^b$. At every long gap the degree used is at most the budget there. Thus any finite order is at most $3^b$ by the degree in $y$ of the slot entries. The precision already obtained excludes such an order. Equality propagates up to the full words. With no long gaps the same degree bound applies directly.
+\end{proof}
+
+\begin{corollary}\label{cor:pair}
+In any $\AC$ class of size at least $2^{a-t}$, choose a word $s$ and then a uniformly random member $w$. For any integer $r\ge0$ and $k\ge K(t+r)$,
+\[
+ \Pr\{w\in\J_k(s),\ w\notin\TC(s)\}<2^{-r}.
+\]
+Moreover the number of $\J_k$ classes of size at least $2^{a-t}$ for $k\ge K(t)$ is eventually polynomial in $a$, with leading term $6^t a^{2t}/t!$.
+\end{corollary}
+\begin{proof}
+If the truncated class splits, its size is strictly below $2^{a-t-r}$ by Theorem~\ref{th:main}. Divide by the initial class size. For the count, the qualifying classes coincide in both partitions by inclusion and Theorem~\ref{th:main}. Apply \cite[Theorem 1]{large}.
+\end{proof}
+
+The probability bound concerns a draw from the initial class. It gives no worst-case cutoff for the small classes left after refinement. The construction below shows why this distinction matters.
+
+
+\newpage
+\head{A chain of overlapping pairs}
+We now prove Theorem~\ref{th:chain}. We use the following facts from \cite[Sections 4--5 and Theorem 12]{large}. A normalized $3\times3$ sign table has upper-left sign positive. Its row index is the higher ternary digit, and its column index the lower. A table is admissible if it has rank greater than one and is different from its simultaneous row and column reversal after normalization.
+\begin{itemize}
+\item Up to this reversal there are 114 admissible tables. Of these, 12 have equal row autocorrelations. Their rows are signed copies of $h_+$ or $h_-$, with both orientations occurring.
+\item Choose $2t$ nonadjacent digits, match them in pairs and put an admissible table on each pair. Multiply all table entries and the $h_\varepsilon$ entries on the remaining digits to form the sign word. The resulting $\AC$ class has size $2^{a-t}$. Different placements, matchings or table classes give different classes.
+\item With just one pair of the other 102 types, varying the orientations strictly between its endpoints gives pairwise order $\nu=2$ if everything else is fixed. The statement holds with arbitrary exterior products of $h_\varepsilon$.
+\end{itemize}
+
+\paragraph{The placement.}
+For $t\ge2$ label the endpoints in increasing order by starting with $l_1$, appending $l_i,r_{i-1}$ for each $2\le i\le t$, and finishing with $r_t$. Pair $l_i$ with $r_i$. For example at $t=3$ this gives
+\[
+ l_1,\ l_2,\ r_1,\ l_3,\ r_2,\ r_3 .
+\]
+Use one of the 102 unequal-row types on the first pair and any of the 12 equal-row types on each later pair. The final gap is between $r_{t-1}$ and $r_t$, or between $l_1$ and $r_1$ if $t=1$. Let $g$ be its length. Fix everything except the $g$ orientations in this gap.
+
+\paragraph{The mechanism.}
+For $t\ge2$, at the first high endpoint $r_1$ the digit $l_2$ still has two possible orientations, selected by the future digit $r_2$. Switching this orientation gives order two by the single-pair result. The next pair uses this discrepancy to create a new one exactly one order later. Each later high endpoint repeats this operation.
+
+\paragraph{A compact example.}
+For digits $e_i\in\{0,1,2\}$ and $m=\sum_{i=0}^4 e_i3^i$, put
+\[
+ s^{\pm}_m=A_{e_2,e_0}\,B_{e_4,e_1}\,(h_\pm)_{e_3},
+ \qquad
+ A=\begin{pmatrix}+&+&+\\+&+&+\\+&+&-\end{pmatrix},
+ \quad B=\begin{pmatrix}+&+&-\\+&+&-\\+&-&-\end{pmatrix}.
+\]
+These length-243 words agree through fourth order. Expansion of \eqref{eq:slot} gives
+$[z^3](F_{s^+}-F_{s^-})=32x^{33}+O(x^{34})$.
+This example omits the optional spacing between successive endpoints. The counting argument below keeps that spacing.
+
+\newpage
+\subsection{An order increase for every equal-row table}
+Take two blocks $U,V$ of length $L$ with $\ell=\nu(F_U-F_V)<\infty$. Assume that their sign polynomials differ by replacing a single factor $1+x^h-x^{2h}$ by $1-x^h-x^{2h}$ or vice versa. In particular $S_V/S_U$ is nonconstant and its star is its inverse.
+
+For a gap product $H$ put $P=H\otimes U$, $Q=H\otimes V$. On replacing $H$ by any different orientation $H'$ let $\rho_U,\rho_V$ denote the ratios of the new lower-left entries to the old ones. The diagonal entries are unchanged and the upper-right multipliers are the inverses. Write $r=\rho_V/\rho_U$. Then
+\begin{equation}\label{eq:ratio}
+ \nu(r-1)=\ell.
+\end{equation}
+Indeed the contribution of a changed digit $j$ to $\rho_U$ is
+\[
+ \frac{E_j+\varepsilon_j\delta_j}{E_j-\varepsilon_j\delta_j},
+\]
+where $E_j,\delta_j$ are computed from the block just below $j$ with input $U$. The same formula holds for $V$. Let $D_j$ be the difference of the upper-left entries for $V$ minus $U$ at $z^\ell$ after $j$ digits. By \eqref{eq:linear}, $p=\ord_x D_j$ is fixed and satisfies $1\le p<L$. The difference of the $E_j$ at that order is
+\[
+ 2(x^{2L3^j}D_j^*-D_j).
+\]
+Its $x$-order is $p$. The logarithmic derivative used in \eqref{eq:rho} has $x$-order $L3^j$ at $z=0$. Thus the ratio between the two contributions is one modulo $z^\ell$, and its difference from one at that order has lowest $x$-degree $p+L3^j$. These degrees are distinct for different changed digits. The lowest one survives multiplication, proving \eqref{eq:ratio}.
+
+Write $a_P,b_P,c_P,d_P$ for the entries of $M_P$ and similarly for $Q$. A sign on a block multiplies both off-diagonal entries by that sign. Every equal-row table gives, up to interchanging $U,V$ and ignoring an overall sign, one of
+\[
+ P\cat\sigma P\cat\tau Q,\qquad
+ Q\cat\sigma P\cat\tau P,\qquad
+ P\cat\sigma Q\cat\tau P,\qquad \sigma,\tau=\pm1 .
+\]
+In this display $P$ denotes the repeated type.
+
+\newpage
+In the first case the new response minus the old one is
+\[
+ \tau(r-1)b_P c_Q(\sigma a_P+d_P).
+\]
+In the second it is $(r^{-1}-1)b_Q c_P(\sigma a_P+\tau d_P)$. Both have order $\ell+1$, since each product of two off-diagonal entries has order one in $z$, and the final factors are nonzero at $z=0$. In the middle-singleton case the change is
+\[
+ \sigma a_P(r-1)\big(b_P c_Q-\tau r^{-1}b_Q c_P\big).
+\]
+At $z$ the parenthesis has coefficient $x^{|P|}(S_P^*S_Q-\tau S_Q^*S_P)$. This is nonzero since $S_Q/S_P=S_V/S_U$ is nonconstant and its star is its inverse. Thus the order increases by exactly one in all cases.
+
+\begin{proof}[Proof of Theorem~\ref{th:chain}]
+At each intermediate high endpoint $r_i$, the two blocks just formed differ by the orientation of $l_{i+1}$, lying strictly between $r_{i-1}$ and $r_i$ for $i\ge2$, or between $l_1$ and $r_1$ for $i=1$. The sign polynomials therefore differ by one factor flip. More explicitly, at a cut with a pair still open use its selected row normalized to start positive. Its initial sign is accounted for when concatenating the three blocks at the high endpoint. All other unprocessed factors can be omitted until their digits are read. Thus a new equal-row table selects exactly the two lower inputs above and supplies the three block signs. All fixed removable digits between successive high endpoints are included in $H$. At intermediate steps the two choices of $H$ differ only at the next low endpoint. At the last step they may differ anywhere in the final gap.
+
+Starting from order two and applying the calculation $t-1$ times gives order $t+1$ for every distinct pair of final orientations. Exterior digits preserve this by \eqref{eq:linear}. The case $t=1$ is the stated single-pair result.
+
+With $g\ge G\ge1$ the number of placements of the separated endpoints is $\binom{a-2t+2-G}{2t}$, interpreted as zero when infeasible, by reserving $G-1$ extra digits in the final gap. Each such placement contributes $102\cdot12^{t-1}$ classes. The total number of qualifying $\AC$ classes is asymptotic to $(2t-1)!!\,114^t a^{2t}/(2t)!$ by \cite[Theorem 1]{large}. Take $G=\lceil\alpha a\rceil$ or $G=1$ to obtain the two bounds.
+\end{proof}
+
+
+\begin{corollary}\label{cor:lower}
+Every threshold satisfying Theorem~\ref{th:main} has $K(2t-1)\ge t+1$ for $t\ge1$.
+\end{corollary}
+\begin{proof}
+Use the same chain with $g\ge1$ final digits and no other gaps, so $a=2t+g$. The order proof still applies. The first pair has a nonempty interior, and the only orientations needed at the later steps before the final gap are the next low endpoints. The $2^g$ words lie in a single $\J_t$ class and give different full responses. Their normalized reversals also belong to that class and are disjoint from them, since the first admissible table changes under reversal. Its entries can be recovered by setting all other digits to zero. Thus the class has size at least $2^{g+1}=2^{a-(2t-1)}$ and still splits.
+\end{proof}
+
+\newpage
+\head{Checks, scope and open questions}
+The proofs use polynomial identities. The following independent finite checks are distributed with the source and require Python 3.10 or newer.
+
+\begin{itemize}
+\item \texttt{jet\_checks.py} computes the ranks in Lemma~\ref{lem:rank} over $\F_9$ for $j=5,\ldots,8$ at both signs. All eight ranks are 24. It also compares truncated slot products of lengths 531,441 and 4,782,969. At $x=17$ modulo $2^{61}-1$ both pairs separate by $z^3$.
+\item \texttt{chain\_checks.py} computes signed edge-subset sums independently of the matrix proof. At length 243 it verifies all $102\cdot12=1,224$ two-table choices (4,896 orientations with \texttt{--all-orientations}) in the compact layout $(0,1,2,4)$ and all six placements of one separated pair for each of the 102 starting types. At length 2,187 it checks separated pairs, a three-digit final gap and chains of three tables. The short checks pack the coefficients in a base exceeding four times the coefficient bound $\binom{N}{2t+2}$ for these samples. Larger examples through length 177,147 use modular evaluations. Distinct residues certify a difference, while equal residues alone do not certify equality.
+\end{itemize}
+
+\paragraph{What remains open.}
+Theorem~\ref{th:main} does not bound the order needed inside an arbitrarily small subclass of a large $\AC$ class. Theorem~\ref{th:chain} forces any such bound in cumulant order to be at least $2t+2$. Whether a bound depending only on $t$ exists under this initial size hypothesis is open for $t\ge2$. The construction also leaves the minimum length for a given first separation order open. All comparisons here assume access to polynomial data as the correlation varies. They give no lower bound on signal size at a fixed correlation.
+
+\paragraph{Disclosure.}
+AI tools assisted with derivations, independent checks, literature review, code and writing. This preprint has not undergone external peer review. The \href{https://github.com/kanami-strinova/telegraph-response}{repository} contains the source and verification programs.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{large} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/99085d655154954e8e5197d241928f43bdb6635f/extremal.pdf}{Large classes of binary words with identical autocorrelation or telegraph response}. Preprint, 2026, version 99085d6.
+\bibitem{krw} D. J. Katz, A. Rahman and M. J. Ward.
+\href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}.
+\emph{IEEE Trans. Inform. Theory} \textbf{71} (2025), 3194--3202.
+\bibitem{fathi} K. Fathi.
+\href{https://doi.org/10.5281/zenodo.25112025}{How many strings share a substring record? The sharp power bound and independent reversals}. Zenodo preprint, 12 December 2026.
+\bibitem{base} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/c6890e906be9f8f636a7291d2067de4df4380c9a/manuscript.pdf}{Cumulant separation and exact response classes for binary controls under telegraph noise}. Preprint, 2026.
+\bibitem{ach} J. Acharya, H. Das, O. Milenkovic, A. Orlitsky and S. Pan.
+\href{https://arxiv.org/abs/1403.2439}{String reconstruction from substring compositions}.
+\emph{SIAM J. Discrete Math.} \textbf{29} (2015), 1340--1371.
+\bibitem{trees} J. Aliste-Prieto, A. de Mier and J. Zamora.
+\href{https://arxiv.org/abs/2002.08186}{On the smallest trees with the same restricted $U$-polynomial and the rooted $U$-polynomial}. arXiv:2002.08186.
+\end{thebibliography}}
+\end{document}
