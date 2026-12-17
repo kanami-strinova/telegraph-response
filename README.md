@@ -1,6 +1,8 @@
 # Cumulant separation and exact response classes for binary controls under telegraph noise
 
-**kanami-strinova** · Five English preprints and a research note · 17 December 2026
+**kanami-strinova** · Six English preprints and a research note · 17 December 2026
+
+**[Exact separation orders for matched ternary controls (PDF, 9 pages)](depth.pdf)** · [LaTeX source](depth.tex) · [Verification](#depth-checks)
 
 **[A uniform cumulant cutoff from large autocorrelation classes (PDF, 14 pages)](cutoff.pdf)** · [LaTeX source](cutoff.tex) · [Verification](#cutoff-checks)
 
@@ -19,6 +21,22 @@ For a stationary symmetric two-state Markov chain with nearest-neighbor correlat
 $$W_s(g,r)=\mathbb E\exp\left(ig\sum_{j=1}^n s_j X_j\right).$$
 
 How many cumulants are needed to distinguish two responses? Which words have identical responses for **all** couplings and correlations?
+
+## Exact separation orders for matched ternary controls
+
+[Theorem 1 of the depth paper](depth.pdf) gives a sharp linear bound inside a fixed set of oriented tables. Pair $2t$ ternary positions using $t$ admissible sign tables, leaving at least four free digits between consecutive endpoints. Hold the tables fixed. Each remaining digit supplies $(1,\pm1,-1)$. For arbitrary simultaneous changes at free positions $J$, the first unequal cumulant has order
+
+$$2\left(1+\min_{j\in J}\mathrm{dep}(j)\right).$$
+
+At position $j$ consider pairs $(l,r)$ with $l<j<r$. A pair whose rows have different autocorrelations offers depth one. A pair with equal row autocorrelations offers one plus the depth at $l$. Take the least offered depth, with an empty minimum equal to infinity. Infinite depth gives identical responses. **The maximum finite order is $2t+2$**, attained on an overlapping chain.
+
+For fixed $t\ge1$, these matched classes account for a fraction tending to one of the autocorrelation classes of size at least $2^{a-t}$ at length $3^a$. Each such matched class has $2^t$ choices of table orientations. Within the whole class, agreement through cumulant order $2t+2$ leaves at most $2^{t-1}$ different responses. **The worst-case question $K_t=O(t)$ remains open** across different table orientations and outside the spaced family.
+
+For $0<\alpha<1$, Theorem 5 gives the exact limiting fraction of qualifying classes containing at least $2^{\lceil\alpha a\rceil}$ words that first separate pairwise at cumulant order $2t+2$. The fraction tends to
+
+$$ (1-\alpha)^{2t}\frac{102\cdot12^{t-1}}{(2t-1)!!\,114^t}. $$
+
+For a fixed family size greater than $2^{t-1}$, omit the first factor. At $t=2$, the limiting fraction of qualifying classes containing three words first distinguished pairwise at order six is $34/1083$. For a single pair that value remains a lower bound. This AI-assisted preprint has not undergone external peer review.
 
 ## A cutoff from the initial autocorrelation class
 
@@ -111,6 +129,14 @@ B = --++++--++++++---- -++-+--++-+-+--+-+ ++----++------++++
 ## Reproducibility
 
 Run the commands from the repository root with Python 3.10 or newer and assertions enabled.
+
+### Depth checks
+
+~~~bash
+python depth_checks.py
+~~~
+
+[depth_checks.py](depth_checks.py) verifies the 16-column minor modulo 11, the cut and chain calculations on 32,054 typed matchings through $t=5$, all 228 normalized admissible tables, 228 complete integer comparisons at length 27, three integer comparisons through degree six at length 243, and 140 modular comparisons at lengths up to $3^{88}$. Some tests also try closer spacings than the theorem requires. Equal residues cannot certify an identity.
 
 ### Cutoff checks
 
@@ -248,9 +274,17 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild each PDF by passing its source to Tectonic, for example `tectonic cutoff.tex`. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild each PDF by passing its source to Tectonic, for example `tectonic depth.tex`. The [depth-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17) tag adds the sharp bound for fixed tables and the exact family-size limit. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
+@misc{kanami2026depth,
+  author = {{kanami-strinova}},
+  title = {Exact separation orders for matched ternary controls},
+  year = {2026},
+  note = {Preprint, 17 December 2026},
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/depth-2026-12-17/depth.pdf}
+}
+
 @misc{kanami2026cutoff,
   author = {{kanami-strinova}},
   title = {A uniform cumulant cutoff from large autocorrelation classes},
@@ -303,6 +337,10 @@ Rebuild each PDF by passing its source to Tectonic, for example `tectonic cutoff
 The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](https://github.com/kanami-strinova/telegraph-response/commit/0fab17b953031de17dfe1af82af567e7541cf94e)) and [supplement](supplement.pdf) ([source](supplement.tex), [second commit](https://github.com/kanami-strinova/telegraph-response/commit/051c89f4d55e9d4478b15a28eda304bc79456025)) remain available. The unified paper supersedes both and has its own theorem numbering.
 
 ## 中文摘要
+
+[配对构型的首差阶数](depth.pdf)给出了精确的线性界。在 $t$ 对三进制位构成的匹配中，相邻端点之间至少留四个自由位，固定各配对表的方向。任意多段自由位同时翻转时，首差累积量阶数为最小变化深度加一再乘二，最大有限值恰为 $2t+2$。深度可直接由配对位置及行自相关是否相同算出。
+
+对固定 $t\ge1$，这类构型在满足大小门槛的自相关类中所占比例趋于一。同一构型允许改变配对表方向时，到 $2t+2$ 阶仍相同的序列至多留下 $2^{t-1}$ 种全响应。一般的 $K_t=O(t)$ 仍未证明。定理 5 将上一稿中指数规模序列族的概率下界提升为精确极限。以 $t=2$ 为例，能选出至少三条序列两两首次在六阶分开的类所占比例趋于 $34/1083$。若只要求存在一对，该数仍是下界。
 
 [初始自相关类的统一判别阶数](cutoff.pdf)回答了上一稿留下的问题。固定非负整数 $t$，在长度 $3^a$ 下，若某条序列的普通非周期自相关类有至少 $2^{a-t}$ 个成员（固定首符号），则存在只依赖于 $t$ 的有限界 $K_t$。任何与它的累积量到 $2K_t$ 阶都一致的同长度序列，必与它全阶一致。比较按相关系数的多项式恒等式进行。无需假定高阶仍有很多序列相同。证明没有给出显式上界，已知 $t\ge1$ 时必有 $K_t\ge t+1$。
 

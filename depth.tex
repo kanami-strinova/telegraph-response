@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00686B}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Exact separation orders for matched ternary controls},
+ pdfauthor={kanami-strinova}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exact separation orders for matched ternary controls}
+\fancyhead[R]{\small\color{ink}kanami-strinova}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{3pt}\linespread{1.08}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\head}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\AC}{\mathcal A}
+\newcommand{\TC}{\mathcal T}
+\newcommand{\dg}{^\dagger}
+\newcommand{\hm}{\mathcal M}
+\newcommand{\thresh}{\Lambda}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathbb A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\infm}{\infty}
+\newcommand{\pp}{\mathcal P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Exact separation orders for matched\\[3pt] ternary controls}\\[10pt]
+{\large\href{https://github.com/kanami-strinova}{kanami-strinova}}\\[3pt]
+{\small Research preprint \enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+
+\begin{abstract}
+For a family of binary controls of length $3^a$ with $t$ pairs of ternary positions we compute the first differing cumulant of two symmetric telegraph responses. Hold each paired table fixed and change any subset of the remaining digit orientations. For four or more free positions between consecutive endpoints the first order is $2(d+1)$, where $d$ is the minimum depth of a change. Depth is a shortest path length in the matching. Infinite depth gives identical responses. This yields a sharp bound $2t+2$, even for simultaneous changes in several gaps. For whole autocorrelation classes we determine the limiting probability of finding exponentially many words first separated pairwise at that order. A linear bound for a single pair across arbitrary slices remains open.
+\end{abstract}
+
+\head{The question}
+For a word $s$ of signs, set $S_s(x)=\sum_{i=0}^{n-1}s_i x^i$ and $D^*(x)=D(1/x)$, leaving any other variables fixed. Let $X_0$ be a fair sign independent of the successive ratios $X_{i+1}/X_i$, which are independent signs of mean $x$. Write
+\[
+ F_s(x,y^2)=\E\prod_{i=0}^{n-1}(1+y s_iX_i),\qquad
+ \nu(s,w)=\ord_{z=0}(F_w(x,z)-F_s(x,z))
+\]
+over $\Q(x)$, with $\ord 0=\infty$. The characteristic function of the signed sum at $u$ is $\cos^n(u)F_s(x,-\tan^2 u)$. Taking logarithms at zero shows that $\nu=k<\infty$ means the first unequal cumulant has order $2k$. All comparisons are polynomial in $x$.
+
+For equal lengths the autocorrelation class $\AC(s)$ fixes $S_s S_s^*$, equivalently the second cumulant. Normalize the first sign to one and retain distinct normalized reversals. At $n=3^a$, let $K_t$ be the least positive integer bounding all finite $\nu(s,w)$ with $|\AC(s)|\ge 2^{a-t}$, uniformly in $a$. Existence follows from \cite{cutoff}. The construction in \cite{finite} gives $K_t\ge t+1$ for $t\ge1$. We test the proposed linear bound on a family from the counting theorem of \cite{large}.
+
+\head{An exact depth rule}
+Read ternary positions from least to most significant, starting at zero. Choose $t$ disjoint pairs $(l,r)$ of positions, $l<r$. With each pair associate a sign table $T$ of size $3\times3$, of rank greater than one and different from its simultaneous row and column reversal up to global sign. Call such a table admissible. We may normalize its first entry to one. For slot $i$ with digits $i_j$, multiply the entries $T(i_r,i_l)$ over the pairs and the corresponding entries of
+\[
+ h_\varepsilon=(1,\varepsilon,-1),\qquad\varepsilon=\pm1
+\]
+at all unpaired positions. Orientations at different unpaired positions are independent. Call these positions free. This set of words for fixed tables is a \emph{slice}. We allow an additional kind of position for the induction, a fixed single digit carrying any prescribed sign triple. The marked positions are the paired endpoints and the fixed single digits. We require at least four free digits between consecutive marks. For the counting results there are no fixed single digits.
+
+A pair is open at $j$ if $l<j<r$. Call it type I if its three rows have unequal autocorrelations (at least two differ), and type II otherwise. Define for every position $j$
+\[
+ \dep(j)=\min_{(l,r):\,l<j<r}
+ \begin{cases}
+  1 &\text{for type I},\\
+  1+\dep(l)&\text{for type II},
+ \end{cases}
+ \qquad \min\varnothing=\infty .
+\]
+Thus one may go from a position to the lower endpoint of any open type II pair, stopping upon taking a type I pair. Depth counts the fewest pairs used. Each step strictly decreases the position, so a finite depth is at most $t$.
+
+\begin{theorem}\label{th:depth}
+Let $s,w$ belong to one slice with the stated spacing. If $J$ is the set of changed free positions, then
+\[
+ \boxed{\qquad \nu(s,w)=1+\min_{j\in J}\dep(j).\qquad}
+\]
+In particular every finite order in a slice is at most $t+1$ in $z$, and this is sharp. The words agreeing with $s$ through cumulant order $2k$ are obtained within its slice by fixing precisely the free orientations with $\dep(j)<k$.
+\end{theorem}
+
+For example, take endpoints in order $l_1,l_2,r_1,l_3,r_2,r_3$, with pair one of type I and pairs two and three of type II. The five intervening gaps have depths $1,1,2,2,3$. Changes confined to the last gap first appear at cumulant order eight. If a change is added in the third gap the order drops to six regardless of all other changes in the last gap.
+
+The proof below uses a finite calculation at the highest paired digit. The main issue is to exclude cancellation between a difference already present in a lower block and phase changes at other positions.
+
+\head{A change at one digit}
+Use the slot product, with $z=y^2$,
+\begin{equation}\label{eq:slot}
+ M_U=\prod_i\begin{pmatrix}1&U_i y\\ xU_i y&x\end{pmatrix}
+ =\begin{pmatrix}a&b\\ c&d\end{pmatrix}
+ =\begin{pmatrix}F_U&y x^{h-1}G_U^*\\xy G_U&x^h F_U^*\end{pmatrix},\quad h=|U|.
+\end{equation}
+Here $h$ is the block length, $G_U(x,0)=S_U$ and $\deg_x G_U\le h-1$. These identities follow by conditioning on the first sign and interchanging the two matrix coordinates. In particular
+\begin{equation}\label{eq:norm}
+ \delta=\det M_U=x^h(1-z)^h,\qquad F_U F_U^*-zG_U G_U^*=(1-z)^h .
+\end{equation}
+Negating a word negates both off-diagonals. Let $h_\varepsilon\otimes U$ be the concatenation of $U,\varepsilon U,-U$. Multiplication gives, with $E=d^2-a^2$,
+\begin{equation}\label{eq:triple}
+ a'=a^3-dbc,\quad d'=d^3-abc,\quad
+ b'=(\varepsilon\delta+E)b,\quad c'=(\varepsilon\delta-E)c .
+\end{equation}
+If the two input diagonals $F$ agree through degree $p-1$ in $z$ with difference $D$ at degree $p\ge1$, the new difference there is
+\begin{equation}\label{eq:linear}
+ 3D-x^{2h}(D+D^*).
+\end{equation}
+This follows by using $bc=ad-\delta$ and linearizing at $z=0$. We use the same difference convention throughout, new minus old.
+
+\paragraph{A flip and its phase.}
+Fix a free position $j$ and let $h=3^j$. The word is a concatenation of blocks $h_\varepsilon\otimes U$ with $|U|=h$, one for each higher assignment. Flipping $\varepsilon$ leaves the two diagonals of each block unchanged, multiplies the lower-left entry by $\rho_U=(E+\varepsilon\delta)/(E-\varepsilon\delta)$ and the upper-right entry by its inverse. These ratios satisfy $\rho_U\rho_U^*=1$. Set
+\[
+ P(v)=3-v^2-v^{-2},\qquad
+ \mathcal L_{h,\varepsilon}(D)
+ =-4\varepsilon\,\frac{x^{-h}D-x^h D^*}{P(x^h)}.
+\]
+If $F_U-F_{U'}=z^pD+O(z^{p+1})$, then
+\begin{equation}\label{eq:phase}
+ \rho_U/\rho_{U'}=1+z^p\mathcal L_{h,\varepsilon}(D)+O(z^{p+1}).
+\end{equation}
+Indeed $E$ differs by $2(x^{2h}D^*-D)$ at that degree, and the logarithmic derivative of the ratio in $E$ is $-2\varepsilon\delta/(E^2-\delta^2)$. The output of $\mathcal L$ changes sign under star. If $D\ne0$, its support is in $[1,h-1]$, so
+\begin{equation}\label{eq:val}
+ \ord_x \mathcal L_{h,\varepsilon}(D)=h+\ord_x D\in[h+1,2h-1].
+\end{equation}
+These intervals are disjoint for distinct powers of three.
+
+If all the lower $F_U$ agree modulo $z^p$, a flip preserves the full word's $F$ modulo $z^{p+1}$. Indeed the common multiplier cancels in every diagonal path. Any remaining change costs $z^p$ and requires at least two off-diagonal entries, costing another $z$. In the lower-left entry there is one extra lower-left step, so the ratio of the new and old $G$ agrees with any one $\rho_U$ modulo $z^p$. If the lower responses agree exactly, both conclusions hold exactly. The same argument applies within any parent block containing complete groups for this digit.
+
+\head{A test at the highest pair}
+We adapt the positive and negative power decomposition in \cite[Section 3]{finite}. Only the top four free digits below a paired endpoint need to be read. For $j\ge0$ put
+\[
+ P_j(X)=\prod_{b=0}^{j-1} P(X^{3^b})=3^j+P_{j,+}+P_{j,-}
+\]
+with $+$ and $-$ denoting strictly positive and negative powers. The constant term follows by balanced ternary expansion.
+
+\begin{lemma}\label{lem:rank}
+Let $j=3$, $n=3^j=27$, $v=(1+\sqrt5)/2$ and $\theta=P_{j,+}-v^2P_{j,-}$. In $\Q(v)[X]/(X^n-v)$ the 16 elements
+\[
+ X^i,\quad X^iP_{j,+},\quad X^iP_{j,-},\quad X^iP_j\theta
+ \qquad(0\le i\le3)
+\]
+are independent over $\Q(v)$.
+\end{lemma}
+\begin{proof}
+All coefficients in the power basis lie in $\Z[v]$ since $v$ is a unit. Reduce modulo 11 with $v=4$, valid since $4^2-4-1=11$. The determinant of the minor on rows of degrees zero through fifteen is $2$ modulo 11. Here are details to reproduce the small determinant. Expand $P_j$ using exponents $\pm2,\pm6,\pm18$ in the three factors, taking the positive and negative parts before reduction. Use the four groups of columns in the order displayed, with $i$ increasing in each group. For a term $a X^{27q+r}$, $0\le r<27$, add $a4^q$ to row $r$ if $r<16$, also for negative $q$. Gaussian elimination with the first available nonzero pivot and row swaps gives the pivots before normalization
+\[
+ 1,1,1,1,\ 3,3,9,9,\ 9,9,9,8,\ 6,6,7,4 .
+\]
+The five swaps are at columns $8,9,10,11,14$ (zero based), each with the next row. Thus this minor is nonzero before reduction as well.
+\end{proof}
+
+\subsection{The three rows}
+Write $U_i,V_i$ for two lists of three length-$L$ input blocks, indexed by $i=0,1,2$. Let $S_i=S_{U_i}$ and suppose that
+\[
+ S_i=B f_i(x^b)
+\]
+where $B$ is common and nonzero, $b\ge1$, and $f_i$ are the row polynomials of an admissible table. Write $N_i=S_i^* S_i$, $a=S_0^* S_1$, $c=S_1^* S_2$. We need
+\begin{equation}\label{eq:det}
+ a\ne c,\qquad (N_0-N_2)^2\ne(a-c)(a-c)^* .
+\end{equation}
+To prove the second inequality, cancel the common norm and use the row variable alone. Equality at $1$ and $-1$ would give, for the row values $p,q,r$ at each point,
+\[
+ (p-r)^2\big((p+r)^2-q^2\big)=0 .
+\]
+Since $q$ is odd and $p+r$ even, the two outer rows agree at both points. Their middle entries and sums of end entries coincide, so they are identical or reversals. Thus $N_0=N_2$, forcing $a=c$. Conversely $a=c$ alone implies equal outer norms. If the middle row is palindromic, $a=c$ forces the outer rows to be reversals. Otherwise the middle polynomial is, up to sign, $1\pm x-x^2$, coprime to its reversal. The identity forces the two outer rows to be proportional to the middle one by divisibility. Both outcomes contradict admissibility.
+
+Apply $g=4$ consecutive free digits above these inputs, in increasing order, with one orientation string for the $U$ list and another for the $V$ list. Concatenate the three outputs in row order in each case. Put $m=3^g$, $N=mL$, $X=x^L$, $Y=x^N$. In formulas below $P_j$ and its parts have argument $X$.
+
+\begin{lemma}\label{lem:read}
+Suppose $k\ge1$ and
+\[
+ F_{V_i}-F_{U_i}=z^{k+1}D_i+O(z^{k+2}),\qquad
+ G_{V_i}/G_{U_i}=R(1+z^k H_i+O(z^{k+1}))
+\]
+with $R\in\Q(x)[[z]]$ common and $RR^*=1$. If any of the $g$ digits change, assume also $F_{U_i}-F_{U_0}=z^k A_i+O(z^{k+1})$.
+If the concatenated responses agree through $z^{k+1}$, then all $D_i$ vanish and the three $G$ ratios \emph{after} the gap agree through $z^k$.
+\end{lemma}
+
+\begin{proof}
+Put $B_i=D_i+D_i^*$. By \eqref{eq:norm},
+\[
+ N_i(H_i+H_i^*)=B_i .
+\]
+Also $S_i^*S_r(H_i^*+H_r)=[z^k](G_{V_i}^*G_{V_r}-G_{U_i}^*G_{U_r})$ is a Laurent polynomial supported on $[-L+1,L-1]$. We call the largest absolute exponent the radius.
+
+After $j$ digits a first difference $D$ in the diagonal becomes $3^jD+P_{j,+}(D+D^*)$. Indeed \eqref{eq:linear} multiplies the sum with its star by $P(X^{3^j})$, and positive powers recover the diagonal difference. For changed digits put
+\[
+ A_{i,j}=3^j A_i+P_{j,+}(A_i+A_i^*),\qquad
+ \Theta_i=\sum_{j\ {\rm changed}}\mathcal L_{L3^j,\varepsilon_j}(A_{i,j})
+\]
+with $\varepsilon_j$ the original orientation. Take $\Theta_i=0$ for an empty sum. Thus $\Theta_i^*=-\Theta_i$. After the gap the ratio formula holds with $H_i$ replaced by $T_i=H_i+\Theta_i$, up to a new common multiplier of norm one. Indeed changing the input from $U_i$ to $V_i$ alters the digit multipliers only from degree $k+1$ onward. At each changed digit use \eqref{eq:phase} with row zero as reference. All these assertions concern ratios of nonzero formal units after removing the common $xy$.
+
+The leading upper-left difference of the concatenations must therefore satisfy
+\begin{equation}\label{eq:test}
+ 0=m\sum_i D_i+P_{g,+}\sum_i B_i
+ +P_g\sum_{i<r} Y^{r-i} S_i^*S_r(T_i^*+T_r).
+\end{equation}
+Indeed a two-step off-diagonal path costs $z$ and at its leading order the intervening diagonal contributes $Y^{r-i-1}$. The product of the gap symbol with its star is $P_g$. Changes of diagonal entries on such a path cost at least $z^{k+1}$ in addition to $z$.
+
+\paragraph{The highest free digit.}
+Use $j=g-1$, $n=3^j$ and reduce \eqref{eq:test} modulo $x^{Ln}-v$, so $X^n=v$ and $Y=v^3$. In this calculation multiply out the $P_g$ factor against the displayed phase denominators first. All cross terms vanish except possibly the one due to changing digit $j$. Also
+\[
+ P_{g,+}=3P_{j,+}-v^2P_j
+ =v^{-2} P_{j,+}-v^2 P_{j,-}-nv^2
+\]
+in the quotient, by support and $P(v)=0$. If the top digit changes, its contribution from $P_g\Theta_i$ becomes
+\[
+ -4\varepsilon_j v^{-1} P_j
+ \big(n(A_i-v^2 A_i^*)+\theta(A_i+A_i^*)\big).
+\]
+The four functions $1,P_{j,+},P_{j,-},P_j\theta$ now have coefficients of radius at most $2L-2$. Multiply by $X^2$ and separate the residues of exponents modulo $L$. In each residue the coefficient polynomials in $X$ have degree at most three, so Lemma~\ref{lem:rank} forces all four coefficients to vanish as Laurent polynomials before reduction.
+
+In the changed case put $C_i=A_i+A_i^*$. The coefficient at $P_j\theta$, after division by a common scalar, gives
+\[
+ a(C_1-C_0)+c(C_2-C_1)+v^3 S_0^*S_2(C_2-C_0)=0.
+\]
+All coefficients apart from $v^3$ are rational Laurent polynomials. Since $v^3$ is irrational, $C_2=C_0$ and then $C_1=C_0$ by \eqref{eq:det}. Taking positive parts gives $A_i=0$ for every $i$. Hence the highest-digit contribution vanishes identically. In either case the coefficients of $P_{j,+}$ and $1$ now give
+\[
+ \sum_i B_i=\sum_i D_i=0 .
+\]
+
+\paragraph{Separating the two lags.}
+In \eqref{eq:test} cancel $P_g$. Clear the remaining denominators using $\prod_{b=0}^{g-2}P(X^{3^b})$ of radius $N/3-L$. Each phase numerator at level $b$ has radius at most $L3^b-1$, smaller than that of the factor it replaces. Using the polynomial observation at the start of the proof, each coefficient of $Y,Y^2$ after clearing has radius at most $N/3-1$. The two bands are disjoint because their centers differ by $N$. Hence
+\[
+ T_2=-T_0^*,\qquad a(T_0^*+T_1)+c(T_1^*+T_2)=0 .
+\]
+Set $u=T_0+T_0^*$ and $w=T_1-T_0$. The last equation, its star and $\sum B_i=0$ yield
+\[
+ a(u+w)+cw^*=0,\quad a^*(u+w^*)+c^*w=0,\quad
+ (N_0-N_2)u+N_1(u+w+w^*)=0 .
+\]
+Their determinant up to sign is $N_1((N_0-N_2)^2-(a-c)(a-c)^*)$, nonzero by \eqref{eq:det}. Thus $T_i$ are common and anti-invariant, all $B_i=0$, and positive parts give $D_i=0$.
+\end{proof}
+
+\head{Induction on the number of pairs}
+\begin{proof}[Proof of Theorem~\ref{th:depth}]
+Exterior single digits above all pairs may be discarded. Indeed tensoring the two inputs with outer words of identical response preserves the order by \cite[Theorem 6]{structure}. A fixed triple is the same on the two sides, and $h_+,h_-$ have the same response by \eqref{eq:triple}. All discarded free digits have infinite depth. This also proves the base case of no pairs.
+
+Assume the theorem for fewer than $t$ pairs. Let $q$ be the highest paired endpoint and $l$ its partner. First fix all free orientations in a single word. For a free position $j<q$, vary the assignments of digits above it and consider the resulting lower blocks of length $3^j$, ignoring overall signs. We claim that the smallest order of a response difference among them, including infinity, is exactly $\dep(j)$.
+
+Indeed, if a type I pair is open, varying just its upper digit can change the autocorrelation. The other factors of the lower sign polynomial are common, so their norms cancel in an equality test. If no type I pair is open, each open pair contributes a row of type II. Up to signs these rows are $h_+$ and $h_-$, both occurring. To see this, the two lags of a sign triple $(a,b,c)$ are $b(a+c),ac$. If $a=c$, fixing both lags fixes the row up to sign, precluding rank greater than one. The remaining case gives exactly the two stated possibilities. Thus the lower blocks vary independently at the low endpoints of the open pairs. Apply induction to the complete pairs below $j$, treating those variable endpoints as free. This recomputes their depths with the open pairs removed. The minimum gives the claimed order because a shortest path starting at $j$ cannot use a second pair open at $j$. It could take that pair immediately and shorten the path. Thus after its first step it uses only complete pairs below $j$, and conversely every such continuation is available in the original matching. Removing marks preserves spacing. If no pair is open the lower word is fixed up to sign.
+
+Let $k=\min_{j\in J}\dep(j)$, after dropping exterior digits. Telescope the changes, one at a time. The preceding claim and Section 3 show that the responses agree through degree $k$ and agree exactly if $k=\infty$. At finite $k$, the coefficients through degree $k$ of any lower block stay fixed throughout this telescope for each fixed higher assignment. A change above that block can only negate it, and for a change inside it the same path argument applies using a subset of the assignments.
+
+\paragraph{Conditioning on the top row.}
+Suppose $k<\infty$ and that the responses agree through degree $k+1$. Isolate just the top $g=4$ free digits immediately below $q$. All lower digits, including any additional free ones in that gap, stay in the input blocks. Keep the top digit fixed at $i=0,1,2$ and write the resulting two length-$3^q$ words as gap products on $U_i,V_i$ of length $L=3^{q-g}$. At position $l$ each input has the corresponding fixed row of the top table. Thus $S_{U_i}=B f_i(x^{3^l})$.
+
+These inputs satisfy the hypotheses of Lemma~\ref{lem:read}. Indeed a telescope below the gap preserves the input diagonals through degree $k$. At every changed position in that telescope the ratio on $G$ modulo $z^k$ is a common $\rho_U$ across all rows, since all assignments at that cut give the same $F$ modulo $z^k$. Their product gives the required unit $R$. If a gap digit changes, the free digit at the very bottom of the gap has the same depth as the changed one, so the lower-block claim gives the required agreement of the $F_{U_i}$ modulo $z^k$ across rows.
+
+Lemma~\ref{lem:read} now forces each pair of child responses to agree through degree $k+1$, first below the gap and hence also after it by \eqref{eq:triple}. Furthermore the child $G$ ratios after the gap agree through degree $k$ across rows. In each child the top pair has disappeared, leaving its row as a fixed single digit at $l$. Induction applies with the original set $J$ of changed free positions. Every $j\in J$ must have depth strictly greater than $k$ in that child.
+
+\paragraph{Why the phases cannot agree.}
+At each changed $j$, the lower-block claim within a child shows that, for a fixed top row $i$, all assignments give the same lower response through degree $k$. Here the claim follows by the same cut argument using the induction hypothesis, also when $j$ lies above every remaining pair. Write $E_{ij}$ for the degree-$k$ coefficient of this lower response. The telescope preserves these coefficients as noted above. For any $j$ of original depth $k$, the three $E_{ij}$ cannot all be equal by the original lower-block claim.
+
+Take two rows $i,r$ for which some $E_{ij}\ne E_{rj}$. In the telescope on the child words, every flip now multiplies $G$ modulo $z^{k+1}$ by the corresponding $\rho$ for its row, by the path argument at precision $k+1$. Thus the quotient of the two child ratios equals
+\[
+ 1+z^k\sum_{j\in J}
+ \mathcal L_{3^j,\varepsilon_j}(E_{ij}-E_{rj})+O(z^{k+1})
+\]
+by \eqref{eq:phase}. Nonzero summands have different orders at $x=0$ by \eqref{eq:val}, so the coefficient cannot vanish. This contradicts Lemma~\ref{lem:read} and proves the formula.
+\end{proof}
+
+\head{How large can a delayed family be?}
+We now use the class counts of \cite[Sections 3--5]{large}, which rely on the small-factor input of \cite[Lemma A.1]{fathi}. Theorem~\ref{th:depth} is independent of those counts and that input. Fix $t\ge1$ and sample uniformly among the normalized autocorrelation classes at length $3^a$ of size at least $2^{a-t}$.
+
+With probability $1-O_t(1/a)$ the class consists of a matching on $2t$ positions with all other positions free. One may require the four-digit spacing, since bounded gaps remove only $O_t(a^{2t-1})$ placements. Conditional on this family and a fixed placement, the matching and its $t$ table classes are uniform among $(2t-1)!!\,114^t$ choices. Of the 114 classes up to normalized simultaneous reversal, 102 are type I and 12 are type II. Each autocorrelation class of this form has $2^t$ slices, one per choice of the table orientations. The depth rule is identical in all of them.
+
+\begin{corollary}\label{cor:residual}
+In such a class, any set agreeing through cumulant order $2t+2$ meets at most $2^{t-1}$ different full responses.
+\end{corollary}
+\begin{proof}
+There is at most one per slice by Theorem~\ref{th:depth}. Normalized word reversal takes each slice to its complementary slice and preserves the full response, pairing the sets of possible responses. In any complementary pair of slices, two qualifying words may thus be compared inside the same slice.
+\end{proof}
+
+For $b\ge1$ write $M_b$ for the largest number of words in the whole class such that every two different words in the family have $\nu=b+1$. Let $n_b$ count free positions of depth $b$. Inside one slice the largest number is exactly $2^{n_b}$, by varying only these positions for the lower bound and projecting onto them for the upper bound. Therefore
+\begin{equation}\label{eq:packing}
+ 2^{n_b}\le M_b\le 2^{n_b+t-1}.
+\end{equation}
+For the upper bound use normalized reversal to move every member into one of $2^{t-1}$ chosen slices. This preserves pairwise orders and cannot identify two members of a finite-order family.
+
+\begin{theorem}\label{th:count}
+For $0<\alpha<1$, the probability of $M_t\ge 2^{\lceil\alpha a\rceil}$ tends to
+\[
+ \boxed{\displaystyle
+ (1-\alpha)^{2t}\frac{102\cdot12^{t-1}}{(2t-1)!!\,114^t}.}
+\]
+For any fixed required family size greater than $2^{t-1}$ the same limit holds with the first factor omitted.
+\end{theorem}
+\begin{proof}
+To attain depth $t$ a shortest path must use all the pairs. Number them in increasing order of lower endpoints. Pair one must be type I, all others type II. The path to a position $j$ of depth $t$ requires $l_{i+1}<r_i$ for $i<t$ and $l_t<j<r_t$. A shortcut would be possible if $r_i>l_{i+2}$ for $i\le t-2$, or if $r_{t-1}>j$ for $t\ge2$. Hence for $t\ge2$ the endpoint order is forced to be
+\[
+ l_1,\ l_2,\ r_1,\ l_3,\ r_2,\ \ldots,\ l_t,\ r_{t-1},\ r_t ,
+\]
+where the rule is to start at $l_1$, append $l_i,r_{i-1}$ for $2\le i\le t$, and finish at $r_t$. Conversely this order with the prescribed types makes the last interior gap exactly the set of positions of depth $t$. For $t=1$ the single interior gap works with type I. This proves sharpness in Theorem~\ref{th:depth}.
+
+Thus precisely $102\cdot12^{t-1}$ marked matchings permit depth $t$. On these matchings $n_t$ is the last interior gap size. By \eqref{eq:packing} the exponential event requires $n_t\ge\lceil\alpha a\rceil-t+1$ and is assured by $n_t\ge\lceil\alpha a\rceil$. For a required gap of length $s\ge4$, the number of placements is
+\[
+ \binom{a-4(2t-2)-s}{2t}
+\]
+by removing the reserved gaps. Dividing by $\binom{a-4(2t-1)}{2t}$ gives limit $(1-\alpha)^{2t}$ for either threshold. For a constant requirement greater than $2^{t-1}$, depth $t$ is necessary and a fixed positive gap suffices, giving the second assertion.
+\end{proof}
+
+For example, at $t=2$ the limiting fraction for a family of at least three words, each two first separated at order six, is $34/1083$. The earlier result \cite[Theorem 2]{finite} gives the lower bound by constructing the chain. The converse here concerns the family-size event. For $t\ge2$ it does not determine the probability of a single delayed pair across arbitrary slices.
+
+\head{Scope and verification}
+Katz, Rahman and Ward \cite{katz} analyze the ambiguity of aperiodic autocorrelation. Hayes et al.\ \cite{walsh} relate digital modulation to error suppression order, and Dong, Paz-Silva and Viola \cite{dong} study digital noise characterization and control for telegraph processes. Our order compares two control responses as the coupling varies near zero, with the correlation kept symbolic. The question differs from the order of a low-frequency filter zero.
+
+In this series, \cite{large} treats a single matched pair and the case in which all pairs have equal row autocorrelations. The chain in \cite{finite} allows changes in one final gap. Here a fixed set of oriented tables admits arbitrary simultaneous changes of free positions, with a uniform numerical spacing condition. Neither the depth rule nor the counting argument bounds $K_t$ from above for an arbitrary pair. Changing several table orientations, and the exceptional configurations excluded by the counting estimate, remain possible sources of larger orders.
+
+The accompanying \texttt{depth\_checks.py} checks \eqref{eq:det} for all 228 normalized admissible tables and compares the response polynomials at length 27 by direct signed edge counts. It includes three integer comparisons through $z^6$ at length 243 and 140 modular comparisons through $z^6$ at lengths up to $3^{88}$. It also verifies the shortest-path reduction and the equality case for all 32,054 matchings labeled by the two types through $t=5$. Some tests deliberately use closer spacings. Agreement at a modular evaluation cannot establish a polynomial identity. No computational assumption is needed in the proof.
+
+\begingroup
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\bibitem{dong} W. Dong, G. A. Paz-Silva and L. Viola.
+\href{https://arxiv.org/abs/2304.03735}{Resource-efficient digital characterization and control of classical non-Gaussian noise}. arXiv:2304.03735.
+\bibitem{fathi} K. Fathi.
+\href{https://doi.org/10.5281/zenodo.25112025}{How many strings share a substring record? The sharp power bound and independent reversals}. Zenodo preprint, 2026.
+\bibitem{walsh} D. Hayes, K. Khodjasteh, L. Viola and M. J. Biercuk.
+\href{https://arxiv.org/abs/1109.6002}{Reducing sequencing complexity in dynamical quantum error suppression by Walsh modulation}. arXiv:1109.6002.
+\bibitem{structure} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/results-2026-12-17/structure.pdf}{Peak contrast, length bounds and product structure for binary telegraph controls}. Research note, 2026.
+\bibitem{large} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/stabilization-2026-12-17/extremal.pdf}{Large classes of binary words with identical autocorrelation or telegraph response}. Preprint, 2026.
+\bibitem{finite} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/finite-2026-12-17/finite.pdf}{Finite cumulant classes of binary controls under telegraph noise}. Preprint, 2026.
+\bibitem{cutoff} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/cutoff-2026-12-17/cutoff.pdf}{A uniform cumulant cutoff from large autocorrelation classes}. Preprint, 2026.
+\bibitem{katz} D. J. Katz, A. Rahman and M. J. Ward.
+\href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}. IEEE Trans. Inform. Theory 71 (2025), 3194--3202.
+\end{thebibliography}
+\endgroup
+
+\paragraph{Availability and disclosure.}
+The \href{https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17}{project repository} contains the source and verification code. AI tools assisted with the research, proofs, internal review, writing and code. This preprint has not undergone external peer review.
+\end{document}
