@@ -1,6 +1,8 @@
 # Cumulant separation and exact response classes for binary controls under telegraph noise
 
-**kanami-strinova** · Eight English preprints and a research note · 17 December 2026
+**kanami-strinova** · Nine English preprints and a research note · 17 December 2026
+
+**[Simultaneous reversals and three-row descent for telegraph responses (PDF, 11 pages)](stack.pdf)** · [LaTeX source](stack.tex) · [Verification](#three-row-checks)
 
 **[Polynomial-length separation of telegraph responses and a rigidity theorem for odd lengths (PDF, 11 pages)](doubling.pdf)** · [LaTeX source](doubling.tex) · [Verification](#doubling-and-odd-stack-checks)
 
@@ -25,6 +27,20 @@ For a stationary symmetric two-state Markov chain with nearest-neighbor correlat
 $$W_s(g,r)=\mathbb E\exp\left(ig\sum_{j=1}^n s_j X_j\right).$$
 
 How many cumulants are needed to distinguish two responses? Which words have identical responses for **all** couplings and correlations?
+
+## Simultaneous reversals and three-row descent
+
+At length $3^a$, let $t=a-\log_2|\mathcal A(s)|$ be the deficit in the size of the normalized autocorrelation class. Write $\nu$ for half the first unequal cumulant order as a polynomial in the correlation, taking $\nu=\infty$ for full equality.
+
+**[Theorem 1](stack.pdf) excludes an entire family of shortest counterexamples.** Suppose the two ternary positions immediately below the highest digit each supply a free factor $(1,\pm1,-1)$. Compare the word to **any** autocorrelation partner. If $t+1<\nu<\infty$, a shorter pair exists with finite index $\nu'$ and deficit $t'$ satisfying
+
+$$t'\le t,\qquad \nu\le \nu'+\min\{1,t-t'\}.$$
+
+Thus a shortest counterexample to $\nu\le1+Ct$ for any fixed $C\ge1$ cannot have these positions. The proof allows simultaneous changes below and within the gap, even when the three rows have different autocorrelations.
+
+For an odd number of odd-length rows with aligned symbols and a gap of at least two free digits, Theorem 2 gives an exact formula under a coprimality or common-autocorrelation hypothesis. Theorem 3 treats the remaining reciprocal three-row case with unequal row autocorrelations. Reversing a nonempty proper subset of the gap there first separates the outputs at cumulant four or six. A length-243 example changes all three rows and first separates at six.
+
+**The general bound $K_t=O(t)$ remains open.** Shortening can lead to a word without the required free positions. Several independent upper factors can also obstruct alignment. This AI-assisted preprint has not undergone external peer review.
 
 ## Polynomial length and odd stacks
 
@@ -163,6 +179,15 @@ B = --++++--++++++---- -++-+--++-+-+--+-+ ++----++------++++
 ## Reproducibility
 
 Run the commands from the repository root with Python 3.10 or newer and assertions enabled.
+
+### Three-row checks
+
+~~~bash
+python stack_checks.py
+python stack_examples.py
+~~~
+
+[Rank and coefficient certificates](stack_checks.py) cover 33 signed masks and the four weights in Lemma 5. [Exact integer tests](stack_examples.py) check all 3,520 within-class pairs among 1,024 normalized length-81 words with the specified two free positions, plus 276 further comparisons through length 6,561. Keep [chain_checks.py](chain_checks.py) in the same directory. The output comparison uses signed edge subsets independently of the row matrices.
 
 ### Doubling and odd-stack checks
 
@@ -327,9 +352,17 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild each PDF by passing its source to Tectonic, for example `tectonic doubling.tex`. The [doubling-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/doubling-2026-12-17) tag adds the polynomial-length construction and odd-stack theorem. The [orientations-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/orientations-2026-12-17) tag gives the all-orientation criterion and the exact single-pair limit. The [depth-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17) tag adds the sharp bound for fixed tables and the exact family-size limit. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild each PDF by passing its source to Tectonic, for example `tectonic stack.tex`. The [stack-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stack-2026-12-17) tag adds the three-row descent theorem and simultaneous changes. The [doubling-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/doubling-2026-12-17) tag adds the polynomial-length construction and odd-stack theorem. The [orientations-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/orientations-2026-12-17) tag gives the all-orientation criterion and the exact single-pair limit. The [depth-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17) tag adds the sharp bound for fixed tables and the exact family-size limit. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
+@misc{kanami2026stack,
+  author = {{kanami-strinova}},
+  title = {Simultaneous reversals and three-row descent for telegraph responses},
+  year = {2026},
+  note = {Preprint, 17 December 2026},
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/stack-2026-12-17/stack.pdf}
+}
+
 @misc{kanami2026doubling,
   author = {{kanami-strinova}},
   title = {Polynomial-length separation of telegraph responses and a rigidity theorem for odd lengths},
@@ -406,6 +439,10 @@ Rebuild each PDF by passing its source to Tectonic, for example `tectonic doubli
 The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](https://github.com/kanami-strinova/telegraph-response/commit/0fab17b953031de17dfe1af82af567e7541cf94e)) and [supplement](supplement.pdf) ([source](supplement.tex), [second commit](https://github.com/kanami-strinova/telegraph-response/commit/051c89f4d55e9d4478b15a28eda304bc79456025)) remain available. The unified paper supersedes both and has its own theorem numbering.
 
 ## 中文摘要
+
+[同步反转与三行归约](stack.pdf)处理长度 $3^a$、最高位下方连续两个位置都是自由位的全部自相关伙伴。令 $t=a-\log_2|\mathcal A(s)|$，首差指标 $\nu$ 为首次不同的累积量阶数的一半。若 $t+1<\nu<\infty$，一定存在更短的等自相关序列对，亏损 $t'\le t$，有限首差满足 $\nu\le\nu'+\min\{1,t-t'\}$。因此对任意固定 $C\ge1$，若 $\nu\le1+Ct$ 存在有限首差反例，最短反例不可能具有这两个自由位。
+
+允许下层和间隔位同时改变，也允许各行自相关不同。三行自反且行间自相关不同的情形下，只反转间隔中非空真子集时，首差必在第四或第六阶。另有一个长度 243 的例子，三条下层序列全部改变，到第六阶才分开。多上层因子无法统一对齐，或缺少连续自由位的构型仍待解决。一般的 $K_t=O(t)$ 仍是开放问题。
 
 [多项式长度构造与奇数长度刚性定理](doubling.pdf)解决了不限制长度形状时的多项式构造问题。对任意 $k\ge1$，存在两条平衡符号序列，首次在第 $2k$ 阶累积量分开，长度为 $O(k^{\log_2 216})$。四块恒等式把首差指标从 $k$ 提到 $2k+1$，长度乘以 36。若 $k=2^{j+1}-1$，只需 $4\cdot36^j$ 个槽。预先给定任意 $0<\rho<1$，长度再乘一个只依赖 $\rho$ 的常数，同一对序列便能在整个 $0<|r|\le\rho$ 上同时成立。尚未证明多项式长度下可用一对序列覆盖整个 $0<|r|<1$。
 

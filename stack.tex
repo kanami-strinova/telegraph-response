@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00686B}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Simultaneous reversals and three-row descent for telegraph responses},
+ pdfauthor={kanami-strinova}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Three-row descent for telegraph responses}
+\fancyhead[R]{\small\color{ink}kanami-strinova}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{3pt}\linespread{1.08}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\head}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\AC}{\mathcal A}
+\newcommand{\TC}{\mathcal T}
+\newcommand{\dg}{^\dagger}
+\newcommand{\hm}{\mathcal M}
+\newcommand{\thresh}{\Lambda}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathbb A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\infm}{\infty}
+\newcommand{\pp}{\mathcal P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Simultaneous reversals and three-row\\[3pt]descent for telegraph responses}\\[10pt]
+{\large\href{https://github.com/kanami-strinova}{kanami-strinova}}\\[3pt]
+{\small Research preprint \enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+
+
+\begin{abstract}
+We compare binary controls under symmetric telegraph noise. For a word of length $3^a$ with two free ternary positions immediately below its highest digit, we treat every partner with the same aperiodic autocorrelation. A finite separation index either satisfies the bound $t+1$ in the autocorrelation deficit $t$ or reduces to a shorter comparison. The index can increase by one in passing from the shorter pair to the original only if the deficit increases. The proof includes a reciprocal three-row case in which the first variation can vanish. A partial reversal of the gap in this case separates at cumulant four or six. For more rows we give an exact formula under a common change of row symbols and either a coprimality or an equal-autocorrelation condition. The general linear bound remains open.
+\end{abstract}
+
+\head{The reduction}
+Let $X_0$ be a fair sign. Let the ratios $X_{i+1}/X_i$ be mutually independent signs of mean $x$, independent of $X_0$. For a word $s\in\{\pm1\}^n$ write
+\[
+ S_s(x)=\sum_{i=0}^{n-1}s_i x^i,\quad F_s(x,y^2)=\E\prod_{i=0}^{n-1}(1+y s_i X_i),\quad
+ \nu(s,w)=\ord_{z=0}(F_s(x,z)-F_w(x,z)).
+\]
+We compare words of equal length over $\Q(x)$, with $\ord 0=\infty$. The characteristic function of $\sum_i s_i X_i$ is $\cos^n(u)F_s(x,-\tan^2u)$. By taking logarithms at zero, if $\nu=k<\infty$ and $D=[z^k](F_s-F_w)$ then the first unequal cumulant has order $2k$ and difference $(2k)!\,D$. At a numerical correlation this conclusion holds wherever $D(x)\ne0$.
+
+Star inverts $x$ and fixes $z$. Let $\AC(s)$ be the set of words with first sign $+1$ and the same $S_sS_s^*$, retaining distinct reversals. This equality fixes the coefficient of $z$ in $F_s$, and conversely. At length $3^a$ put
+\[
+ t(s)=a-\log_2|\AC(s)|.
+\]
+This is a nonnegative integer \cite{large}. The least positive uniform bound on finite indices within classes of deficit at most $t$ is denoted by $K_t$. Earlier results give $t+1\le K_t<\infty$ \cite{finite,cutoff}. The obstruction to a linear upper bound is the worst case over all $a$.
+
+Use $\cat$ for concatenation and $H\otimes U$ for the concatenation of the words $H_iU$. For $m$ signed rows $U_i$ of length $n$, set
+\begin{equation}\label{stack}
+ h_e=(1,e,-1),\quad H_\epsilon=h_{\epsilon_{g-1}}\otimes\cdots\otimes h_{\epsilon_0},\qquad
+ U(\epsilon)=\mathop{\Vert}_{i=0}^{m-1}(H_\epsilon\otimes U_i).
+\end{equation}
+The $g$ free positions, called the gap, are inserted above the row digits. Use $g\ge2$ throughout.
+
+\begin{theorem}[Three-row descent]\label{main}
+Suppose $s=U(\epsilon)$, $m=3$, $n=3^b$ and $t=t(s)$. For every $v\in\AC(s)$ with $t+1<\nu(s,v)<\infty$ there is a pair $s',v'$ with equal autocorrelation, of length $n$ or $3n$, with finite index and
+\[
+ \boxed{\quad t(s')\le t,\qquad
+ \nu(s,v)\le \nu(s',v')+\min\{1,t-t(s')\}.\quad}
+\]
+No restrictions are imposed on the row autocorrelations or the choices reversed in $v$.
+\end{theorem}
+
+In particular a shortest counterexample to $\nu\le 1+C\,t$ for any fixed $C\ge1$ cannot have these two free positions. The conclusion is local. Iteration can stop as soon as the shorter word loses this form.
+
+\paragraph{Context.}
+Phase retrieval describes ordinary autocorrelation partners by factor reversals \cite{katz}. The common change of symbols used below is a special case of the static factorization in \cite[Lemma 22]{usevich}. Telegraph noise spectroscopy uses control sequences to reconstruct higher-order correlations \cite{ramon,curtis}. Our question concerns the first unequal coefficient of a single pair of responses. In this series, \cite{orient} treated simultaneous changes on spaced disjoint pairs of digits. The odd-row theorem of \cite{double} fixed every row and imposed a common row autocorrelation. Here the rows may change along with the gap. The main additional difficulty is a reciprocal factor for which a linear test loses information.
+
+\head{Two exact tests}
+For each row use the transfer product
+\begin{equation}\label{mat}
+ M_U=\prod_{i=0}^{n-1}\begin{pmatrix}1&yU_i\\xyU_i&x\end{pmatrix}
+ =\begin{pmatrix}F_U&yx^{n-1}G_U^*\\xyG_U&x^nF_U^*\end{pmatrix},
+ \qquad F_UF_U^*-zG_UG_U^*=(1-z)^n .
+\end{equation}
+Expansion by paths gives this form with $G_U(x,0)=S_U$, and the determinant gives the last identity. Coefficients of $G_U$ have support in $[0,n-1]$ in $x$. Positive-order coefficients of $F_U$ have support in $[1,n-1]$ since the exponent sums alternating gaps in a nonempty even subset. Hence a first difference of $G_UG_U^*$ at degree $k$ is equivalent to a first difference of $F_U$ at $k+1$, by taking positive powers in the determinant identity.
+
+Compare $U(\epsilon)$ to $U'(\epsilon')$. Use $S_i,F_i,G_i$ for the original rows, primes for the second array, and $\Delta$ for primed minus unprimed. Assume the rows are \emph{aligned}, meaning
+\[
+ S'_i=R S_i\quad(0\le i<m),\qquad RR^*=1,\qquad R\in\Q(x).
+\]
+Equivalently $\Delta(S_i^*S_j)=0$ for all $i,j$, as is seen by taking the ratio at row zero. Write
+\[
+ C_{ir}=G_i^*G_r,\quad
+ d=\min_{i,r}\ord_z\Delta C_{ir},\qquad q=\min_i\nu(U_i,U_0).
+\]
+Let $I=\{j:\epsilon'_j\ne\epsilon_j\}$ and set $q_I=q$ if $I\ne\varnothing$, $q_I=\infty$ otherwise. For an independent variable $Y$ put $A=\sum S_iY^i$, extend star by inverting $Y$, and set $A^r=Y^{m-1}A^*$.
+
+\begin{theorem}[Aligned rows]\label{regular}
+Let $m,n$ be odd and the rows aligned. Suppose either that $A,A^r$ are coprime in $\Q(x)[Y]$, or that all $S_iS_i^*$ are equal. Then
+\[
+ \boxed{\quad\nu(U(\epsilon),U'(\epsilon'))=1+\min(d,q_I).\quad}
+\]
+In particular, if the row autocorrelations differ and the gap changes, the coprime case always separates at cumulant four.
+\end{theorem}
+
+For three rows set $N_i=S_i^*S_i$. The other case needed is
+\begin{equation}\label{sing}
+ l=S_0^*S_1=S_1^*S_2,\qquad N_1\ne N_0,\qquad w=S_0^*S_2 .
+\end{equation}
+It implies $N_2=N_0$ and $A^r=(S_1^*/S_1)A$. Reversing the entire second word preserves the response, complements $I$ and preserves alignment under \eqref{sing}, up to a common sign.
+
+\begin{theorem}[Reciprocal three rows]\label{special}
+Assume \eqref{sing}, alignment and odd $n$. After an overall reversal if necessary, suppose at least one gap position is unchanged. Put $k=d$ for $I=\varnothing$ and $k=1$ otherwise. If $k=\infty$ the responses coincide. For finite $k$ form the triple
+\[
+ \mathcal D=[z^k]\Delta\bigg(\sum_i C_{ii},\,C_{01}+C_{12},\,C_{02}\bigg).
+\]
+Then
+\[
+ \boxed{\quad \nu(U(\epsilon),U'(\epsilon'))=
+ \begin{cases} k+1&\mathcal D\ne0,\\ k+2&\mathcal D=0.\end{cases}\quad}
+\]
+\end{theorem}
+
+For a nonempty proper change of the gap, the fourth and sixth cumulants thus suffice. For example take $U'=U$ with rows $(1,1,-1),(1,1,1),(-1,1,1)$. Then \eqref{sing} holds and $\mathcal D=0$, so changing one of two gap positions gives index three at length $81$. Keeping the first two rows and replacing the third by the first in both arrays gives index two. Indeed the two quadratics in $Y$ then have common nonzero roots only if $S_1/S_0=S_1^*/S_0^*$, which fails.
+
+\head{The first variation}
+Put $X=x^n$, $h_j=n3^j$, $N=n3^g$, and specialize $Y=x^N$ when evaluating a response. Define
+\[
+ P(v)=3-v^2-v^{-2},\qquad
+ P_j=\prod_{a<j,\ a\ge0}P(X^{3^a})=3^j+P_{j,+}+P_{j,-}.
+\]
+The last terms collect positive and negative powers of $X$. The constant follows by uniqueness of balanced ternary digits. For $D$ supported on $[1,n-1]$ put
+\[
+ D_j=3^jD+P_{j,+}(D+D^*),\quad
+ \Omega_j(D)=\frac{x^{-h_j}D_j-x^{h_j}D_j^*}{P(x^{h_j})},\quad
+ \Omega_J=\sum_{j\in J}\epsilon_j\Omega_j.
+\]
+The symbol $D_j$ here means the image of $D$ through $j$ digits. We use $\Omega_{\rm all}$ for the sum over all positions.
+
+\paragraph{One digit.}
+At length $h$ put $a=F$, $b=x^hF^*$, $\delta=x^h(1-z)^h$. Multiplication in \eqref{mat} for $h_e\otimes U$ changes $F,G$ to
+\[
+ a^3-b(ab-\delta),\qquad m_eG,\qquad m_e=e\delta+a^2-b^2.
+\]
+Thus diagonals ignore the orientation. A leading difference $D$ in $F$ becomes $3D-x^{2h}(D+D^*)$. Its sum with its star is multiplied by $P(x^h)$, so taking positive powers after $j$ steps gives $D_j$. At position $j$ the leading relative change in $m_e$ caused by this difference is
+\[
+ \alpha_e(D_j)=\frac{2(D_j-x^{2h_j}D_j^*)}{1+ex^{h_j}-x^{2h_j}}.
+\]
+Directly $\alpha_-=\alpha_+^*$ and $\alpha_e-\alpha_e^*=4e\Omega_j(D)$. Also $m_{-e}=-x^{2h}m_e^*$, so $m_e^*m_e$ ignores orientation at all orders.
+
+\paragraph{Poles and degrees.}
+If $D\ne0$ then $D_j$ has support in $[1,h_j-1]$ and the same lowest power as $D$. Thus
+\begin{equation}\label{deg}
+ \deg_\infty\Omega_j(D)=-h_j-\ord_x D .
+\end{equation}
+Here $\deg_\infty$ is numerator degree minus denominator degree. Each summand has a genuine pole away from zero. Its numerator has two disjoint supports with total span below $2h_j$, whereas $x^{2h_j}P(x^{h_j})$ has degree $4h_j$ and nonzero constant. Distinct positions have disjoint pole sets, since the root moduli of $P$ are $(1+\sqrt5)/2$ and its reciprocal. No row symbol or its star vanishes at any such pole. Indeed the cleared denominator reduces modulo two to $(1+x^{h_j}+x^{2h_j})^2$, coprime to $1+\cdots+x^{n-1}$ since $n\mid h_j$. Unit end coefficients preserve any common factor under reduction.
+
+\paragraph{Lifting all the rows.}
+Use $A_i,Z_i$ for the lifted $F,G$ of $H_\epsilon\otimes U_i$, and write
+\[
+ V_{ir}=Z_i^*Z_r/P_g,\quad B_i=V_{ii}.
+\]
+In either test let $k=\min(d,q_I)$, which agrees with Theorem~\ref{special} under its hypotheses. For finite $k$ write $D(i)=[z^k](F_i-F_0)$ when $I\ne\varnothing$, and zero otherwise. Then
+\begin{align}
+ \Delta A_i&=O(z^{k+1}),\qquad \Delta V_{ir}=O(z^k),\nonumber\\
+ [z^k]\Delta V_{ir}
+ &= [z^k]\Delta C_{ir}
+ -4 S_i^*S_r\big(\Omega_I(D(r))-\Omega_I(D(i))\big).\label{variation}
+\end{align}
+Indeed $\Delta F_i=O(z^{k+1})$ by \eqref{mat}. The ratio of the changed to the original digit multipliers at fixed input has norm one. Relative to row zero, its first possible change is $-4\epsilon_j\Omega_j(D(i))$ at order $k$, by the formula for $\alpha_e$. Row zero's common ratio cancels between the two entries in a product. The constant term in $z$ of the full multiplier's norm is $P_g$, giving \eqref{variation}.
+
+Each diagonal path through the row matrices uses equally many upper and lower off-diagonals. Pairing them in order gives factors $zY^{r-i}P_gV_{ir}$ at leading order, including intervening lower diagonals. Paths with two or more pairs have difference of order at least $k+2$. Thus the outputs agree through $k$, and the difference at $k+1$ is
+\begin{equation}\label{leading}
+ \sum_i[z^{k+1}]\Delta A_i+P_g\sum_{i<r}Y^{r-i}[z^k]\Delta V_{ir}.
+\end{equation}
+By \eqref{mat}, adding the star of this expression and dividing by $P_g$ gives
+\begin{equation}\label{bilateral}
+ \sum_{i,r}Y^{r-i}[z^k]\Delta V_{ir}.
+\end{equation}
+Vanishing is equivalent because \eqref{leading} has strictly positive support in $x$. If $k=\infty$ the same argument applies to each truncation, proving full equality.
+
+\head{Separation of the lag coefficients}
+Write $\Omega_I(D)=f(X)D+h(X)D^*$, where $h=-f^*$ and
+\begin{equation}\label{fun}
+ f=\sum_{j\in I}\epsilon_j
+ \frac{X^{-3^j}(3^j+P_{j,+})-X^{3^j}P_{j,-}}{P(X^{3^j})}.
+\end{equation}
+The following lemma separates the variation of the original rows from the variation of the gap.
+
+\begin{lemma}\label{rank}
+Let $C,R,T$ be Laurent polynomials in $x,Y$ over $\Q$, with respective $x$ supports contained in
+\[
+ [-n+1,n-1],\qquad[-n+2,2n-2],\qquad[-2n+2,n-2].
+\]
+Suppose $C+fR+hT=0$ after substituting $Y=X^{3^g}$. Then $C=0$ with $Y$ independent. If $I=\{0\}$ then $fR+hT=0$ with $Y$ independent. If $I$ contains a positive position then $R+T=0$ with $Y$ independent.
+\end{lemma}
+\begin{proof}
+In each residue modulo $n$ remove $x^r$, $0\le r<n$. The remaining powers of $X$ for $C,R,T$ lie respectively in $[-1,0],[-1,1],[-2,0]$, with coefficients in $\Q[Y^{\pm1}]$. We use the same letters for these three expressions. For $I$ empty the conclusion is immediate. For $I=\{0\}$ multiply by $P(X)$. The extreme powers $-3,2$ force the two coefficients of $C$ to vanish. All powers from $-3$ through $2$ are distinct modulo $3^g$, so the second conclusion follows.
+
+Here are the small rank computations used below. A column $a[i:j]$ denotes the list $X^i a,\ldots,X^j a$. For $g=2$ and $1\in I$ the eight columns
+\[
+ 1[-1:0],\qquad f[-1:1],\qquad h[-2:0]
+\]
+are independent over $\Q(X^9)$. For $g\ge3$ set $Z=X^{27}$, $p=P_{3,+}$, $s=P_{3,-}$ and take $f_0,h_0$ from just the first three positions. Over $\Q(Z)$ use the lists
+\[
+ L=(1[-2:1],f_0[-1:1],h_0[-2:0]),\qquad M=(p[-2:1],s[-2:1]).
+\]
+The ranks are as follows.
+\[
+\begin{array}{lrrr}
+\toprule
+ I\cap\{0,1,2\} & \text{signed masks}& \operatorname{rank}L & \operatorname{rank}(L,M)\\
+\midrule
+ \varnothing&1&4&12\\
+ \{0\}&2&8&16\\
+ \text{contains 1 or 2}&24&10&18\\
+\bottomrule
+\end{array}
+\]
+For reproducibility the following finite calculation gives the lower bounds. Use $b=2,3$ respectively. Loop over $\{-1,0,1\}^b$ as the coefficients in \eqref{fun}, retaining just the six masks with nonzero last entry when $b=2$. Multiply every column by $P_b$. For each term $aX^{3^b q+r}$ with $0\le r<3^b$, add $a2^q$ to row $r$ modulo $1009$. Gaussian elimination gives the ranks displayed and eight for $b=2$. This specialization certifies nonzero minors over the function field. The only nontrivial upper bound is eight for $L$ in the second row, since multiplication by $P(X)$ then confines the powers to $[-4,3]$. The accompanying code implements this calculation.
+
+Thus the conclusion holds for $g=2$ and whenever all changes are among the first three positions. In the remaining case let $u,v$ be 27 times the functions $f,h$ for the tail, using $Z$ as variable and restarting the index at zero. Applying the tail to $D_3=27D+p(D+D^*)$ gives
+\[
+ fR+hT=f_0R+h_0T+uR+vT+(up+vs)(R+T)/27.
+\]
+Here $u\ne0$ since the summands of the tail $f$ have distinct lowest exponents $3^j$ at zero. Independence of the eight columns of $M$ modulo $L$ gives $R+T=0$ coefficientwise. If $I$ meets $\{1,2\}$ the full rank of $L$ gives $R=T=C=0$. If the low mask consists of position zero, then $R=-T$ uses powers $-1,0$. Clear $P(X)$ in
+\[
+ C+(u-v)R+(f_0-h_0)R=0.
+\]
+The extreme powers force $C+(u-v)R=0$ over $\Q(Z)$, and then $R=0$.
+
+If the low mask is empty, $u-v$ does not belong to $\Q(Y)$. Indeed up to the factor 27 it is a signed sum of
+\[
+ 3^j(Z^{-3^j}+Z^{3^j})/P(Z^{3^j})
+\]
+over tail positions. At any chosen position $j$ there is a pole at the positive real $Z$ with $Z^{3^j}=(1+\sqrt5)/2$. Rotating $Z$ by a primitive $3^{j+1}$-st root fixes $Y$ and takes this pole to a regular point, since other positions have different pole moduli. Thus $C+(u-v)R=0$ coefficientwise forces $C=R=0$ in this case too.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{regular}}
+We use the following consequence of \cite[Lemma 5]{double}. For $B=\sum S_i b_iY^i$, where $b_i\in\Q(x)$ depends only on the row normalized by its first sign,
+\begin{equation}\label{rigidity}
+ A^*B+AB^*=0\quad\Longrightarrow\quad
+ b_i=b_0\text{ for all }i,\qquad b_0^*=-b_0.
+\end{equation}
+For coprime $A,A^r$ divisibility gives $A\mid B$, so the assertion follows from the degrees. For common autocorrelation the cited lemma states the conclusion for anti-invariant weights. Its proof gives precisely the divisibility needed for arbitrary weights. After removing the common row factor, the gcd of the array and its reversal depends only on $Y$ and divides each signed position polynomial for a distinct normalized row. This step concerns $A$ alone and uses odd $m,n$. Thus the gcd also divides $B$, regardless of the star of the weights. Cancelling it and its reversal gives the coprime argument. The common quotient is anti-invariant by the original identity.
+
+Let $k<\infty$ and suppose the outputs still agree at $k+1$. For a unit $\rho$ of norm one we can write
+\[
+ G'_i/G_i=\rho(1+z^k b_i+O(z^{k+1})),\quad
+ [z^k]\Delta C_{ir}=S_i^*S_r(b_i^*+b_r).
+\]
+Indeed all ratios agree modulo $z^k$ by the products with row zero. Divide the row-zero ratio by the formal square root of its norm with constant term one. This gives the required $\rho$. Alignment ensures $b_i$ depends only on the normalized row.
+
+In \eqref{bilateral} let $C$ be the sum using $[z^k]\Delta C_{ir}$ in place of the lifted differences. By \eqref{variation} the remaining part is $fR+hT$, with
+\[
+ R=-4\sum_{i,r}Y^{r-i}S_i^*S_r(D(r)-D(i))
+\]
+and $T$ formed by starring only the $D$'s. These have the supports of Lemma~\ref{rank}. Thus $C=0$ with independent $Y$, so \eqref{rigidity} makes all $b_i$ equal and anti-invariant. This gives $d>k$. Hence $I\ne\varnothing$ and $q=k$.
+
+For $I=\{0\}$ use the separated identity for $fR+hT$ with weights $\Omega_I(D(i))$. They are anti-invariant, so \eqref{rigidity} forces them all to equal zero, the value at row zero. Equation~\eqref{deg} gives $D(i)=0$. Otherwise use $R+T=0$ with weights $(x-x^{-1})(D(i)+D(i)^*)$, again anti-invariant. The same conclusion follows by positive support. Either contradicts $q=k$, proving Theorem~\ref{regular}.
+
+\head{Recovering the outer lag}
+The reciprocal case requires one more order. The following calculation isolates the lag between the outer rows even when the two adjacent lags cancel.
+
+\begin{lemma}\label{outer}
+Let $w=S_0^*S_2$, let $C$ have support in $[-n+1,n-1]$ and let $E(j)$ be rational polynomials supported on $[1,n-1]$. If
+\[
+ \deg_\infty\bigg(C+w\sum_{j=0}^{g-1}\Omega_j(E(j))\bigg)\le -N+n-1,
+\]
+then $C=0$ and all $E(j)=0$. Take $\deg_\infty 0=-\infty$.
+\end{lemma}
+\begin{proof}
+Multiply by $P_2=P(X)P(X^3)$ and take nonnegative powers in the expansion at infinity. They vanish by hypothesis. Terms $j\ge2$ contribute none by \eqref{deg}, since $\deg_\infty w=n-1$ and $\deg_\infty P_2=8n$. For each $0\le r<n$ combine the coefficients at powers $r+an$, $a=0,2,6,8$, with weights $10,7,30,21$ respectively. The result is
+\begin{equation}\label{eleven}
+ 33[x^{-n+r}]wE(1)-42[x^{n+r}]wE(1)=0.
+\end{equation}
+For a direct verification, the factors of $C,wE(0),wE(1)$ after clearing are
+\[
+ P_2,\quad X^{-1}P(X^3),\quad (3X^{-3}-X^{-1}+X)P(X),
+\]
+and the factors of $wE(j)^*$ are the negatives of the corresponding reversed Laurent polynomials. In each residue apply the four weights after shifts $[-1,0]$ for $C$, $[-1,1]$ for $wE(j)$ and $[-2,0]$ for $wE(j)^*$. Only the shifts $-1,1$ of the third factor survive.
+
+If $E(1)\ne0$, scale it to a primitive integer polynomial. Divide \eqref{eleven} by three and reduce modulo 11. All coefficients of $wE(1)$ in $[n,2n-1]$ vanish modulo 11. This contradicts the highest nonzero coefficient of $E(1)$ modulo 11 since $w$ has leading coefficient $\pm1$ at $n-1$.
+
+Now $C+w\Omega_0(E(0))$ has degree at infinity at most $-8n-1$ by \eqref{deg} and the hypothesis. Multiplying by $P(X)$ gives a Laurent polynomial supported in $[-3n+1,3n-1]$, necessarily zero. The pole argument in Section 3 gives $E(0)=0$, hence $C=0$. Any remaining nonzero terms have distinct leading degrees by \eqref{deg}, each strictly larger than $-N+n-1$ after multiplication by $w$. This is impossible.
+\end{proof}
+
+\head{Proof of Theorem~\ref{special}}
+Use $[j]$ for $[z^j]$ and put
+\[
+ L=V_{01}+V_{12},\quad W=V_{02},\quad T=(V_{01}-V_{12})/(2l),
+ \qquad D=[1](F_1-F_0)\ne0.
+\]
+The corresponding entries before lifting will be denoted $L_c,W_c,T_c$ using $C$ in place of $V$. In particular $L(0)=2l$, $W(0)=w$, $T(0)=0$, where evaluation is at $z=0$. The output is exactly
+\begin{equation}\label{three}
+ A_0A_1A_2+zYP_g(V_{01}A_2+V_{12}A_0)+zY^2P_g W A_1^*.
+\end{equation}
+At order $k$ the gap contributions in \eqref{variation} cancel in $L$ and vanish in $W$ and $B_i$. Indeed for partial changes $k=1$, the two outer autocorrelations agree and both adjacent products have constant $l$. Thus \eqref{bilateral} consists of the three entries of $\mathcal D$ at lags zero, one and two and the reflected nonzero lags. Their supports are disjoint, proving the first branch of the test.
+
+Suppose $\mathcal D=0$. From $WW^*=B_0B_2$ we have $[k]\Delta(B_0+B_2)=0$ since $N_0=N_2$. Thus $[k]\Delta B_1=0$. These relations also hold before lifting. The determinant and positive support give
+\begin{equation}\label{cancel}
+ [k+1]\Delta F_1=[k+1]\Delta(F_0+F_2)=0
+\end{equation}
+and the same with $A_i$ in place of $F_i$.
+
+\subsection{Consequences of one more cancellation}
+Assume for contradiction that the outputs agree through $k+2$. From \eqref{three},
+\begin{equation}\label{residual}
+ 0=[k+2]\Delta(A_0A_1A_2)+YP_g(\lambda+Y\omega),\qquad
+ (\lambda,\omega)=[k+1]\Delta(L,W).
+\end{equation}
+Indeed the two adjacent changes at $k$ sum to zero and multiply equal first-order outer diagonals. Changes in the other diagonal factors cancel by \eqref{cancel}. The first term of \eqref{residual} equals $\sum_i[k+2]\Delta A_i$, again by \eqref{cancel} and $[1]A_0=[1]A_2$. Its degree is at most $N-1$. Since $P_g\lambda$ has degree at most $N-1$ too, $\deg_\infty\omega\le -N+n-1$.
+
+We claim that
+\begin{align}
+ \omega&=[k+1]\Delta W_c+2w\sum_j\Omega_j(E(j)),\label{omega}\\
+ E(j)&=[k+1]\big(\epsilon'_j(F'_2-F'_0)-\epsilon_j(F_2-F_0)\big).\nonumber
+\end{align}
+For equal gaps the two changes in the outer inputs are opposite at order $k+1$ by \eqref{cancel}. In the product of the starred multiplier for row zero and the multiplier for row two, their relative contribution is therefore $\alpha_e-\alpha_e^*$ applied to the row-two change after the lower digits. This gives \eqref{omega}, since $\Delta W_c$ vanishes through $k$.
+
+For partial changes, $k=1$. In each array the two outer rows agree through first order in $F$. At each digit the product of their multipliers can first be computed using the average of the two outer input diagonals. Its norm is orientation independent and the two arrays have the same average through order two by \eqref{cancel}. This holds after each lift since the first-order outer inputs agree. The deviations from the average are opposite at order two. Applying $\alpha_e-\alpha_e^*$ to half the outer difference gives $2e\Omega_j$ of the original outer difference at that order. Subtracting the two arrays proves \eqref{omega} also in this case.
+
+Lemma~\ref{outer} gives $\omega=0$ and $E(j)=0$ for every $j$. An unchanged digit exists, so \eqref{cancel} yields $[k+1]\Delta F_i=0$ for all rows. Consequently $\Delta A_i=O(z^{k+2})$ and $\Delta B_i=O(z^{k+1})$. Also
+\begin{equation}\label{diag}
+ [k+2]\Delta(A_0A_1A_2)+\big([k+2]\Delta(A_0A_1A_2)\big)^*
+ =P_g\sum_i[k+1]\Delta B_i .
+\end{equation}
+Each $[k+1]\Delta B_i$ equals $[k+1]\Delta C_{ii}$ by the diagonal lift and the determinant.
+
+\subsection{Equal gaps}
+Let $e=[k]\Delta C_{01}=-[k]\Delta C_{12}$. We have
+\[
+ \lambda=[k+1]\Delta L_c+4e\Omega_{\rm all}(D).
+\]
+Indeed the multipliers agree between arrays through $k+1$. The difference of the first-order relative multipliers on the adjacent products is $4\Omega_{\rm all}(D)$, from $\alpha_{\epsilon_j}-\alpha_{\epsilon_j}^*$ and the equality of the first-order outer inputs. Add the star of \eqref{residual} and divide by $P_g$. Using \eqref{diag}, the terms other than
+\[
+ 4(Ye-Y^{-1}e^*)\Omega_{\rm all}(D)
+\]
+have $x$ support in $[-n+1,n-1]$ at each independent lag. Apply Lemma~\ref{rank} with all positions selected. Its conclusion $R+T=0$ in the notation of that lemma gives
+\[
+ (Ye-Y^{-1}e^*)(D+D^*)=0
+\]
+with $Y$ independent. Thus $e=0$. Every entry of $[k]\Delta C$ now vanishes, contradicting $d=k$.
+
+\subsection{Partial changes}
+Here $k=1$. Since there are both changed and unchanged positions, the equations $E(j)=0$ imply
+\[
+ [2](F_2-F_0)=[2](F'_2-F'_0)=0.
+\]
+This separate equality within each array is important. It gives $[1]B_0=[1]B_2$ within each array. Write $\tau=[1]T$ and $\tau_c=[1]T_c$. From $V_{01}V_{01}^*=B_0B_1$ and $V_{12}V_{12}^*=B_1B_2$ we obtain $\tau^*=-\tau$ and likewise for $\tau'$.
+
+Using $L^2-4l^2T^2=4WB_1$ and $l^2=wN_1$, take the degree-two difference. Since $[1]\Delta L=0$ and $\Delta W=O(z^3)$, this gives
+\begin{equation}\label{square}
+ \lambda/l=(\tau')^2-\tau^2+([2]\Delta B_1)/N_1 .
+\end{equation}
+The right side is invariant under star. Both $P_g$ and $l$ have opposite lowest and highest exponents. Hence if $P_g\lambda$ is nonzero, its extreme exponents are also opposite, by taking degrees and orders in the rational identity. This Laurent polynomial must then have highest exponent at least zero. Equation~\eqref{residual} with $\omega=0$ precludes this, since its diagonal term has degree below $N$. Therefore $\lambda=0$ and the diagonal term vanishes. Equation~\eqref{diag} and $WW^*=B_0B_2$ now give $[2]\Delta B_1=0$, using $\Delta B_i=O(z^2)$.
+
+It follows that $(\tau'-\tau)(\tau'+\tau)=0$. But the digit formula gives
+\[
+ \tau=\tau_c+2\Omega_{\rm all}(D),\qquad
+ \tau'-\tau=\tau'_c-\tau_c-4\Omega_I(D),\quad
+ \tau'+\tau=\tau'_c+\tau_c+4\Omega_{I^c}(D).
+\]
+Indeed the adjacent multiplier difference at order one is $4\Omega_{\rm all}(D)$, as above. Both subsets are nonempty. Each sum has a genuine pole away from the zeros of $l$, whereas the only possible nonzero finite poles of $\tau_c,\tau'_c$ are zeros of $l$. Neither factor can vanish. This contradiction completes the proof.
+
+\head{Shortening without increasing the deficit}
+Suppose $n=3^b$, $m=3^c$ with $c\ge1$. We first give the counting details and then prove Theorem~\ref{main}. We call an irreducible factor active when it is not associated to its reversal.
+
+\paragraph{Counting choices.}
+At length $3^a$ the mod-two symbol is the product of the distinct reciprocal irreducibles $1+x^{3^j}+x^{2\cdot3^j}$ for $0\le j<a$, since 2 has order $2\cdot3^j$ modulo $3^{j+1}$. Each active integral factor can be independently reversed. Indeed all factors have unit end coefficients and reciprocal reductions. After any reversal the coefficients are odd and their squared sum is unchanged, so they are signs. Distinct choices are distinct after normalization by squarefreeness modulo two and unique factorization. All ordinary autocorrelation partners arise this way \cite{large,katz}.
+
+Each gap digit supplies an irreducible $1\pm x^{3^j}-x^{2\cdot3^j}$. Each partner has one of the two orientations. Dividing out that factor gives coefficients of absolute value at most one, since the difference from switching it is twice the shifted quotient up to sign. Modulo two the quotient is supported precisely where ternary digit $j$ is zero. The three slices thus differ only by the prescribed signs. Doing this at each gap position recovers \eqref{stack} for every partner. Cancelling the gap norm leaves $AA^*$ with $Y$ independent, since the lag bands of radius $n-1$ are spaced by $N$.
+
+Let $p$ count the active irreducibles of $A$ in $x$ alone and $u$ the active ones involving $Y$, over the integers. All four corners of $A$ have unit coefficients, so this holds for each factor and its bidegree survives reduction. The reduction of $A$ is a product of two geometric sums in separate variables, squarefree with $c$ irreducibles involving $Y$. Consequently $u\le c$. Factoring $AA^*$ bounds the class size by $2^{g+p+u}$, whence
+\begin{equation}\label{cost}
+ t(s)\ge b-p+c-u .
+\end{equation}
+Each row contains all $p$ pure active factors. If two normalized rows differ then $b>p$, since $p=b$ would exhaust the row degree by reduction. If those rows have common autocorrelation, each also has an additional active factor whose orientation varies across them.
+
+\begin{lemma}\label{short}
+For aligned rows with $d<\infty$ there is a comparison of length $n$ or $3n$ of index $d+1$ and deficit at most $b-p$.
+\end{lemma}
+\begin{proof}
+If $[z^d]\Delta C_{ii}\ne0$ for some $i$, take that row and its partner. Otherwise take $i,r$ with $[z^d]\Delta C_{ir}\ne0$ and compare
+\[
+ U_i\cat U_i\cat U_r,\qquad U'_i\cat U'_i\cat U'_r.
+\]
+All row diagonals agree through $d+1$. The path formula gives first difference
+$(x^n+x^{2n})[z^d]\Delta C_{ir}$ at $d+1$. In particular $d\ge1$ ensures equal autocorrelation.
+
+Divide the first short symbol by the product $B$ of the $p$ pure active factors. The quotient is $f+x^nf+x^{2n}h$ with $f=S_i/B$, $h=S_r/B$ of the same degree below $n$ and with unit end coefficients. If it were reciprocal up to sign, its middle block would make $f$ reciprocal up to that same sign and the outer blocks would force $h=f$. Even proportional rows are impossible here, since alignment preserves the proportion and the diagonal change at $d$ is zero. Thus the quotient contains an additional active factor. Squarefreeness of the short symbol modulo two makes this choice distinct from the $p$ already counted. Its deficit is at most $b+1-(p+1)$.
+\end{proof}
+
+\paragraph{Aligned pairs covered by Theorem~\ref{regular}.}
+The claimed descent holds for any $c\ge1$ in this case. If the index is $1+d$, apply Lemma~\ref{short} and \eqref{cost}. Otherwise it is $1+q$ with $q$ finite. If $q=1$ the bound $t+1$ already holds since $b>p$. If $q>1$, all rows have equal autocorrelation and two differ after normalization. Take a pair realizing $q$. Its deficit is at most $b-p-1$ by the extra orientation counted above.
+
+\paragraph{All partners for three rows.}
+For $m=3$ there is precisely one irreducible involving $Y$, by the reduction $1+Y+Y^2$ and preservation of degrees. Reverse the second word if necessary to orient that factor identically. The remaining ratio is a function of $x$ of norm one. This proves alignment. If the factor is active, $A,A^r$ are coprime over $\Q(x)$ by Gauss's lemma. If it is reciprocal and all row autocorrelations agree, Theorem~\ref{regular} still applies.
+
+Otherwise reciprocity makes $A^r$ proportional to $A$, which gives \eqref{sing} by the middle coefficient. Now $u=0$ and $b>p$, so $t\ge b-p+1\ge2$. We can again reverse the second word to avoid a full gap change. For a partial change Theorem~\ref{special} gives $\nu\le3\le t+1$. With unchanged gap any finite index is at most $d+2$, and Lemma~\ref{short} realizes $d+1$ at deficit at most $t-1$. This proves Theorem~\ref{main}.
+
+\paragraph{Scope and checks.}
+With more upper digits, several factors involving $Y$ can reverse independently. A global reversal need not align the rows, and a reciprocal common divisor can invalidate \eqref{rigidity} for unequal row autocorrelations. Words without the required gap also remain outside the reduction. These restrictions leave the growth of $K_t$ unresolved.
+
+The rank and coefficient certificates are implemented in \texttt{stack\_checks.py}. The independent integer tests in \texttt{stack\_examples.py} include all 1,024 normalized length-81 words of the form \eqref{stack} with $m=n=3$ and $g=2$. Grouping by the actual autocorrelation gives 135 classes. Among 3,520 unordered pairs within these classes, 2,448 separate at index two, 48 at index three and 1,024 have identical full responses.
+
+The script also checks 276 further comparisons, including longer rows. In one simultaneous example, take $B_i$ to be the three rows in the first example of Section 2 and set $U_i=h_+\otimes B_i$, $U'_i=h_-\otimes B_i$. For any two-position gap with at least one unchanged position, $d=1$ and the two length-243 outputs have index three. The tests use separate row and output calculations. Finite examples do not replace the uniform arguments.
+
+\begingroup
+\setlength{\parskip}{1pt}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{10}
+\bibitem{curtis} J. B. Curtis, A. Yacoby and E. Demler.
+\href{https://arxiv.org/abs/2505.03877}{Non-Gaussian noise magnetometry using local spin qubits}. arXiv:2505.03877.
+\bibitem{large} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/stabilization-2026-12-17/extremal.pdf}{Large classes of binary words with identical autocorrelation or telegraph response}. Preprint, 2026.
+\bibitem{finite} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/finite-2026-12-17/finite.pdf}{Finite cumulant classes of binary controls under telegraph noise}. Preprint, 2026.
+\bibitem{cutoff} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/cutoff-2026-12-17/cutoff.pdf}{A uniform cumulant cutoff from large autocorrelation classes}. Preprint, 2026.
+\bibitem{katz} D. J. Katz, A. Rahman and M. J. Ward.
+\href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}. IEEE Trans. Inform. Theory 71 (2025), 3194--3202.
+\bibitem{orient} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/orientations-2026-12-17/orientations.pdf}{Interval constraints for telegraph response classes}. Preprint, 2026.
+\bibitem{ramon} G. Ramon.
+\href{https://arxiv.org/abs/1909.06424}{Trispectrum reconstruction of non-Gaussian noise}. arXiv:1909.06424.
+\bibitem{double} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/doubling-2026-12-17/doubling.pdf}{Polynomial-length separation of telegraph responses and a rigidity theorem for odd lengths}. Preprint, 2026.
+\bibitem{usevich} K. Usevich, J. Flamant, M. Clausel and D. Brie.
+\href{https://arxiv.org/abs/2308.15106}{On factorization of rank-one auto-correlation matrix polynomials}. arXiv:2308.15106.
+\end{thebibliography}
+\endgroup
+
+\paragraph{Availability and disclosure.}
+The \href{https://github.com/kanami-strinova/telegraph-response/tree/stack-2026-12-17}{project repository} provides source and verification code. AI tools assisted with research, proofs, internal review, writing and code. This preprint has not undergone external peer review.
+\end{document}
