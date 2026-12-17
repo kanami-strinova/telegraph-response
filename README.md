@@ -2,7 +2,7 @@
 
 **kanami-strinova** · Three English preprints and a research note · 17 December 2026
 
-**[Large classes of binary words with identical autocorrelation or telegraph response (PDF, 14 pages)](extremal.pdf)** · [LaTeX source](extremal.tex) · [Verification](#large-class-checks)
+**[Large classes of binary words with identical autocorrelation or telegraph response (PDF, 24 pages)](extremal.pdf)** · [LaTeX source](extremal.tex) · [Verification](#large-class-checks)
 
 **[Peak contrast, length bounds and product structure for binary telegraph controls (PDF, 10 pages)](structure.pdf)** · [LaTeX source](structure.tex) · [Verification](#research-note-checks)
 
@@ -25,11 +25,14 @@ Fix the first sign to $+1$, retaining distinct reversals. The full telegraph cla
 
 $$A_t(a)\sim\frac{57^t}{t!}a^{2t},\qquad T_t(a)\sim\frac{6^t}{t!}a^{2t}.$$
 
-The first count is eventually a polynomial of degree $2t$. Among qualifying autocorrelation classes, the fraction left intact by the full response tends to $(2/19)^t$. For example, at length 27 the counts at threshold four are 349 and 247. The limiting fraction concerns growing lengths.
+Both counts eventually agree with polynomials of degree $2t$. Among qualifying autocorrelation classes, the fraction left intact by the full response tends to $(2/19)^t$. For example, at length 27 the counts at threshold four are 349 and 247. The limiting fraction concerns growing lengths.
 
 * **What makes the counts different?** The leading configurations pair ternary positions. Of 114 admissible two-dimensional autocorrelation classes on a pair, 12 have equal row autocorrelations. For sufficiently separated positions, exactly those 12 choices per pair survive the telegraph test. The argument includes crossing pairs.
 
-The general even-length autocorrelation bound and eventual polynomiality of the full telegraph count remain open here.
+* **Uniform cumulant cutoff for large classes (Theorem 8).** At length $3^a$, suppose **one** of the words belongs to a full telegraph class of size at least $2^{a-t}$. Then there is a computable $K_t$, independent of $a$, such that agreement through cumulant order $2K_t$ forces identical full response against any other word. Equality here is polynomial in the correlation. The bound is very large. The proof also gives a finite counting procedure for $T_t(a)$ by separating fixed and variable gaps between retained digits.
+* **When fourth order suffices (Theorem 12).** For a single admissible pair separated by $g\ge1$ removable ternary digits with every other digit removable, 12 of the 114 autocorrelation classes stay intact. Each of the other 102 splits into exactly $2^g$ full classes, already distinguished at fourth order. Thus, among the $A_1(a)$ autocorrelation classes sampled uniformly, the fraction in which fourth order determines the full partition tends to one.
+
+The general even-length autocorrelation bound remains open. The eventual polynomial counts in $a$ do not settle the minimum control length for a prescribed first difference.
 
 ## Research note
 
@@ -84,6 +87,9 @@ python -m pip install sympy
 python odd_classes.py
 python quotient_checks.py
 python ternary_checks.py
+python fourth_checks.py
+python descent_checks.py
+python gap_checks.py --full
 ~~~
 
 | Program | Independent check |
@@ -91,8 +97,11 @@ python ternary_checks.py
 | [odd_classes.py](odd_classes.py) | Factor graph versus all 1,365 normalized odd-length words through length 11, grouping of full response factors and longer examples |
 | [quotient_checks.py](quotient_checks.py) | Rational checks for finite branches and sampled gap inequalities of Fathi's Appendix A. The classification of infinite series is a cited input |
 | [ternary_checks.py](ternary_checks.py) | All 256 normalized three-by-three matrices, separated pairs and all 12,996 crossing configurations of the stated length-81 template |
+| [fourth_checks.py](fourth_checks.py) | Fourth-order polynomials and leading differences for all 14,136 words of the one-pair templates through length 243 |
+| [descent_checks.py](descent_checks.py) | Coefficients and determinant for levels 2 through 20 and 507 comparisons certifying upper bounds on the order of a difference |
+| [gap_checks.py](gap_checks.py) | Two successive gaps, 309 exact groups on 704 words of length 243 with `--full`, and single-point modular comparisons at lengths 19,683 and 177,147 |
 
-For the full length-27 counts, run [scan27.py](scan27.py) as documented below and see Section 6 of the large-class paper.
+For the full length-27 counts, run [scan27.py](scan27.py) as documented below and see Section 8 of the large-class paper.
 
 ### Research note checks
 
@@ -178,7 +187,7 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild each PDF by passing its source to Tectonic, for example `tectonic extremal.tex`. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag fixes the four current manuscripts and their checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild each PDF by passing its source to Tectonic, for example `tectonic extremal.tex`. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the uniform cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
 @misc{kanami2026extremal,
@@ -186,7 +195,7 @@ Rebuild each PDF by passing its source to Tectonic, for example `tectonic extrem
   title = {Large classes of binary words with identical autocorrelation or telegraph response},
   year = {2026},
   note = {Preprint, 17 December 2026},
-  url = {https://github.com/kanami-strinova/telegraph-response/blob/extremal-2026-12-17/extremal.pdf}
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/stabilization-2026-12-17/extremal.pdf}
 }
 
 @misc{kanami2026structure,
@@ -220,7 +229,9 @@ The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](http
 
 [极值与计数英文稿](extremal.pdf)证明，固定首符号后，每个全响应类均有 $2^d$ 个成员，且 $3^d\le n$。奇数长度下，普通非周期自相关类也满足此结论。等号只在三槽序列 $(+,+,-)$ 和 $(+,-,-)$ 的逐层张量积所形成的唯一等价类取得。证明采用 [Fathi 关于子串记录的预印本](https://doi.org/10.5281/zenodo.25112025)中的小因子分类和投影方法。
 
-当 $n=3^a$、固定正整数 $t$ 时，成员数至少为 $2^{a-t}$ 的普通自相关类和全响应类的数量分别渐近于 $57^t a^{2t}/t!$ 和 $6^t a^{2t}/t!$。其中普通自相关类的计数从某个 $a$ 起恰为一个 $2t$ 次多项式。长度 27 时，至少有四个成员的两类记录分别有 349 和 247 个。一般偶数长度的普通自相关类上界仍未解决。
+当 $n=3^a$、固定正整数 $t$ 时，成员数至少为 $2^{a-t}$ 的普通自相关类和全响应类的数量分别渐近于 $57^t a^{2t}/t!$ 和 $6^t a^{2t}/t!$。两种计数从某个 $a$ 起都恰为 $2t$ 次多项式。长度 27 时，至少有四个成员的两类记录分别有 349 和 247 个。一般偶数长度的普通自相关类上界仍未解决。
+
+定理 8 给出了单边判别结论。只要一个序列所在的全响应类有至少 $2^{a-t}$ 个成员，就存在只依赖于 $t$ 的有限界 $K_t$，使任何同长度序列与它的累积量若到 $2K_t$ 阶都相同，则全阶相同。这里比较的是关于相关系数的多项式，所得界很大。定理 12 进一步证明，在只保留一对不相邻三进制位的主导构型中，四阶已经足够。若中间有 $g$ 个可删位，114 个自相关类中有 12 个全阶不分裂，其余 102 个各分成 $2^g$ 个全响应类。
 
 [研究笔记](structure.pdf)将首差为第 $2k$ 阶的必要长度加强到 $n>5.928678k-3.591$（$k\ge2$），并证明响应差的每个整数系数都被 $2^{2k-1}$ 整除，这个统一公因子最优。上述首差按相关系数的多项式恒等式定义。多项式长度构造仍未解决。
 
