@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00686B}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Large classes of binary words with identical autocorrelation or telegraph response},
+ pdfauthor={kanami-strinova}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Large autocorrelation and telegraph response classes}
+\fancyhead[R]{\small\color{ink}kanami-strinova}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{3pt}\linespread{1.08}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\head}[1]{\section{\color{ink}#1}}
+\newcommand{\AC}{\mathcal A}
+\newcommand{\TC}{\mathcal T}
+\newcommand{\dg}{^\dagger}
+\newcommand{\hm}{\mathcal M}
+\newcommand{\thresh}{\Lambda}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Large classes of binary words with identical\\[3pt]
+autocorrelation or telegraph response}\\[11pt]
+{\large\href{https://github.com/kanami-strinova}{kanami-strinova}}\\[3pt]
+{\small Research preprint \enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+\begin{abstract}
+We compare two partitions of binary sign words, fixing the first sign. The first records aperiodic autocorrelation. The second records the characteristic function of the controlled sum of a symmetric telegraph chain at every coupling and correlation. At length $3^a$ both partitions have the same unique largest class of size $2^a$. For fixed $t\ge1$, the numbers of classes of size at least $2^{a-t}$ are asymptotic to $57^t a^{2t}/t!$ and $6^t a^{2t}/t!$, respectively. The first count is eventually polynomial in $a$. The leading terms come from pairings of ternary digits, including crossing pairs. Using Fathi's small-measure argument for substring records, we also prove the sharp bound $n^{\log_3 2}$ for telegraph classes at all lengths and autocorrelation classes at odd lengths.
+\end{abstract}
+
+\head{How many classes approach the maximum?}
+Let $s=(s_0,\ldots,s_{n-1})\in\{\pm1\}^n$ with $s_0=1$. We count normalized words, keeping a reversal whenever it gives a different normalized word. Put
+\[
+ S_s(x)=\sum_j s_jx^j,\qquad P^*(x)=P(1/x).
+\]
+The class $\AC(s)$ fixes $S_s S_s^*$, whose coefficients give the aperiodic autocorrelations. The finer class $\TC(s)$ fixes the polynomial
+\[
+ F_s(x,y^2)=\E\prod_{j=0}^{n-1}(1+ys_j X_j),
+\]
+where $X_0$ is a fair sign and $X_{j+1}/X_j$ are independent signs of mean $x$, independent of $X_0$. The coefficient of $y^2$ records every positive lag. Section~\ref{sec:background} explains the connection to phase measurements.
+
+For $n=3^a$ let $A_t(a)$ and $T_t(a)$ count the classes of the respective partitions having at least $2^{a-t}$ members. These counts concern the number of different records with many realizations. Each such record contributes one, regardless of its class size.
+
+\paragraph{A small instance.}
+At length 27 the common maximum is eight. There are 349 autocorrelation classes with at least four normalized words, compared with 247 full response classes at that threshold. The difference between the two counts raises a question that the maximum alone cannot answer. Among records close to the maximum, how often does the full measurement preserve all the ambiguity? The asymptotics below quantify this loss.
+
+\newpage
+\begin{theorem}[Large classes]\label{th:many}
+At length $3^a$ the largest class has size $2^a$ in both partitions, and $A_0(a)=T_0(a)=1$. For each fixed integer $t\ge1$, as $a\to\infty$,
+\[
+ \boxed{\displaystyle
+ A_t(a)=\frac{57^t}{t!}a^{2t}+O_t(a^{2t-1}),\qquad
+ T_t(a)=\frac{6^t}{t!}a^{2t}+O_t(a^{2t-1}).}
+\]
+Moreover $A_t(a)$ agrees eventually with a polynomial of degree $2t$.
+\end{theorem}
+In particular $T_t(a)/A_t(a)\to(2/19)^t$. The same limit holds for the fraction of qualifying autocorrelation classes left intact, since those larger than the threshold contribute only lower-order terms. We do not claim eventual polynomiality for $T_t$. For $t=1$, each pair of sufficiently separated digits contributes 114 autocorrelation classes at leading order. Twelve survive the full telegraph test.
+
+Write $A\otimes U$ for the word obtained by concatenating the signed copies $A_jU$. Thus $S_{A\otimes U}(x)=S_A(x^{|U|})S_U(x)$. Define
+\[
+ h_+=(+,+,-),\qquad h_-=(+,-,-).
+\]
+\begin{theorem}[Sharp size bound]\label{th:size}
+For every $n$ we have $|\TC(s)|=2^d$ for some $d\ge0$, and $3^d\le n$. For odd $n$, $|\AC(s)|$ is also a power of two and satisfies the same bound. In either assertion equality holds precisely for the $2^d$ words
+\[
+ h_{\varepsilon_1}\otimes\cdots\otimes h_{\varepsilon_d},\qquad
+ \varepsilon_j\in\{+,-\},
+\]
+which form one class. The empty product denotes the one-letter word $(+)$.
+\end{theorem}
+
+\paragraph{Prior work and proof strategy.}
+Katz, Rahman and Ward \cite{krw} study reciprocal-factor choices and enumerate autocorrelation classes through length 44. Their volume identifies a word with its reversal. We retain both. The independent choices for the full telegraph response come from \cite{base}. For odd lengths an elementary graph groups the factors for ordinary autocorrelation into independent choices as well.
+
+Acharya et al.\ \cite{ach} developed the interleaving construction for substring compositions. Fathi \cite{fathi} obtained the sharp power bound and its equality case for that invariant. We use his integral-quotient lemma, his two small factors and his projection argument. Our nesting proof uses only simultaneous sign choices. No implication from telegraph equality to substring equicomposability is assumed. The counting argument then compresses the remaining ternary digits into a multivariate autocorrelation problem. A transfer-matrix test decides which leading configurations survive.
+
+\newpage
+\head{Independent reciprocal choices}\label{sec:background}
+Set $z=y^2$. For real coupling $g$, symmetry of the chain gives
+\[
+ \E\exp\left(\mathrm i g\sum_j s_j X_j\right)=\cos^n(g)F_s(x,-\tan^2g)
+\]
+with continuous extension at the zeros of cosine. Thus equality at all couplings and correlations is precisely equality of $F$. Throughout, class membership means polynomial equality. In the formulas below $x$ can also be a formal variable.
+
+\paragraph{Telegraph factors.}
+For an arbitrary sign word define the transfer product
+\begin{equation}\label{eq:slot}
+ M_s=\prod_j\begin{pmatrix}1&s_j y\\xs_j y&x\end{pmatrix}
+ =\begin{pmatrix}F_s&yG_{s^\rev}\\xyG_s&x^nF_s^*\end{pmatrix},\qquad
+ \det M_s=x^n(1-z)^n .
+\end{equation}
+Here $s^\rev$ reverses the order and the star acts on $x$ only. Prepending $\sigma$ sends $(F,G)$ to $(F+\sigma xzG,\sigma F+xG)$ starting from $(1,0)$. This gives $G_s(x,0)=S_s(x)$ and the upper left entry by conditioning on the first sign. Transposition with diagonal conjugation gives the upper right entry, and coordinate exchange the lower right.
+
+If $P$ has constant coefficient one and leading coefficient $\eta=\pm1$ in $x$, put $P\dg=\eta x^{\deg_x P}P^*$. We use the following results of \cite[Theorems 2--3 and Lemma 7]{base}. Factor $G_s$ over $\Z[x,z]$, normalizing the constant coefficient of each factor in $x$ to one. Every factor has unit leading coefficient in $x$ and agrees with its normalized reversal modulo two. Each non-self-reciprocal pair has total multiplicity at most one. Choosing either orientation independently gives exactly the distinct $G_w$ for $w\in\TC(s)$. In particular specialization at $z=0$ gives distinct sign words for all choices. This last fact is essential.
+
+\paragraph{Ordinary autocorrelation.}
+For odd $n$ put $H_n=1+x+\cdots+x^{n-1}$. The reduction of $S_s$ modulo two is $H_n$, squarefree since $x^n-1$ is separable in characteristic two. Factor $S_s$ over $\Z[x]$, normalizing its irreducibles $P_i$ at zero. Their reductions are squarefree and mutually coprime, since the leading coefficients are units. Each integral factor occurs once.
+
+Make a graph on these factors. Join distinct $i,j$ whenever $\overline{P_i}$ and $\overline{P_j\dg}$ share an irreducible factor over $\F_2$. Equivalently a modular factor and its reciprocal belong to different vertices. Write $B_C=\prod_{i\in C}P_i$ for a connected component $C$.
+
+\newpage
+\begin{proposition}\label{prop:odd}
+At odd length, all members of $\AC(s)$ are obtained by independently choosing $B_C$ or $B_C\dg$ for each component and multiplying. Ignore choices that leave a component unchanged. The orientation bits give an affine parametrization in sign bits. In this parametrization $\TC(s)$ is obtained by tying together disjoint groups of orientation bits, with $s$ as the origin.
+\end{proposition}
+\begin{proof}
+Unique factorization of $S_s S_s^*$ gives all candidates by reversing occurrences, as in \cite[Theorem 1.1]{krw}. For any modular reciprocal pair with different owners, preserving both multiplicities one requires equal choices at the owners. These are exactly the graph constraints. A component product agrees with its reversal modulo two. Thus each allowed product has $n$ odd coefficients and their squared sum is $n$, by the constant term of the autocorrelation. Every coefficient is a sign.
+
+If an integral reciprocal pair occurs in both orientations, these two vertices form an isolated component since all modular factors are already paired between them. A self-reciprocal factor is isolated as well. After ignoring inactive components, the choices are distinct by unique factorization. For affinity, replacing several $B_C$ by $B_C+2D_C$ gives a sum of the single changes modulo four. Dividing by two and reducing modulo two records exactly which signs changed.
+
+Each specialized factor of $G_s$ is a product of integral factors of $S_s$. It is reciprocal modulo two, hence contains every graph component that it meets. These products are disjoint because $H_n$ is squarefree. An active factor of $G_s$ must change the specialized word, and any group containing an active component changes it by unique factorization. This gives the asserted grouping.
+\end{proof}
+
+For example, the length-15 words
+\begin{center}
+\texttt{+-----++++-++++}\qquad and\qquad\texttt{+++++--++--+-+-}
+\end{center}
+each have four normalized autocorrelation partners including themselves. The full response leaves four for the first and two for the second. For general even lengths modular factors can repeat, and this graph proof need not apply.
+
+\head{The sharp bound and its stability}\label{sec:power}
+We now treat a common setting for both classes. Suppose
+\[
+ S=B\prod_{i=1}^d P_i,\qquad P_i\equiv P_i\dg\pmod2,
+\]
+where all factors are integral, start with one and have leading coefficient $\pm1$. The $2^d$ independent orientation choices give distinct sign polynomials of length $n$. Call each such choice a switch. The first index at which changing switch $i$ alters a sign is the order of $P_i-P_i\dg$ at zero, independent of other choices. Write $\hm(P)$ for the Mahler measure, the geometric mean of $|P|$ on the unit circle. It is multiplicative and at least one for a nonzero integral polynomial.
+
+\newpage
+\subsection{The small factors}
+Set $\thresh=3+1/324$. We spell out which part of Fathi's argument transfers. Write
+\[
+ T_3^\pm(u)=1\pm u-u^2,\qquad
+ T_5^\pm(u)=1\pm u-u^2\mp u^3+u^4 .
+\]
+\begin{lemma}[Sign version of the small-factor step]\label{lem:small}
+If $\hm(P_i)^2\le\thresh$, then, up to interchanging orientations, the two factors are $D T_p^\pm(x^h)$ for one common integral $D$, with $p=3$ or $5$ and $h$ the first changed index. Moreover $ph\mid n$. In each consecutive group of $ph$ signs, the $p$ blocks of length $h$ are copies of the first block multiplied by the coefficients of $T_p^\pm$.
+\end{lemma}
+\begin{proof}
+We invoke the integral-quotient classification \cite[Lemma A.1]{fathi} and follow the first part of \cite[Theorem 7.2]{fathi}. Write $P,Q$ for the two orientations, with $P-Q$ starting at $2x^h$ since the full words first differ by two. Put $\mu=\hm(P)$. Reflect interior roots across the circle and rescale to get a real polynomial $J$ without interior zeros, $|J|=|P|$ on the circle and $J(0)=\mu$. Boundary roots cancel in both quotients below. The series
+\[
+ X=\frac{\mu(P+Q)}{2J},\qquad W=\frac{\mu(P-Q)}{2x^hJ}
+\]
+start with one and have total squared coefficient norm $\mu^2$ by Parseval. The quotient $T=X/W$ is integral as a series since both half-polynomials are integral and $(P-Q)/(2x^h)$ starts with one. Also $T^*=-x^{-2h}T$.
+
+The cited classification gives, up to inversion, $1$, $1\pm u$, $1\pm u+u^2$ or $(1-u^2)/(1\pm u^3)$ with $u=x^j$ for positive $j$. The reflection identity leaves $1-v$ and $(1-v+v^2)/(1-v)$, $v=x^{2h}$. Substitution in $P/Q=(T+x^h)/(T-x^h)$ gives the two ratios in the statement. The displayed numerator and denominator in each $T_p^+/T_p^-$ are coprime by their half-sum and half-difference, also after substitution. Gauss's lemma supplies the common factor.
+
+For the block assertion, remove $T_p^\pm(x^h)$ from the full words and let $g_j$ be the quotient coefficients on one residue modulo $h$, starting at $j=0$ and zero outside the range. At each site of the words exactly one of their half-sum and half-difference is a sign, the other zero. For $p=3$ these entries are $g_j-g_{j-2},g_{j-1}$. Thus $g_0=\pm1$, $g_1=0$, $g_2=0$, using $|g_j|\le1$ from the second entry.
+
+For $p=5$ put $y_j=g_j-g_{j-2}$. The entries are $y_j+g_{j-4},y_{j-1}$, so $|y_j|\le1$. At indices zero through four one gets $g_0=\pm1$, $g_1=g_3=0$, $g_2\in\{0,2g_0\}$ and $y_4=0$. If $g_2\ne0$, the word on this residue extends through index six by the quotient degree. At index five $|y_5|=1$, so $y_6=-g_2$, impossible. Hence $g_2=g_4=0$.
+
+Each residue is nonempty since $\deg P\ge(p-1)h$. The calculation restarts at each multiple of $p$. A partial final group is impossible, since its first coefficient would have to be a sign while the quotient degree is $n-1-(p-1)h$. Each residue length is a multiple of $p$, and these lengths differ by at most one. This proves $ph\mid n$ and the block assertion.
+\end{proof}
+
+\newpage
+\subsection{Nesting from the signs alone}
+\begin{proposition}\label{prop:stability}
+If $s$ small switches have type three, $u$ have type five and $q=d-s-u$ remain, then
+\[
+ n\ge3^s5^u\thresh^q,
+\]
+strictly if $q>0$. In increasing order of first changes, the small switches satisfy $p_i h_i\mid h_{i+1}$.
+\end{proposition}
+\begin{proof}
+Keep a small switch $i$ fixed in one orientation. Its factor ratio is independent of all other choices. Thus the same block multipliers apply while varying those choices. In every group of $p_i$ blocks, changing any other switch affects the same positions in every copy, by Lemma~\ref{lem:small}. For another small switch $j$ its change indicator is zero before $h_j$ and one throughout $[h_j,2h_j)$. Thus $h_i=h_j$ is impossible. Suppose $h_i<h_j$. Write $h_j=b+v$ where $b$ is the start of its $i$-group. If $v\ge h_i$, a change already occurs at $h_j-h_i$. If $0<v<h_i$, the two positions $b$ and $b+h_i$ must agree in change status but lie on opposite sides of $h_j$, both before $2h_j$. Thus $v=0$.
+
+Now use the projection argument of \cite[Corollary 7.3]{fathi}. For each small switch retain only the first block of every group, leaving the exponents in place. This divides the word polynomial by $T_{p_i}^\pm(x^{h_i})$. The projection for $i$ commutes with division by a later factor because its inverse series uses only multiples of $p_i h_i$. Hence all projections together divide by the product, leaving exactly $n/(3^s5^u)$ sign coefficients by nesting. The quotient still contains the $q$ remaining factors. Its squared Mahler measure is at most its squared coefficient norm by the geometric mean inequality, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:size}]
+Apply Proposition~\ref{prop:stability} using the specialized factors of $G_s$ for $\TC$ and Proposition~\ref{prop:odd} for $\AC$. At equality every switch has type three. Nesting and $3h_d\mid n$ force $h_i=3^{i-1}$ and leave just the constant one after projection. Conversely $h_-,h_+$ are normalized reversals and have identical $F$. Tensoring equal responses preserves equality by \cite[Theorem 6]{prod}. Thus all $2^d$ words lie together, and the bound excludes any other member. This includes the trivial length-one case.
+\end{proof}
+
+\head{Deleting independent ternary digits}\label{sec:digits}
+Now $n=3^a$. Number ternary digits from $0$ to $a-1$, least significant first. A digit is \emph{removable} if the sign table depends on it by a separate factor $h_+$ or $h_-$, with the same orientation for all settings of the other digits. In formulas,
+\[
+ s_{v+e3^j}=s_v(h_\varepsilon)_e,\quad e=0,1,2
+\]
+whenever digit $j$ of $v$ is zero. Equivalently $T_3^\varepsilon(x^{3^j})$ divides $S_s$. To prove this, observe that
+\[
+ \overline{S_s}=H_{3^a}=\prod_{j=0}^{a-1}(1+x^{3^j}+x^{2\cdot3^j})\quad\text{over }\F_2 .
+\]
+The displayed factors are irreducible. Indeed the order of $2$ modulo $3^{j+1}$ is $2\cdot3^j$, since the exponent of $3$ in $4^{3^j}-1$ is $j+1$ by induction. Hence the orbit of a primitive root under squaring fills its cyclotomic factor. All these factors are reciprocal. Each integral irreducible therefore admits an independent reversal, by the odd-length argument. A divisor $T_3^\varepsilon(x^{3^j})$ is an integral irreducible and both orientations occur. The three-block calculation of Lemma~\ref{lem:small} gives the digit property. The converse follows by multiplication.
+
+Thus the removable set is common to an entire autocorrelation class. Delete all such digits, retaining the signs on the slice where they are zero. All small switches have been removed, since type five is impossible and $3h\mid 3^a$ forces $h$ to be a power of three. If $r$ digits remain, a class of size $2^d\ge2^{a-t}$ satisfies
+\begin{equation}\label{eq:bound}
+ 3^r\ge\thresh^{d-(a-r)}\ge\thresh^{r-t},
+ \qquad r\le R_t:=\left\lfloor\frac{t\log\thresh}{\log(\thresh/3)}\right\rfloor .
+\end{equation}
+This uses the squared norm of the remaining sparse polynomial, as in Proposition~\ref{prop:stability}. We need only that $R_t$ is independent of $a$.
+
+\subsection{Separated runs and an exact counting formula}
+The remaining digits form $k$ maximal consecutive runs, of lengths $\boldsymbol b=(b_1,\ldots,b_k)$ and starts $j_1<\cdots<j_k$. Thus $r=\sum b_i$. Regard the slice as a sign array on the box $\prod_i\{0,\ldots,3^{b_i}-1\}$, normalized at the origin. Let $D(X_1,\ldots,X_k)$ be its generating polynomial. In $S_s$ it occurs as $D(x^{3^{j_1}},\ldots,x^{3^{j_k}})$ times the removed factors.
+
+The multivariate autocorrelation $DD^*$ uses simultaneous inversion in all variables. Its difference vectors encode injectively as exponents of $x$. Indeed, at the lowest coordinate $i$ where two vectors differ, their difference has absolute value at most $2(3^{b_i}-1)<3^{b_i+1}$, whereas the next coordinate is shifted by at least $b_i+1$ digits. Cancelling the common autocorrelation of the removed factors now gives a bijection between the original classes for this placement and the multivariate classes with no removable digit. In the reverse direction, insert the removed factors with arbitrary orientations. A further removable digit would already be removable on the slice. In particular absence of such digits is a class property on the box, by embedding once with separated runs.
+
+Let $C_{\boldsymbol b,t}$ count these normalized box classes of size at least $2^{r-t}$. The full one-dimensional class size is the box class size times $2^{a-r}$. Inserting at least one removed digit between successive runs and any number at each end therefore gives
+\begin{equation}\label{eq:count}
+ A_t(a)=\sum_{\boldsymbol b:\ \sum b_i\le R_t}
+ C_{\boldsymbol b,t}\binom{a-r+1}{k}.
+\end{equation}
+The empty list contributes one. For small $a$ we count impossible placements as zero. This is eventually a polynomial, because the list of run lengths ranges over a fixed finite set.
+
+\paragraph{Factor costs on a box.}
+The mod-two reduction of $D$ is $\prod_i H_{3^{b_i}}(X_i)$, a product of $r$ distinct reciprocal irreducibles. Every integral factor has a unit coefficient at each corner of its own degree box. Indeed the corresponding corner of the product can only come from the product of those corners, including zero degrees. Thus degrees are preserved on reduction. The univariate orientation argument applies in the multivariate Laurent ring, reversing all coordinates simultaneously. In detail, factors have nonzero constant terms, so after fixing the box and normalizing at zero the Laurent monomial unit is fixed. All orientations retain the same reduction, and the coefficient square sum is $3^r$. Hence all coefficients on the box are signs. Distinct non-self-reciprocal choices give distinct arrays by squarefreeness. Write $d_D$ for their number of independent switches, so the class size is $2^{d_D}$.
+
+\newpage
+\begin{lemma}\label{lem:runs}
+If $C_{\boldsymbol b,t}>0$ then $k\le2t$. For $k=2t>0$ every run has length one. Each contributing array is a product over a perfect matching of these $2t$ variables of $3\times3$ sign matrices, each of rank greater than one and different from its normalized simultaneous row and column reversal.
+\end{lemma}
+\begin{proof}
+Give each integral irreducible weight $w$ equal to the number of modular factors that it consumes. It costs $w-1$ if reversible with a distinct orientation, and $w$ otherwise. Total cost is $r-d_D\le t$. A factor involving $m\ge2$ variables consumes at least $m$ modular factors by degree preservation. Its cost is at least $m-1\ge m/2$. A variable occurring only in univariate factors costs at least one altogether. Otherwise their product, a sign polynomial by restricting the array to this axis, has $b_i$ independent reversals. Theorem~\ref{th:size} would make every digit on that axis removable. This proves $k\le2t$.
+
+At equality all variables occur in disjoint pairs. Each pair has one mixed factor of weight two with distinct reversal, and all other factors are univariate of weight one with distinct reversal. On either axis the lowest modular factor $1+X+X^2$ must belong to the mixed factor. Otherwise its integral lift is $1+cX-X^2$ with $c$ odd, since the other endpoint sign would make it reciprocal. If $|c|\ge3$ it has a root of modulus below $1/2$, impossible by the geometric series bound since it divides the sign polynomial obtained by setting the other variables to zero. For $|c|=1$ this factor embeds as $T_3^\pm(x^{3^{j_i}})$ on axis $i$, making that digit removable. Hence the mixed factor has degree two on both axes.
+
+Fix an axis $X$ of length $3^b$ and let $P(X)$ be the product of its univariate factors. Then $\overline P=H_{3^{b-1}}(X^3)$. Every coefficient slice parallel to this axis, normalized at its first sign, has the form
+\[
+ P(X)C(X),\qquad C(X)=1+cX+eX^2,\quad e=\pm1,\quad c\text{ odd}.
+\]
+The endpoint signs and degree follow from the slice length, and parity follows modulo two. At least two normalized $C$ occur, or $D$ would separate from this axis, contrary to the mixed irreducible. Also $PC\dg$ is a sign polynomial by parity and preservation of the squared norm. If any $e=-1$, use that $C$ and its reversal. Otherwise use two distinct slices. In both cases two sign polynomials differ by $(c-c')XP$ with $|c-c'|\ge2$. Hence every coefficient of $P$ has modulus at most one.
+
+Consequently $P=P_0(X^3)$ with $P_0$ a sign polynomial. Each of the $2^{b-1}$ orientations has $3^{b-1}$ odd coefficients on the same support and squared norm $3^{b-1}$. Thus each is also of the form $P'_0(X^3)$ with $P'_0$ a sign polynomial. By injectivity of substitution, the distinct $P'_0$ have the same autocorrelation. Thus $P_0$ attains equality in Theorem~\ref{th:size}. If $b>1$, its factors give removable digits. Hence $b=1$ on every axis, proving the assertion.
+\end{proof}
+
+\newpage
+\subsection{Why 114 matrices contribute per pair}
+A normalized $3\times3$ sign table is a matrix of signs with upper left entry one. Rows are indexed by the higher digit, columns by the lower digit. Call it admissible if its rank exceeds one and its simultaneous reversal is different after normalization. Conversely to Lemma~\ref{lem:runs}, any such matrix gives an irreducible polynomial on its two variables. Splitting the two modular factors would separate the variables and give rank one. Neither digit can be removed. Its class has exactly two members, by reversing both indices together. The product over disjoint pairs has a unique matching by factorization.
+
+There are $2^8=256$ normalized matrices. Sixteen have rank one, since their first row and column determine them. Sixteen are fixed by normalized reversal, since the center excludes a negative sign under reflection and four free signs remain. Four satisfy both conditions, since both one-dimensional factors must be fixed by normalized reversal. Hence the number of admissible classes is
+\[
+ (256-16-16+4)/2=114.
+\]
+In \eqref{eq:count}, $k=2t$ therefore contributes
+\[
+ \binom{a-2t+1}{2t}\frac{(2t)!}{2^t t!}\,114^t.
+\]
+All other lists contribute $O_t(a^{2t-1})$. This proves the autocorrelation assertion of Theorem~\ref{th:many}.
+
+\head{Which pairs survive the telegraph test?}\label{sec:test}
+Every $\TC$ class lies inside an $\AC$ class. Each qualifying $\AC$ class contains at most $2^t$ qualifying $\TC$ classes since its size is at most $2^a$. Thus for the leading term it suffices to consider the matched digit pairs above. Their $\AC$ class size is exactly $2^{a-t}$, so a contribution to $T_t(a)$ requires that the entire class have one response.
+
+We may also require at least $t+1$ removed digits between successive retained digits. For fixed $t$ this excludes only $O_t(a^{2t-1})$ placements, since two specified positions are then at bounded distance. We will show that in this range the exact survival criterion is
+\begin{equation}\label{eq:rows}
+ \text{In every matched matrix, the three rows have the same autocorrelation.}
+\end{equation}
+Signs of individual rows are immaterial here. The necessity uses the positions of the removed digits. The sufficiency works for all matchings, irrespective of spacing.
+
+\newpage
+\subsection{Reading the blocks from a single reversal}
+For a block $U$ of length $h$ write $M_U=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ and put $\delta=x^h(1-z)^h$, $E_U=d^2-a^2$. The blocks $h_+\otimes U$ and $h_-\otimes U$ have identical diagonal entries. Their lower left entries are $c(\delta-E_U)$ and $-c(\delta+E_U)$, respectively, by direct multiplication. Thus the ratio for switching from plus to minus is
+\begin{equation}\label{eq:ratio}
+ \rho_U=\frac{E_U+\delta}{E_U-\delta}.
+\end{equation}
+The upper right entry changes by the inverse ratio by the determinant. We work over the rational function field, so no nonzero entry is lost to a numerical specialization.
+
+\begin{lemma}\label{lem:detect}
+Suppose a word consists of consecutive groups $h_+\otimes U_j$, all $|U_j|=h$. Switch all groups to $h_-\otimes U_j$. If the words have identical $F$ and the change in $G$ is a single normalized reciprocal flip of degree $2h$ in $x$ with leading coefficient $-1$ in the original factor, all the $U_j$ have identical $F$.
+\end{lemma}
+\begin{proof}
+Write $\rho=R\dg/R$ for the ratio of the new $G$ to the old one, with $R(0,z)=1$ and $\deg_x R=2h$. The quotient $G/F$ under prepending a sign $\sigma$ changes by
+\[
+ f\longmapsto \frac{\sigma+xf}{1+\sigma xzf}.
+\]
+Two inputs have their difference multiplied by $x(1-z)$ divided by the two denominators. Hence a prefix of length $3h$ determines $G/F$ modulo $x^{3h}$ over $\mathbb Q(z)$. Since $F$ agrees on the whole words and on the first groups, and the constant terms of the two $G$ are signs, we get $\rho\equiv\rho_{U_1}\pmod{x^{3h}}$.
+
+Now $x^{2h}E_U^*=-E_U$ and $x^{2h}\delta^*=\delta$. The two numerators are the negatives of the respective reversals of the denominators in degree $2h$. On cross multiplication the difference is anti-reciprocal in degree $4h$. Vanishing through degree $3h-1$ therefore forces it to vanish identically. So $\rho=\rho_{U_1}$.
+
+By \eqref{eq:slot} the two whole products are conjugate by $\operatorname{diag}(1,\rho)$. The first groups have this same conjugacy, so cancelling them leaves the same relation on the suffix. Repeat to get $\rho_{U_j}=\rho$ for every group. Formula \eqref{eq:ratio} then gives identical $E_{U_j}$.
+
+Finally $E_U=x^{2h}(F_U^*)^2-F_U^2$. If $F_U-F_V$ first differed at $z^l$ with coefficient $D$, then $[z^l](E_U-E_V)=2(x^{2h}D^*-D)$, nonzero since the supports lie in $[h+1,2h-1]$ and $[1,h-1]$. This proves the lemma.
+\end{proof}
+
+\newpage
+\paragraph{Necessity of \eqref{eq:rows}.}
+Suppose $\TC=\AC$ on a leading configuration. Its $a-t$ active integral factors of $S_s$ correspond bijectively to the $a-t$ active factors of $G_s$ by Proposition~\ref{prop:odd}. Indeed every modular irreducible is reciprocal here, so the graph has only singleton components. Specializing the factors of $G_s$ distributes the $a$ modular irreducibles among them without repetition. Thus at most $t$ active factors can contain more than one modular irreducible.
+
+Fix the lower endpoint of a matched pair. Among the next $t+1$ digits, all removable, some digit $j$ therefore has its own factor of $G_s$ specializing exactly to $T_3^\pm(x^{3^j})$. Its degree is $2h$ with $h=3^j$ and its leading coefficient is $-1$, since specialization preserves both extreme coefficients. Choose the plus orientation. Reversing this factor changes precisely that digit and leaves $F$ fixed. Lemma~\ref{lem:detect} shows that all length-$h$ inner blocks have the same $F$, hence the same autocorrelation.
+
+Hold all digits above $j$ fixed except the higher endpoint of the chosen pair. The resulting inner blocks differ only at the low endpoint, where they contain the three respective rows. Their sign polynomials are a common nonzero factor times the row polynomials evaluated at $x^{3^i}$ for the low digit $i$. This follows directly from the disjoint pairs in the sign table. Cancellation in the autocorrelation identity proves \eqref{eq:rows}.
+
+\paragraph{How many matrices pass?}
+A length-three row up to sign is determined by its last two signs after normalization. The only nonsingleton normalized autocorrelation class is $\{h_+,h_-\}$. A matrix of rank greater than one satisfying \eqref{eq:rows} must therefore have all rows in $\{\pm h_+,\pm h_-\}$. There are $2\cdot4^2=32$ normalized choices. Eight have rank one. The middle row prevents a fixed point of simultaneous reversal among the remaining 24, since it is not palindromic. These give 12 classes.
+
+\paragraph{An example with one intervening digit.}
+Take the two matrices
+\[
+ B=\begin{pmatrix}+&+&-\\+&+&-\\+&-&-\end{pmatrix},\qquad
+ B'=\begin{pmatrix}+&+&+\\+&+&+\\+&+&-\end{pmatrix}.
+\]
+For a matrix $Q$ form two length-27 controls $s^\pm_{9i+3j+k}=Q_{ik}(h_\pm)_j$, $0\le i,j,k\le2$. The two controls have the same autocorrelation because the middle factor is reversed. For $B$ the two controls agree fully by the next argument. For $B'$ the first two rows have lag-one autocorrelation two and the last has zero. Direct expansion of \eqref{eq:slot} gives
+\[
+ [x^5 z^2](F_{s^+}-F_{s^-})=-8
+\]
+in this case. Thus changing one ternary digit can be invisible at second order and detectable at fourth order.
+
+\newpage
+\subsection{Sufficiency, including crossing pairs}
+We prove that all orientations of the removed digits and all simultaneous reversals of the paired matrices give the same $F$ under \eqref{eq:rows}. The following calculation explains why crossing two pairs causes no restriction.
+
+For fixed diagonal entries $A,D$ and fixed nonzero product $C$ of off-diagonal entries, write
+\[
+ B(v)=\begin{pmatrix} A & v\\ C/v &D\end{pmatrix}.
+\]
+The matrices below come from nonempty words. Their off-diagonal entries are nonzero as formal functions by the coefficients linear in $y$ in \eqref{eq:slot}. For a triple $u=(u_0,u_1,u_2)$ of nonzero scalars, write $B(u_0)B(u_1)B(u_2)$ with diagonal entries $A',D'$, upper right entry $b(u)$ and off-diagonal product $C'$. Two elementary rules suffice.
+\begin{enumerate}
+\item Multiplying all $u_i$ by the same $v$ conjugates the product by $\operatorname{diag}(v,1)$. Its upper right entry becomes $v b(u)$, leaving $A',D',C'$ unchanged.
+\item For $u'_i=\eta/u_{2-i}$ the new product is the transpose of the old product conjugated by $\operatorname{diag}(\eta/C,1)$. Hence $A',D',C'$ are unchanged and $b(u')=\eta C'/(C b(u))$.
+\end{enumerate}
+
+Scan digits from low to high. For each assignment of unprocessed digits, multiply the slots of the corresponding block of processed digits. The invariant is that the diagonals and $C$ are common to all assignments and orientations. The upper right entry has the form
+\[
+ v=\beta\,\sigma\prod_{\text{open pairs }i}\lambda_i(e_i).
+\]
+Here $\sigma$ is the sign from all untouched factors in the sign table, $e_i$ is the future high digit of an already opened pair, and $\beta$ is independent of the future assignments. The function $\lambda_i$ depends on the orientation of its own pair. Reversing this pair replaces it by $\eta_i/\lambda_i(2-e_i)$ for a scalar $\eta_i$ independent of $e_i$. The scalar $\beta$ may absorb orientation-dependent constants. Before the first digit the assertion holds for the individual slot matrices with $\beta=y$ and $\sigma$ the slot sign.
+
+At a single unpaired digit the three multipliers are the signs of $h_+$ or $h_-$. The second rule with $\eta=-1$ relates them. Only the common scalar and common matrix data need updating. At a low endpoint, the three multipliers form the row selected by the future high digit. All possible rows are $\pm h_\pm$, so the two rules give common diagonal data. Store the upper right entry $b(u)$ of each row as the new $\lambda_i(e_i)$. Simultaneous reversal of both indices reverses the row order and reverses each row, with at most an overall sign. For normalization sign $\epsilon$, rule 2 gives $\lambda_i'(e)=\epsilon C'/(C\lambda_i(2-e))$, as asserted.
+
+At a high endpoint, the three multipliers are $\lambda_i(0),\lambda_i(1),\lambda_i(2)$. Every other open factor is common to the three blocks, so rule 1 moves it outside the operation. Rule 2 then removes the dependence of the new diagonal data on the orientation being closed. This proves the invariant without imposing any order on the open pairs. At the last digit the common upper left entry is the desired response.
+
+\newpage
+\begin{proof}[Conclusion of Theorem~\ref{th:many}]
+All but $O_t(a^{2t-1})$ contributing placements with $2t$ runs have the required gaps. The number of placements with these gaps is $a^{2t}/(2t)!+O_t(a^{2t-1})$. By \eqref{eq:rows} each matching contributes $12^t$ full classes per such placement. Multiplying by $(2t)!/(2^t t!)$ gives $6^t/t!$ as the leading coefficient. All classes with fewer runs and all excluded placements together contribute $O_t(a^{2t-1})$, as shown in Section~\ref{sec:test}.
+\end{proof}
+
+\subsection{Large classes without a product decomposition}
+For $a\ge2$ pair only the lowest and highest digit. Use the matrix with rows $h_+,h_+,h_-$, with every intermediate digit an independent $h_\pm$. The sufficiency argument gives at least $2^{a-1}$ members, including the simultaneous reversal. No word constructed this way can be written as $A\otimes U$ with both factors of length greater than one. Indeed any such cut separates the two extreme digits, so fixing the other digits would give a rank-one matrix, a contradiction. By Theorem~\ref{th:size} both classes therefore have exactly $2^{a-1}$ members, all of this form up to the allowed orientations. Thus even words admitting no nontrivial Kronecker decomposition attain the exponent $\log_3 2$.
+
+\head{Checks and remaining questions}
+The length-27 counts in the introduction follow from the exhaustive enumeration in \cite[Section 6]{base} using \texttt{scan27.py}. Up to normalized reversal, there are 354 unordered pairs with matching autocorrelation and 252 with matching full response. Each switch class of size greater than one has no fixed point of normalized reversal, since reversal complements the switches. The unique class of size eight contributes $\binom42=6$ pairs, and each size-four class contributes one. Hence the counts at threshold four are $354-6+1$ and $252-6+1$. The first agrees with \cite[Table 1]{krw}.
+
+The programs distributed with this paper use integer or rational arithmetic. They test the proofs on finite inputs. In particular the large-length checks below cover the specified templates only.
+\begin{itemize}
+\item \texttt{odd\_classes.py} compares the graph with direct autocorrelation grouping on all 1,365 normalized odd-length words through length 11. It checks specialization of the telegraph factors and includes additional examples of lengths 15, 27 and 81.
+\item \texttt{quotient\_checks.py} independently recomputes finite prefix costs and predictions in \cite[Appendix A]{fathi}. It samples three families of inequalities with variable index gaps. The analytic classification is invoked as an external result.
+\end{itemize}
+
+\newpage
+\begin{table}[h]
+\centering
+\caption{Counts within the specified normalized array templates. The last column counts groups retaining every template member under the telegraph test.}
+\label{tab:checks}
+\smallskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Template & Length & AC groups & Retained in full\\
+\midrule
+One pair, one intermediate digit &27&114&12\\
+One pair, two intermediate digits &81&114&12\\
+Two crossing pairs $(0,2),(1,3)$ &81&12,996&144\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program \texttt{ternary\_checks.py} enumerates the normalized $3\times3$ sign arrays and checks Table~\ref{tab:checks}. A mismatch at a single integer evaluation separates two responses. Ties are checked by exact polynomial arithmetic. In the crossing example, testing all $114^2$ choices also treats separations outside the large-gap necessity argument.
+
+The ordinary autocorrelation result for odd lengths depends on squarefreeness modulo two. General even lengths need another argument. Formula \eqref{eq:count} establishes eventual polynomiality for ordinary autocorrelation but leaves a large bound on the number of digits to enumerate. Sharpening that bound, computing the lower-order coefficients, and deciding eventual polynomiality for the full telegraph count are open directions.
+
+\paragraph{Related enumeration.}
+Rubey \cite[remark after Theorem 3.4]{rubey} counts ribbon Schur functions with a variable marking asymmetric factors. Fathi \cite[Section 17]{fathi} counts extremal substring records at a product of two distinct odd primes. Our counts distinguish two different invariants on sign words and keep the deficit from the maximal exponent fixed as the number of ternary digits grows.
+
+\paragraph{Reproducibility and disclosure.}
+Source and checks are in the \href{https://github.com/kanami-strinova/telegraph-response}{public repository}. AI tools assisted with derivations, independent checks, literature searches, code and writing. This preprint has not undergone external peer review.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{krw} D. J. Katz, A. Rahman and M. J. Ward.
+\href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}.
+\emph{IEEE Trans. Inform. Theory} \textbf{71} (2025), 3194--3202.
+\bibitem{base} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/c6890e906be9f8f636a7291d2067de4df4380c9a/manuscript.pdf}{Cumulant separation and exact response classes for binary controls under telegraph noise}. Preprint, 2026.
+\bibitem{ach} J. Acharya, H. Das, O. Milenkovic, A. Orlitsky and S. Pan.
+\href{https://doi.org/10.1137/140962486}{String reconstruction from substring compositions}.
+\emph{SIAM J. Discrete Math.} \textbf{29} (2015), 1340--1371.
+\bibitem{fathi} K. Fathi.
+\href{https://doi.org/10.5281/zenodo.25112025}{How many strings share a substring record? The sharp power bound and independent reversals}.
+Zenodo preprint, 12 December 2026. See Theorem 7.2, Corollary 7.3 and Lemma A.1.
+\bibitem{prod} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/d823f1e68ac0bcb11cbd7044c1e60c4b9c47e2a0/structure.pdf}{Peak contrast, length bounds and product structure for binary telegraph controls}. Research note, 2026.
+\bibitem{rubey} M. Rubey.
+\href{https://www.mat.univie.ac.at/~slc/wpapers/s64rubey.pdf}{The number of ribbon Schur functions}.
+\emph{S\'eminaire Lotharingien de Combinatoire} \textbf{64} (2011), B64c.
+\end{thebibliography}}
+\end{document}

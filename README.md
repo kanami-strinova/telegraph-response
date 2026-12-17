@@ -1,6 +1,8 @@
 # Cumulant separation and exact response classes for binary controls under telegraph noise
 
-**kanami-strinova** · Two English preprints and a research note · 17 December 2026
+**kanami-strinova** · Three English preprints and a research note · 17 December 2026
+
+**[Large classes of binary words with identical autocorrelation or telegraph response (PDF, 14 pages)](extremal.pdf)** · [LaTeX source](extremal.tex) · [Verification](#large-class-checks)
 
 **[Peak contrast, length bounds and product structure for binary telegraph controls (PDF, 10 pages)](structure.pdf)** · [LaTeX source](structure.tex) · [Verification](#research-note-checks)
 
@@ -13,6 +15,21 @@ For a stationary symmetric two-state Markov chain with nearest-neighbor correlat
 $$W_s(g,r)=\mathbb E\exp\left(ig\sum_{j=1}^n s_j X_j\right).$$
 
 How many cumulants are needed to distinguish two responses? Which words have identical responses for **all** couplings and correlations?
+
+## Largest classes and the number of large classes
+
+Fix the first sign to $+1$, retaining distinct reversals. The full telegraph class fixes the response for every coupling and correlation. The autocorrelation class fixes only the ordinary aperiodic autocorrelations.
+
+* **Sharp bound.** Each full telegraph class has $2^d$ members with $3^d\le n$. At odd lengths the same holds for an autocorrelation class. Equality in either result occurs exactly for the single class of iterated products of the three-slot words $(+,+,-)$ and $(+,-,-)$. The proof adapts the small-factor classification and projection argument from [K. Fathi's preprint on substring records](https://doi.org/10.5281/zenodo.25112025).
+* **Near the maximum.** At length $3^a$, let $A_t(a)$ and $T_t(a)$ count autocorrelation and telegraph classes, respectively, of size at least $2^{a-t}$. For fixed integer $t\ge 1$ and $a\to\infty$, Theorem 1 gives
+
+$$A_t(a)\sim\frac{57^t}{t!}a^{2t},\qquad T_t(a)\sim\frac{6^t}{t!}a^{2t}.$$
+
+The first count is eventually a polynomial of degree $2t$. Among qualifying autocorrelation classes, the fraction left intact by the full response tends to $(2/19)^t$. For example, at length 27 the counts at threshold four are 349 and 247. The limiting fraction concerns growing lengths.
+
+* **What makes the counts different?** The leading configurations pair ternary positions. Of 114 admissible two-dimensional autocorrelation classes on a pair, 12 have equal row autocorrelations. For sufficiently separated positions, exactly those 12 choices per pair survive the telegraph test. The argument includes crossing pairs.
+
+The general even-length autocorrelation bound and eventual polynomiality of the full telegraph count remain open here.
 
 ## Research note
 
@@ -59,6 +76,23 @@ B = --++++--++++++---- -++-+--++-+-+--+-+ ++----++------++++
 ## Reproducibility
 
 Run the commands from the repository root with Python 3.10 or newer and assertions enabled.
+
+### Large class checks
+
+~~~bash
+python -m pip install sympy
+python odd_classes.py
+python quotient_checks.py
+python ternary_checks.py
+~~~
+
+| Program | Independent check |
+|---|---|
+| [odd_classes.py](odd_classes.py) | Factor graph versus all 1,365 normalized odd-length words through length 11, grouping of full response factors and longer examples |
+| [quotient_checks.py](quotient_checks.py) | Rational checks for finite branches and sampled gap inequalities of Fathi's Appendix A. The classification of infinite series is a cited input |
+| [ternary_checks.py](ternary_checks.py) | All 256 normalized three-by-three matrices, separated pairs and all 12,996 crossing configurations of the stated length-81 template |
+
+For the full length-27 counts, run [scan27.py](scan27.py) as documented below and see Section 6 of the large-class paper.
 
 ### Research note checks
 
@@ -144,9 +178,17 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild the PDFs with `tectonic manuscript.tex`, `tectonic extensions.tex` and `tectonic structure.tex`. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag fixes all three documents and their checks. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild each PDF by passing its source to Tectonic, for example `tectonic extremal.tex`. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag fixes the four current manuscripts and their checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
+@misc{kanami2026extremal,
+  author = {{kanami-strinova}},
+  title = {Large classes of binary words with identical autocorrelation or telegraph response},
+  year = {2026},
+  note = {Preprint, 17 December 2026},
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/extremal-2026-12-17/extremal.pdf}
+}
+
 @misc{kanami2026structure,
   author = {{kanami-strinova}},
   title = {Peak contrast, length bounds and product structure for binary telegraph controls},
@@ -176,7 +218,11 @@ The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](http
 
 ## 中文摘要
 
-[最新研究笔记](structure.pdf)将首差为第 $2k$ 阶的必要长度加强到 $n>5.928678k-3.591$（$k\ge2$），并证明响应差的每个整数系数都被 $2^{2k-1}$ 整除，这个统一公因子最优。上述首差按相关系数的多项式恒等式定义。多项式长度构造仍未解决。
+[极值与计数英文稿](extremal.pdf)证明，固定首符号后，每个全响应类均有 $2^d$ 个成员，且 $3^d\le n$。奇数长度下，普通非周期自相关类也满足此结论。等号只在三槽序列 $(+,+,-)$ 和 $(+,-,-)$ 的逐层张量积所形成的唯一等价类取得。证明采用 [Fathi 关于子串记录的预印本](https://doi.org/10.5281/zenodo.25112025)中的小因子分类和投影方法。
+
+当 $n=3^a$、固定正整数 $t$ 时，成员数至少为 $2^{a-t}$ 的普通自相关类和全响应类的数量分别渐近于 $57^t a^{2t}/t!$ 和 $6^t a^{2t}/t!$。其中普通自相关类的计数从某个 $a$ 起恰为一个 $2t$ 次多项式。长度 27 时，至少有四个成员的两类记录分别有 349 和 247 个。一般偶数长度的普通自相关类上界仍未解决。
+
+[研究笔记](structure.pdf)将首差为第 $2k$ 阶的必要长度加强到 $n>5.928678k-3.591$（$k\ge2$），并证明响应差的每个整数系数都被 $2^{2k-1}$ 整除，这个统一公因子最优。上述首差按相关系数的多项式恒等式定义。多项式长度构造仍未解决。
 
 对于原有平衡递归族，在固定 $0<|r|<1$、$k$ 增长时，最佳耦合满足 $|g|\sim\sqrt{10k/(3V)}$，其中 $V$ 为共同方差，耦合取基本区间内的代表。最大相干差的 $N$ 次方根仍趋于 $|r|^{1/5}$。对于固定内外层长度的克罗内克积控制，首差阶等于两层首差阶的最小值，所有全响应等价伙伴均保持原分块结构。
 
