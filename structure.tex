@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00686B}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Peak contrast, length bounds and product structure for binary telegraph controls},
+ pdfauthor={kanami-strinova}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Peak contrast and product structure for binary telegraph controls}
+\fancyhead[R]{\small\color{ink}kanami-strinova}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{3.2pt}\linespread{1.09}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\join}{\mathbin{\Vert}}
+\newcommand{\head}[1]{\section{\color{ink}#1}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Peak}{\mathcal P}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\ii}{\mathrm i}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Peak contrast, length bounds and product\\[3pt]
+structure for binary telegraph controls}\\[10pt]
+{\large\href{https://github.com/kanami-strinova}{kanami-strinova}}\\[3pt]
+{\small Research note \enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+\begin{abstract}
+How much of a high-order cumulant difference survives at the best coupling?
+For a balanced family of length $N=4\cdot6^{k-1}$ we compute the peak coherence difference with relative error $o(1)$ as $k$ grows. The effective variance in the difference is three fifths of the individual variance. The peak still has $N$-th root tending to $|r|^{1/5}$ at fixed nonzero interior correlation $r$. For arbitrary pairs first differing at order $2k$ as a polynomial in $r$, we prove $n>5.928678k-3.591$ for $k\ge2$ and a sharp common divisor for all coefficients. Finally, a Kronecker product preserves the earlier of the two factor differences. Every full response class of a product splits as a direct product.
+\end{abstract}
+
+\head{The observable and the polynomial}
+Let $X_1$ be a fair sign and $X_{j+1}=X_j\epsilon_j$, where the increments are independent signs of mean $r\in[-1,1]$, independent of $X_1$. For a word $s\in\{\pm1\}^n$ put
+\[
+ Y_s=\sum_j s_jX_j,\quad W_s(g,r)=\E e^{\ii gY_s},\quad
+ F_s(r,y^2)=\E\prod_j(1+ys_jX_j).
+\]
+Write $z=y^2$, $\Delta$ for first word minus second at equal length, and
+\[
+ k(s,t)=\ord_{z=0}(F_s-F_t),\qquad
+ \Peak(s,t;r)=\sup_{g\in\mathbb R}|\Delta W(g,r)|.
+\]
+The order is over $\Z[r]$, with $\ord 0=\infty$. Indeed each ordered even subset $i_1<\cdots<i_{2j}$ contributes $\prod_\ell s_{i_\ell}$ times $r^p z^j$ with $p=\sum_{\ell=1}^j(i_{2\ell}-i_{2\ell-1})$. Odd terms vanish. Thus $j\le\min(p,n-p)$ and $[z]F_s$ gives the aperiodic autocorrelations at positive lags.
+
+Since $W_s=\cos^n(g)F_s(r,-\tan^2g)$, if $k<\infty$ then all lower cumulants agree and $D=[z^k]\Delta F=\Delta\kappa_{2k}/(2k)!$. Taking the logarithm preserves the first different coefficient at zero. A root of $D$ can delay separation at one correlation.
+
+The balanced construction and the factorization theorem used below are from \cite{base}. The length argument starts from the expansion in \cite{ext}, which also gives a fixed-order approximation with an additive error. For the family here the signal is exponentially small in $N$. Resolving it requires control of the difference itself.
+
+\newpage
+\head{The best coupling as the order grows}
+Use the physical transfer matrix
+\[
+ M_s=\prod_{j=1}^n
+ \begin{pmatrix}\cos g&\ii s_j\sin g\\ \ii r s_j\sin g&r\cos g\end{pmatrix}
+ =\begin{pmatrix}a_s&b_s\\c_s&d_s\end{pmatrix}.
+\]
+Its entries in row order are the expectations of $e^{\ii gY_s}$ times
+$1,X_n,rX_1,rX_1X_n$, respectively, by expanding the product. In particular $a_s=W_s$ and $\det M_s=r^n$. Each slot is a diagonal matrix times a unitary rotation. As in polynomial signal processing \cite{qsp}, this gives a uniform norm bound on the circle. Here the circle concerns an auxiliary complex value of the correlation.
+
+\begin{proposition}\label{prop:unit}
+If $p=\ord_{r=0}\Delta F<\infty$, then for every real coupling and $|r|\le1$,
+\[
+ |\Delta W(g,r)|\le 2|r|^p,\qquad
+ |[r^j]\Delta W(g,r)|\le2\quad(j\ge0).
+\]
+For $k\ge2$ finite, $p\ge2k$. In particular $\Peak\le2|r|^{2k}$ when lower orders match for all correlations.
+\end{proposition}
+\begin{proof}
+For $|r|=1$ both products are unitary. Apply the maximum principle to $\Delta W/r^p$, and the Fourier coefficient bound to $\Delta W$. The polynomial substitution extends to $\cos g=0$ by continuity. The support bound follows from Lemma~\ref{lem:ends} below.
+\end{proof}
+
+\noindent The last bound uses stronger hypotheses than the uniform estimate of \cite[Theorem 2]{ext}, which allows matching at a single $r$.
+
+\paragraph{Family.}
+Write $U\join V$ for concatenation. Define
+\[
+ L(U)=U\join U\join(-U),\qquad R(U)=(-U)\join U\join U,\qquad
+ \Phi(U,V)=(L(U)\join L(V),R(U)\join R(V)).
+\]
+Starting with $(U_0,V_0)=((- ,+,-,+),(+,-,-,+))$, form $(U_{j+1},V_{j+1})=\Phi(U_j,V_j)$ of length $n_{j+1}=6n_j$, $n_0=4$. For $k\ge2$ the output is
+$(A_k,B_k)=\Phi(U_{k-2}^{\rev},V_{k-2}^{\rev})$. Only the last step uses reversal. By \cite[Theorem 1]{base} these words are balanced and first differ at order $2k$ at every $0<|r|<1$.
+
+\begin{theorem}\label{th:peak}
+Fix $0<|r|<1$ and let $k\to\infty$. Put $N=4\cdot6^{k-1}$, $V=\operatorname{Var}Y_{A_k}=\operatorname{Var}Y_{B_k}$ and $D_k=[z^k](F_{A_k}-F_{B_k})$. For any maximizer $g_k$ in $[-\pi/2,\pi/2]$,
+\[
+ \boxed{\displaystyle\Peak(A_k,B_k;r)\sim |D_k(r)|
+       \left(\frac{10k}{3eV}\right)^k},\qquad
+ |g_k|\sim\sqrt{\frac{10k}{3V}},\qquad
+ \lim_{k\to\infty}\Peak^{1/N}=|r|^{1/5}.
+\]
+\end{theorem}
+The variance fraction $3/5$ is specific to this recursion. The maximization is over the coupling for these two words. It does not optimize over the choice of words.
+
+\newpage
+\subsection{Uniform estimates and a difference recursion}
+All constants in this section may depend on the fixed $r$. Write $S_s=\sum_{j=1}^n s_j r^{j-1}$ and $V_s=\operatorname{Var}Y_s$. For all words and sufficiently small real $g$,
+\begin{align}
+ a_s&=\exp(-V_sg^2/2+O(ng^4)),&
+ d_s/a_s&=r^n+O(g^2),\label{eq:small}\\
+ b_s/a_s&=\ii g(S_{s^\rev}+O(g^2)),&
+ c_s/a_s&=\ii rg(S_s+O(g^2)).\nonumber
+\end{align}
+To see uniformity, put $y=\ii\tan g$. Prepending $\sigma$ sends $f=c_s/(ra_s)$ from the empty value zero to $(\sigma y+rf)/(1+\sigma yr f)$. On a sufficiently small complex disk this preserves $|f|\le1$, since $|y|+|r|\le1-|yr|$. Each multiplier $\cos g(1+\sigma yr f)$ of $a_s$ has a bounded analytic logarithm. Taylor expansion on a smaller disk gives the first formula by evenness and the last by oddness, the recursion giving $S_s$ at first order. Reversal exchanges $b_s$ and $c_s/r$. Finally $d_s/a_s=r^n/a_s^2+b_sc_s/a_s^2$. The correction $r^n(a_s^{-2}-1)$ is $O(g^2)$ since $n(|r|e^{Cg^2})^n$ stays bounded for small $g$.
+
+For every real $g$, every entry is bounded in modulus by
+\begin{equation}\label{eq:tail}
+ \exp\big(-c_r(n-4)\sin^2g\big),\qquad c_r>0.
+\end{equation}
+Condition on even sites. The odd sites are then independent. Each interior odd site has conditional variance at least $((1-r^2)/(1+r^2))^2$ by the two adjacent transition probabilities. A sign of variance $v$ contributes modulus $\sqrt{1-v\sin^2g}$. Discarding the endpoints handles all four endpoint multipliers. There are at least $(n-4)/2$ remaining odd sites. This also gives $V_s\gtrsim_r n$ for large $n$ by conditional variance. Summing the absolute covariances gives $V_s\lesssim_r n$.
+
+\paragraph{Exact differences.}
+For an input $(U,V)$ of length $n$, set $E=(d_U^2-a_U^2)-(d_V^2-a_V^2)$. A prime denotes the output of $\Phi$ and $\Sigma a'$ the sum of its two $a$ entries. Then
+\begin{align}
+ \Delta a'&=2r^n b_U c_V E,\qquad
+ \Delta d'=-2r^n c_U b_V E,\label{eq:exact}\\
+ E'&=-2r^n E\big((\Sigma a') b_U c_V+(\Sigma d') c_U b_V\big).\label{eq:E}
+\end{align}
+Indeed negation changes both off-diagonal signs. For a single block with entries $a,b,c,d$ and $e=d^2-a^2$, the two triples $L,R$ have the same diagonals. Their off-diagonals are $b(r^n\pm e),c(r^n\mp e)$, with the upper signs for $L$, by multiplication. This gives \eqref{eq:exact} and then \eqref{eq:E}. Reversing both inputs leaves $E$ unchanged and replaces $b_U c_V$ in \eqref{eq:exact} by $c_U b_V$.
+
+\paragraph{A bound at finite length.}
+For $0<g<\pi/2$, $a_s$ is a unit at $r=0$, and the same holds for $b_s$ and $c_s/r$ by the slot product. Also $d_s=O(r)$. At the seed, $\Delta a$ and $\Delta d$ both have order one in $r$, since $\Delta F=-2rz(1-r)^2$ and $\Delta d=r^4\Delta a(1/r)$. If both differences have order $p$, then $E$ has order $p$ as well, because $\Sigma a$ is a unit and $\Sigma d=O(r)$. Thus \eqref{eq:exact} gives order $n+1+p$ for both new differences, with either orientation. Summing over the steps gives
+\[
+ \ord_{r=0}(F_{A_k}-F_{B_k})=k+(N-4)/5,\qquad
+ \Peak(A_k,B_k;r)\le 2 |r|^{k+(N-4)/5}
+\]
+by Proposition~\ref{prop:unit}. The order holds as a polynomial identity since the coupling varies on an open interval.
+
+\newpage
+\subsection{Why three fifths of the variance appears}
+\begin{proof}[Proof of Theorem~\ref{th:peak}]
+Put $H_j=S_{U_j^\rev}S_{V_j}$, $\widetilde H_j=S_{U_j}S_{V_j^\rev}$ and $J_j=H_j+r^{6n_j}\widetilde H_j$. For our fixed $r$ the absolute values of $J_j$ and $\widetilde H_j$ are bounded away from zero. We recall the calculation from \cite[Section 3]{base}. At the seed $H_0=-\widetilde H_0\ne0$. Write $C_j=S_{U_j}+r^{3n_j}S_{V_j}$, $C_j^R=r^{4n_j-1}C_j(1/r)$, $x=r^{n_j}$, $p=1+x-x^2$ and $q=-1+x+x^2$. Then
+\[
+ H_{j+1}=q^2 C_j C_j^R,\quad \widetilde H_{j+1}=p^2 C_j C_j^R,\quad
+ C_{j+1}=(p+x^{18}q) C_j .
+\]
+The same multiplier acts on $C_j^R$ by reciprocity. Both initial values are nonzero by direct substitution. The positive multipliers are $1+O(x)$ and $\sum_j r^{n_j}<\infty$, so the two products converge to nonzero limits. Since $p>1$ and $q\to-1$, the claimed bounds follow even if an individual $q$ vanishes.
+
+For sufficiently small real $g$, in \eqref{eq:E} use $\bar a'=\Sigma a'/2>0$. From \eqref{eq:small}, $\Sigma d'/\Sigma a'=r^{6n_j}+O(g^2)$, a weighted average. Thus the bracket in \eqref{eq:E} equals
+\[
+ -2rg^2 a_{U_j}a_{V_j}\bar a'\big(J_j+O(g^2)\big).
+\]
+The last reversed step uses $-rg^2a_{U_j}a_{V_j}(\widetilde H_j+O(g^2))$ in place of $b_Uc_V$. At the seed $E_0=2D_0(1-r^4)g^2+O(g^4)$ with $D_0=-2r(1-r)^2$. Divide each factor by its leading monomial. Their combined leading term is $(-1)^kD_k g^{2k}$, with
+\[
+ (-1)^k D_k=-4D_0(1-r^4)r^{(N-4)/5+k-1}\widetilde H_{k-2}\prod_{j=0}^{k-3}(4J_j).
+\]
+ For $j\ge1$ let $V_j^\circ$ denote the common variance of the ordinary pair. In \eqref{eq:E}, $\log\bar a'=-V_{j+1}^\circ g^2/2+O(n_{j+1}g^4)$ by bounding the mean between its two terms. Hence
+\begin{equation}\label{eq:local}
+ \Delta W=(-1)^kD_k g^{2k}\exp\big(-Tg^2/2+O(kg^2+Ng^4)\big),\qquad
+ T=V_{U_0}+V_{V_0}+3\sum_{j=1}^{k-2} V_j^\circ .
+\end{equation}
+The total absolute covariance across a cut is at most $|r|/(1-|r|)^2$. Consequently $V_{j+1}^\circ=6V_j^\circ+O(1)$ for $j\ge1$, also with the final variance $V$ in the last step. Telescoping yields $T=3V/5+O(k)$.
+
+For $g^2\le k^3/N$ the error in the exponent tends uniformly to zero. The function $|D_k|g^{2k}e^{-3Vg^2/10}$ peaks at $g^2=10k/(3V)$. Its value divided by its maximum is $\exp(k(\log u-u+1))$ with $u=3Vg^2/(10k)>0$. This forces $u\to1$ at any maximizer in the window, once the tail is excluded.
+
+
+For the tail, take $|g|\le\pi/2$ by periodicity of $|\Delta W|$. In \eqref{eq:exact}--\eqref{eq:E} retain the determinant factors and use \eqref{eq:tail} on the two off-diagonal entries in the last step. All other individual matrix entries have modulus at most one. This gives, for large $k$,
+\[
+ |\Delta W|\le C^k |r|^{(N-4)/5}\exp(-c'_r N\sin^2 g)
+\]
+because $\sum_{j=0}^{k-2}n_j=(N-4)/5$. Taking leading terms in the same product gives $\log |D_k|=((N-4)/5)\log |r|+O_r(k)$ by the bounds on $J_j,\widetilde H_j$. The model peak therefore has logarithm $((N-4)/5)\log|r|+O_r(k^2)$. Outside the window the extra exponent in the upper bound is at most $-c''_r k^3$, so that region is negligible. This proves both equivalents and the root limit.
+\end{proof}
+
+\newpage
+\begin{table}[h]
+\centering
+\caption{Absolute difference at $\tan^2g=10k/(3V)$ divided by the predicted peak.
+The last column gives the absolute difference itself for $r=1/2$.}
+\label{tab:peak}
+\smallskip
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $N$ & $r=1/2$ & $r=-1/2$ & $|\Delta W|$ at $r=1/2$\\
+\midrule
+2 & 24 & 0.470583 & 1.240029 & $1.296\cdot10^{-4}$\\
+3 & 144 & 0.797624 & 1.071861 & $2.389\cdot10^{-14}$\\
+4 & 864 & 0.926556 & 1.025096 & $6.435\cdot10^{-62}$\\
+5 & 5,184 & 0.982319 & 1.009526 & $1.317\cdot10^{-327}$\\
+6 & 31,104 & 0.996022 & 1.002776 & $3.112\cdot10^{-1895}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The choice of tangent in Table~\ref{tab:peak} gives the same asymptotic peak because its relative change to $g^2$ is $O_r(k/N)$. The values come from direct high-precision subtraction and a second calculation using \eqref{eq:E}. The table samples one coupling per case. The proof controls the full scan.
+
+\head{A length obstruction on the unit circle}
+Consider any pair with $2\le k<\infty$. Write $m=\ord_{z=1}\Delta F$, $L_m=[w^m]\Delta F(r,1-w)$, and $e_i=s_i s_{i+1}$. The common polynomial
+\[
+ P(r)=F_s(r,1)=\prod_{i=1}^{n-1}(1+r e_i)
+\]
+is determined by the lag-one autocorrelation. Indeed the endpoints of the runs of a subset $I$ of edges give an even subset of slots, bijectively. Its contribution to $F_s$ is $r^{|I|}z^{\nu(I)}\prod_{i\in I}e_i$, where $\nu(I)$ counts runs. Thus $m\ge1$. Every nonzero row $[r^p]\Delta F$ has degree at most $\min(p,n-p)$ and is divisible by $z^k(1-z)^m$.
+
+\begin{lemma}\label{lem:ends}
+We have $m\ge k$. Some exponent $p$ of $L_m$ satisfies, for $p'=\min(p,n-p)$,
+\[
+ p'=k+m+h,\qquad 0\le h\le m-k,\qquad
+ |[r^p]L_m|\ge 2^{2k-1}4^h.
+\]
+\end{lemma}
+\begin{proof}
+We use the run-start identity of \cite[Section 2, Eq.~(5)]{ext}, including the integer change of variables. It gives $m\ge k$ and, with $d=2m+1-2k$,
+\begin{equation}\label{eq:ends}
+ (1-r^2)^{2m}L_m=2^{2k-1}r^{k+m}P(r)A(r),\qquad
+ A(r)=(1+r)^d U\left(\frac{1-r}{1+r}\right),
+\end{equation}
+where $U\in\Z[x]$ has degree at most $d$. Write $A=r^a B(r)$ with $B(0)\ne0$, $b=\deg B$ and $c=d-a-b$. The extreme exponents of $L_m$ are $k+m+a$ and $n-k-m-c$, since $P$ has unit extreme coefficients. Select the end closer to $0$ or $n$, so $h=\min(a,c)\le m-k$.
+
+The change of variables also constrains the content of $B$. Indeed
+\[
+ 2^d U(x)=(1+x)^c(1-x)^a (1+x)^b B\left(\frac{1-x}{1+x}\right).
+\]
+The first two factors are primitive. By Gauss's lemma the remaining polynomial has every coefficient divisible by $2^d$. Inverting the same degree-$b$ transformation yields $2^b B$, so $2^{a+c}$ divides $B$ coefficientwise. Read either extreme coefficient of \eqref{eq:ends} to conclude.
+\end{proof}
+
+\newpage
+\begin{theorem}\label{th:length}
+For $2\le k<\infty$ the length satisfies $n>5.928678k-3.591$.
+\end{theorem}
+\begin{proof}
+For the selected $p$ let $f(z)=[r^p]\Delta F=z^k(1-z)^m G(z)$ with $\deg G\le h$. Put $x=\sin^2g$ and take $0<g<\pi/2$. Then
+\[
+ \frac{[r^p]\Delta W}{2^{2k-1}}=x^k(1-x)^{n/2-p'}q(x),\qquad
+ q(x)=\frac{(-1)^k(1-x)^h}{2^{2k-1}}G\left(\frac{-x}{1-x}\right).
+\]
+Since $[r^p]L_m=G(1)$, the coefficient of $x^h$ has modulus $|G(1)|/2^{2k-1}\ge4^h$ by the lemma. The entire left side has modulus at most $4^{1-k}$ by Proposition~\ref{prop:unit}.
+
+On $[a,b]\subset(0,1)$ take the distribution of $x=(a+b)/2+\tfrac{b-a}{2}\cos\theta$ with $\theta$ uniform on $[0,2\pi]$. The geometric means of $x$ and $1-x$ are
+\[
+ X=\frac{(\sqrt a+\sqrt b)^2}{4},\qquad
+ Y=\frac{(\sqrt{1-a}+\sqrt{1-b})^2}{4}.
+\]
+
+For every complex $\lambda$, the geometric mean of $|x-\lambda|$ is at least $(b-a)/4$. Indeed, multiplying $x-\lambda$ by $e^{\ii\theta}$ gives a quadratic with leading coefficient $(b-a)/4$. Apply the circle mean identity
+\[
+ \frac1{2\pi}\int_0^{2\pi}\log|e^{\ii\theta}-u|\,d\theta=\log\max(1,|u|)
+\]
+to its two roots. The same calculation at $\lambda=0,1$ gives $X,Y$. Applying it to every root of $q$ yields
+\[
+ 4^{1-k}\ge X^k Y^{n/2-p'}(b-a)^h.
+\]
+Choose $Y=231/500$, $c=1-Y-Y^3/16$, $a=c-Y^2/2$ and $b=c+Y^2/2$. Direct substitution gives this $Y$ exactly. Since $p'\ge2k+2h$, the right side is at least $X^kY^{n/2-2k}$. Thus
+\[
+ n\ge\left(4+\frac{2\log(4X)}{-\log Y}\right)k-\frac{2\log4}{-\log Y}.
+\]
+Here $X>0.52642790$. The script \texttt{arithmetic\_checks.py} certifies the rounding by rational bounds on each logarithm using the series for $2\operatorname{arctanh}((u-1)/(u+1))$ at $u>1$.
+\end{proof}
+
+Weighted logarithmic means are classical tools in the integer Chebyshev problem \cite{prit}. The input specific to this bound is the factor $4^h$ at the extreme row. At length 54, for example, agreement through order 18 now implies full equality as a polynomial identity. The previous sufficient order in \cite{ext} was 24. The gap between a linear lower bound and exponential constructions remains open.
+
+\newpage
+\subsection{An obstruction to taking powers}
+The two length-ten words
+\[
+ (+,+,+,-,-,+,-,+,+,-),\qquad (+,-,-,+,+,+,-,+,+,-)
+\]
+have difference $Q=2r^2(1-r^2)^3z(1-z)$ by direct expansion. Yet no nonzero integer multiple of $Q^k$ for $k\ge2$ is a response difference at \emph{any} length. Indeed $m=k$ and the extreme powers are $2k,8k$. By \eqref{eq:ends}, $2k+n-8k\le4k+1$, so $n\le10k+1$. At $r=\ii$ and $\tan^2g=1/3$, the modulus after multiplication by $\cos^n g$ would be at least
+\[
+ (3/4)^{(10k+1)/2}(64/9)^k=\sqrt{3/4}\,(27/16)^k>2 .
+\]
+This contradicts unitarity. In particular the formal candidate $2^{k-1}Q^k$ has the required common divisor below and still fails realizability.
+
+\head{A sharp divisor for every coefficient}
+\begin{theorem}\label{th:content}
+For every finite $k=k(s,t)\ge1$,
+\[
+ \Delta F\in 2^{2k-1}\Z[r,z].
+\]
+The divisor is optimal for each $k$, even among balanced pairs separating at order $2k$ simultaneously for all $0<|r|<1$.
+\end{theorem}
+\begin{proof}
+For independent indeterminates $a,b,u,v$ set
+\[
+ T=\begin{pmatrix}a&u\\v&b\end{pmatrix},\quad
+ C=2\begin{pmatrix}0&u\\v&0\end{pmatrix},\quad
+ w=uv,\quad U=a+b,\quad D=ab-w.
+\]
+Use $T,T-C$ for the two signs. The upper left difference is
+$\widehat P=a^n\Delta F(b/a,w/(ab))$ by matrix paths. Each $r^p z^j$ becomes $a^{n-p-j}b^{p-j}w^j$, so this is polynomial and divisible by $w^k$.
+
+The usual four-term reduction for two matrices \cite[Section 7]{dg} takes the following integral form here, verified by multiplication,
+\[
+ T^2=UT-DI,\qquad C^2=4wI,\qquad CT=UC+4wI-TC.
+\]
+Reordering and reducing squares lowers length or, at fixed length, the number of inversions. Each product is a linear combination of $I,T,C,TC$ over $\Z[U,D,4w]$. Their upper left entries are $1,a,0,2w$, respectively, so
+\[
+ 2\widehat P=\sum_{h\ge0}(4w)^h\big(H_h(U,D)+aJ_h(U,D)\big)
+\]
+with integral polynomials $H_h,J_h$. The occurrence of $w$ inside $D$ matters. Inductively suppose all pairs of polynomials below $h<k$ vanish. Then the $w^h$ coefficient gives
+$H_h(a+b,ab)+aJ_h(a+b,ab)=0$. Exchanging $a,b$ and subtracting forces $J_h(a+b,ab)=0$, hence also $H_h(a+b,ab)=0$. Algebraic independence of $a+b,ab$ proves the inductive claim. Now $4^k$ divides $2\widehat P$. Specialize $a=1,b=r,w=rz$.
+
+For sharpness the balanced seed has leading row $D_0=-2r(1-r)^2$ of content two. For a step on length $n$ inputs with leading row $D$, the new row is
+\[
+ -4r^{n+1}S_{U^\rev}S_V\big(D-r^{2n}D(1/r)\big)
+\]
+by \cite[Lemma 4]{base}. Reversing both inputs changes only the two sign polynomials. These are primitive and the two terms in parentheses have disjoint supports in $[1,n-1]$ and $[n+1,2n-1]$. Gauss's lemma gives exactly four times the old content. The leading row of the family of Theorem~\ref{th:peak} thus attains the common divisor.
+\end{proof}
+
+\paragraph{Vanishing at the high end.}
+There are $\binom n{2j}$ eligible subsets of slots in row $z^j$, each contributing one signed monomial per word. Thus
+\[
+ \binom n{2j}<4^{k-1}\quad\Longrightarrow\quad [z^j]\Delta F=0 .
+\]
+For a specific nonzero coefficient $[r^p z^j]\Delta F$ one needs
+$\binom{p-1}{j-1}\binom{n-p}{j}\ge4^{k-1}$, by counting lengths and gaps of $j$ runs among $p$ selected edges. In particular if $n$ grows at most polynomially in $k$, the top $\Omega(k/\log k)$ rows vanish, since $\binom n{2j}\le n^{n-2j}$. This concerns polynomial coefficients. High-order cumulants also involve products of lower coefficients.
+
+\head{What a product control can hide}
+Write $A\otimes U$ for the concatenation of the signed blocks $A_i U$. For a positive-first-sign word $s$, let $\Cl(s)$ consist of all words of its length with positive first sign and the same $F$. This normalization removes the global sign. Define $S^*(r)=S(1/r)$ for Laurent polynomials and $P_U=S_US_U^*$.
+
+\begin{theorem}\label{th:product}
+Suppose $|A|=|B|=M$ and $|U|=|V|=n$. Then
+\begin{align}
+ k(A\otimes U,B\otimes V)&=\min\{k(A,B),k(U,V)\},\label{eq:min}\\
+ \Cl(A\otimes U)&=\{B\otimes V:B\in\Cl(A),\ V\in\Cl(U)\}\label{eq:class}
+\end{align}
+where \eqref{eq:class} assumes $A_1=U_1=1$. The representation on the right is unique at the specified shape. In particular class sizes multiply.
+\end{theorem}
+
+\begin{proof}
+Length-one factors are immediate. Use the formal slot matrix
+$\left(\begin{smallmatrix}1&\sigma y\\r\sigma y&r\end{smallmatrix}\right)$,
+with $z=y^2$. The product for $U$ has entries $a,b,c,d$ in row order, with $a=F_U$, $d=r^n F_U^*$ by exchanging the two coordinates, and $\delta=ad-bc=r^n(1-z)^n$. Here the star acts only on $r$. The path substitution in Theorem~\ref{th:content} gives
+\begin{equation}\label{eq:comp}
+ F_{A\otimes U}=a^M F_A(d/a,\,1-\delta/(ad)).
+\end{equation}
+This is a polynomial in $a,d,\delta$ since $[r^p z^j]F_A$ contributes a multiple of $a^{M-p-j}d^{p-j}(ad-\delta)^j$. In formal series over $\mathbb Q(r)$,
+\[
+ d/a=r^n+O(z),\qquad 1-\delta/(ad)=zP_U(r)+O(z^2).
+\]
+For the second relation, the off-diagonal entries begin with $yS_{U^\rev}$ and $ryS_U$. Formula \eqref{eq:comp} gives full equality whenever both factors agree fully.
+
+\newpage
+Let $l$ be the finite minimum on the right of \eqref{eq:min}. Set $D_o=[z^l](F_A-F_B)$ and $D_i=[z^l](F_U-F_V)$, allowing either one to be zero. Write $C_B(j)=\sum_{h=1}^{M-j}B_h B_{h+j}$. Change first the outer factor and then the inner one in \eqref{eq:comp}. All lower rows agree and the difference at degree $l$ is
+\begin{equation}\label{eq:leading}
+ P_U^l D_o(r^n)+M D_i+
+ \sum_{j=1}^{M-1} C_B(j)r^{nj}(D_i+D_i^*).
+\end{equation}
+Indeed the two changes in $a,d$ begin with $z^l D_i,z^l r^n D_i^*$, and $\delta$ is unchanged. The second argument changes by $z^l(D_i+D_i^*)$ to this order. The first argument contributes no derivative since $F_B(r,0)=1$.
+
+Suppose \eqref{eq:leading} vanishes. For $l=1$ the coefficient at $r^{n(M-1)}$ is $n[r^{M-1}]D_o$, forcing the last outer coefficient to vanish. For $l\ge2$ every nonzero $r^p$ row of $F_A-F_B$ is divisible by $z^l(1-z)$, so $\deg D_o\le M-l-1$ when nonzero. In both cases the outer term has degree less than $n(M-1)$, using $\deg P_U^l=l(n-1)$. In the final interval $n(M-1)+i$, $1\le i<n$, only $C_B(M-1)[r^i]D_i$ remains. Since $C_B(M-1)=\pm1$, we get $D_i=0$ and then $D_o=0$, a contradiction. This proves \eqref{eq:min}.
+
+\paragraph{Recovering the block shape.}
+We must also exclude partners without an assumed product form. Let $ryG_s$ be the lower left entry of the formal product for $s$, so $G_s(r,0)=S_s$. For $A\otimes U$, every path to that entry uses at least one lower left entry of a signed $U$ block. After factoring it out the remaining off-diagonal factors occur in pairs $bc$. Thus $H\in\Z[r,z]$ in
+\[
+ G_{A\otimes U}=G_U H,\qquad H(r,0)=S_A(r^n).
+\]
+By \cite[Theorem 2]{base}, every normalized partner $W$ has $G_W=JK$, grouping the reciprocal choices according to $G_U$ and $H$. Each irreducible occurrence is normalized to have constant coefficient one in $r$, also after reversal. The same theorem realizes $J=G_V$ with $V\in\Cl(U)$. Thus $S_W=S_V K_0$ for $K_0=K(r,0)$, and $K_0 K_0^*=S_A(r^n)S_A^*(r^n)$.
+
+Reduce $S_W=S_VK_0$ modulo two. The two sign polynomials reduce to geometric sums, so cancellation gives $K_0\equiv\sum_{j=0}^{M-1}r^{nj}\pmod2$. The sum of squared coefficients of $K_0$ equals $M$ by its reciprocal product. The $M$ odd positions must therefore be signs and every other position zero. Hence $W=B\otimes V$ for a normalized sign word $B$. Equation \eqref{eq:min} forces $B\in\Cl(A)$. The first block gives $V$, and each block's first sign gives $B$.
+\end{proof}
+
+\noindent In bit coordinates the product has entries $b_i\oplus v_j$. Its first row and first column recover the two factors. Thus \eqref{eq:class} is also an affine isomorphism for the classes of \cite[Theorem 3]{base}.
+
+\paragraph{Layered controls.}
+Equation \eqref{eq:min} excludes raising the first difference by applying a common Kronecker encoding to either factor. Even simultaneous changes cannot delay it at fixed shape. In particular, for iterated products one can read off the first difference by taking the minimum over corresponding factors. Here all equalities are polynomial in $r$. At a single chosen correlation the leading polynomial may vanish.
+
+As a class-size example, take $h=(+,+,-)$. Its normalized class consists of $h$ and $(+,-,-)$ by the two autocorrelations and reversal. The $d$-fold product therefore has exactly $2^d$ partners including itself at length $3^d$. Each layer may be chosen independently, and the theorem excludes any additional words.
+
+\newpage
+\head{Context and verification}
+Katz, Rahman and Ward \cite[Construction 5.1 and Proposition 5.5]{krw} use the same product of sign polynomials to preserve autocorrelation. Acharya et al.\ \cite[Theorem 26 and Appendix B]{ach} prove a direct-product theorem for interleaved words with equal substring-composition records. This is a close structural precedent. In edge signs, $A\otimes U$ repeats the edge word of $U$ with separators $U_1U_n A_jA_{j+1}$. The invariant here sums signed subsets by edge count and run count. Section 6 of \cite{base} compares the two records. Our product proof uses the two-variable telegraph factorization and separately treats every finite truncation.
+
+For the analytic results, unitary polynomial bounds \cite{qsp}, weighted polynomial norms \cite{prit}, and the four-generator matrix reduction \cite{dg} are established tools. General Markov-chain expansions \cite{dh} provide context for fixed-order asymptotics. Equation \eqref{eq:local} instead uses an exact recursion for a particular family with growing order. No experimental noise floor or control imperfections enter this discrete model.
+
+\paragraph{Verification and disclosure.}
+The \href{https://github.com/kanami-strinova/telegraph-response}{repository} contains the source and four checks. The arithmetic program finds 122 nontrivial equal-autocorrelation pairs through length 20 up to sign and reversal, of which 55 have different responses. The product program tests all partner words through length 12 and selected products through length 2,916. Two independent peak programs reproduce the ratios in Table~\ref{tab:peak}. These tests supplement the proofs. AI tools assisted with research, checks and writing. This note has not undergone external peer review.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{base} kanami-strinova. \href{https://github.com/kanami-strinova/telegraph-response/blob/c6890e906be9f8f636a7291d2067de4df4380c9a/manuscript.pdf}{Cumulant separation and exact response classes for binary controls under telegraph noise}. Preprint, 2026.
+\bibitem{ext} kanami-strinova. \href{https://github.com/kanami-strinova/telegraph-response/blob/c332806b2b95ee8f510efa6e28a8f0f1425b04ef/extensions.pdf}{Length, contrast and identifiability of binary controls under telegraph noise}. Preprint, 2026.
+\bibitem{qsp} D. Motlagh and N. Wiebe. \href{https://arxiv.org/abs/2308.01501}{Generalized quantum signal processing}. arXiv:2308.01501.
+\bibitem{prit} I. E. Pritsker. \href{https://arxiv.org/abs/math/0101166}{Small polynomials with integer coefficients}. arXiv:math/0101166.
+\bibitem{dg} V. Drensky and C. K. Gupta. \href{https://arxiv.org/abs/math/0412399}{Constants of Weitzenb\"ock derivations and invariants of unipotent transformations acting on relatively free algebras}. arXiv:math/0412399.
+\bibitem{krw} D. J. Katz, A. Rahman and M. J. Ward. \href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}. \emph{IEEE Trans. Inform. Theory} \textbf{71} (2025), 3194--3202. Numbering follows the preprint.
+\bibitem{ach} J. Acharya, H. Das, O. Milenkovic, A. Orlitsky and S. Pan. \href{https://people.csail.mit.edu/jayadev/papers/str_rcn_sidma.pdf}{String reconstruction from substring compositions}. \emph{SIAM J. Discrete Math.} \textbf{29} (2015), 1340--1371. Numbering follows the linked version.
+\bibitem{dh} D. Dolgopyat and Y. Hafouta. \href{https://arxiv.org/abs/2203.15907}{Generalized Edgeworth expansions for integer-valued additive functionals of uniformly elliptic Markov chains}. arXiv:2203.15907.
+\end{thebibliography}}
+\end{document}

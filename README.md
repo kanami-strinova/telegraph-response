@@ -1,6 +1,8 @@
 # Cumulant separation and exact response classes for binary controls under telegraph noise
 
-**kanami-strinova** · Two English preprints · 17 December 2026
+**kanami-strinova** · Two English preprints and a research note · 17 December 2026
+
+**[Peak contrast, length bounds and product structure for binary telegraph controls (PDF, 10 pages)](structure.pdf)** · [LaTeX source](structure.tex) · [Verification](#research-note-checks)
 
 **[Read the unified manuscript (PDF, 14 pages)](manuscript.pdf)** · [LaTeX source](manuscript.tex) · [Reproducibility](#reproducibility) · [中文摘要](#中文摘要)
 
@@ -12,14 +14,29 @@ $$W_s(g,r)=\mathbb E\exp\left(ig\sum_{j=1}^n s_j X_j\right).$$
 
 How many cumulants are needed to distinguish two responses? Which words have identical responses for **all** couplings and correlations?
 
-## Follow-up results
+## Research note
 
-* **Length bound.** If a pair first differs at cumulant order $2k$ as a polynomial in $r$, with $k\ge2$, its length satisfies $n\ge4.56956k-0.863$. Theorem 1 gives the exact inequality and a divisibility constraint. The gap to the exponential construction remains open.
+Throughout the note, the first unequal cumulant has order $2k$ **as a polynomial in the correlation**. A zero at a particular correlation can delay the difference there.
+
+* **Best coupling for the balanced family.** For $N=4\cdot6^{k-1}$, fixed $0<|r|<1$, common variance $V$ and $D_k=\Delta\kappa_{2k}/(2k)!$, Theorem 2 gives the relative asymptotic formula
+
+$$\sup_g|\Delta W|\sim |D_k|\left(\frac{10k}{3eV}\right)^k,\qquad |g_{\rm opt}|\sim\sqrt{\frac{10k}{3V}}\quad (|g_{\rm opt}|\le\pi/2).$$
+
+The peak has $N$-th root tending to $|r|^{1/5}$. The effective variance $3V/5$ comes from this particular recursion. For general pairs with polynomial matching and $k\ge2$, Proposition 1 gives $\sup_g|\Delta W|\le 2|r|^{2k}$.
+
+* **Length and arithmetic.** Theorem 4 improves the necessary length to $n>5.928678k-3.591$ for $k\ge2$. Theorem 5 gives the sharp universal divisor $2^{2k-1}$ of every coefficient of the response difference. Section 3.1 gives a realizable difference whose higher powers cannot be realized at any length. The existence of polynomial-length constructions remains open.
+* **Product controls.** In $A\otimes U$, the signs of $A$ select copies of $U$ or $-U$. At fixed factor lengths, the first difference of two such products occurs at the earlier of the two factor differences. Theorem 6 also proves that every full response partner has the same block shape. With the first signs normalized, the two factor classes can be chosen independently.
+
+All manuscripts are AI-assisted and have not undergone external peer review.
+
+## Results of the second preprint
+
+* **Earlier length bound.** Theorem 1 gives $n\ge4.56956k-0.863$ for $k\ge2$ and a divisibility constraint. The research note above strengthens both results.
 * **Peak coherence.** For fixed $0<|r|<1$ and fixed $k\ge2$, matching all lower orders implies $\sup_g|\Delta W|=O_{r,k}(N^{1-k})$. Signed repetitions of balanced pairs attain this scale along multiples of the block length, while their first unequal cumulant grows linearly in the copy count. Theorem 2 separately gives a bound exponential in $k$ that holds for every length.
 * **Changing the length budget.** Repeating an $n$-slot block $n$ times gives $N=n^2$ slots. Along the growing-order family, the first unequal cumulant then decays as $\exp(-\Theta_r(\sqrt N))$. The coefficient per slot stays within constant factors of the original one.
 * **Continuous time.** Theorem 6 treats any fixed nonempty finite weighted sum of independent stationary symmetric telegraph processes with positive rates and nonzero real weights. Exact integrated coherence over an interval of couplings near zero determines the full discrete response polynomial. Section 5.3 gives a three-state counterexample to extending this equivalence to all finite-state chains. Section 6 treats fixed total duration.
 
-The standard transfer matrices, factorization over independent sources and fixed-order Edgeworth expansion are discussed with references in the follow-up. Both manuscripts are AI-assisted preprints without external peer review.
+The second preprint discusses transfer matrices, factorization over independent sources and fixed-order Edgeworth expansions with references.
 
 ## Main results of the first paper
 
@@ -41,7 +58,28 @@ B = --++++--++++++---- -++-+--++-+-+--+-+ ++----++------++++
 
 ## Reproducibility
 
-Run the commands from the repository root with Python 3.10 or newer and assertions enabled. The first set uses only the standard library.
+Run the commands from the repository root with Python 3.10 or newer and assertions enabled.
+
+### Research note checks
+
+The first three programs use the standard library.
+
+~~~bash
+python arithmetic_checks.py
+python product_checks.py
+python peak_profile.py
+python -m pip install mpmath
+python direct_peak_audit.py
+~~~
+
+| Program | Independent check |
+|---|---|
+| [arithmetic_checks.py](arithmetic_checks.py) | Rational certificates for both length constants, the power example, exhaustive divisibility through length 20 and selected longer pairs |
+| [product_checks.py](product_checks.py) | Product classes among all 4,095 normalized words through length 12, 6,438 comparisons of the leading formula and longer examples through 2,916 slots |
+| [peak_profile.py](peak_profile.py) | Normalized difference recursion through $k=12$ with an independent exact check through $k=4$ at a fixed rational tangent |
+| [direct_peak_audit.py](direct_peak_audit.py) | Integer Taylor coefficients and high-precision direct subtraction for Table 1, repeated with 70 more decimal digits |
+
+The two peak programs evaluate one coupling with $\tan^2g=10k/(3V)$ for each row. They check the numerical illustration. The maximization argument is analytic.
 
 ### Follow-up checks
 
@@ -106,9 +144,17 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild the two PDFs with `tectonic manuscript.tex` and `tectonic extensions.tex`. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild the PDFs with `tectonic manuscript.tex`, `tectonic extensions.tex` and `tectonic structure.tex`. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag fixes all three documents and their checks. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
+@misc{kanami2026structure,
+  author = {{kanami-strinova}},
+  title = {Peak contrast, length bounds and product structure for binary telegraph controls},
+  year = {2026},
+  note = {Research note, 17 December 2026},
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/results-2026-12-17/structure.pdf}
+}
+
 @misc{kanami2026contrast,
   author = {{kanami-strinova}},
   title = {Length, contrast and identifiability of binary controls under telegraph noise},
@@ -129,6 +175,10 @@ Rebuild the two PDFs with `tectonic manuscript.tex` and `tectonic extensions.tex
 The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](https://github.com/kanami-strinova/telegraph-response/commit/0fab17b953031de17dfe1af82af567e7541cf94e)) and [supplement](supplement.pdf) ([source](supplement.tex), [second commit](https://github.com/kanami-strinova/telegraph-response/commit/051c89f4d55e9d4478b15a28eda304bc79456025)) remain available. The unified paper supersedes both and has its own theorem numbering.
 
 ## 中文摘要
+
+[最新研究笔记](structure.pdf)将首差为第 $2k$ 阶的必要长度加强到 $n>5.928678k-3.591$（$k\ge2$），并证明响应差的每个整数系数都被 $2^{2k-1}$ 整除，这个统一公因子最优。上述首差按相关系数的多项式恒等式定义。多项式长度构造仍未解决。
+
+对于原有平衡递归族，在固定 $0<|r|<1$、$k$ 增长时，最佳耦合满足 $|g|\sim\sqrt{10k/(3V)}$，其中 $V$ 为共同方差，耦合取基本区间内的代表。最大相干差的 $N$ 次方根仍趋于 $|r|^{1/5}$。对于固定内外层长度的克罗内克积控制，首差阶等于两层首差阶的最小值，所有全响应等价伙伴均保持原分块结构。
 
 [英文续稿](extensions.pdf)给出长度下界 $n\ge4.56956k-0.863$，多项式长度构造仍未解决。在固定非零内点相关系数、固定 $k\ge2$ 下，整块重复能线性放大首差累积量，优化耦合后的最大相干差则可达到 $N^{1-k}$ 的量级。若 $k$ 也增加，相干差有对所有长度统一成立的指数上界。连续时间下，任意固定有限组独立平稳对称电报源的加权和都保留完整等价类。更一般的三态链可以破坏该性质。
 
