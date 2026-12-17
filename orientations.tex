@@ -1,0 +1,441 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00686B}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Interval constraints for telegraph response classes},
+ pdfauthor={kanami-strinova}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Interval constraints for telegraph response classes}
+\fancyhead[R]{\small\color{ink}kanami-strinova}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{3pt}\linespread{1.08}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\head}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\AC}{\mathcal A}
+\newcommand{\TC}{\mathcal T}
+\newcommand{\dg}{^\dagger}
+\newcommand{\hm}{\mathcal M}
+\newcommand{\thresh}{\Lambda}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathbb A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\infm}{\infty}
+\newcommand{\pp}{\mathcal P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Interval constraints for telegraph\\[3pt] response classes}\\[10pt]
+{\large\href{https://github.com/kanami-strinova}{kanami-strinova}}\\[3pt]
+{\small Research preprint \enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+
+\begin{abstract}
+We determine when two binary controls of length $3^a$ first differ in their response to a symmetric telegraph chain. The controls come from $t$ disjoint pairs of ternary positions with at least four free positions between consecutive endpoints. We allow arbitrary simultaneous reversals of paired tables and free digits. At every cumulant cutoff the response classes are obtained by imposing equality of reversal bits along edges of an explicit graph. The first differing cumulant has order at most $2t+2$, sharply. For fixed $t$ this resolves the cutoff problem on a fraction $1-O_t(1/a)$ of autocorrelation classes of size at least $2^{a-t}$. We also determine the limiting probability that even one pair in a class requires the last order. The worst case over exceptional classes remains open.
+\end{abstract}
+
+
+\head{The question}
+For a word $s$ of signs, set $S_s(x)=\sum_{i=0}^{n-1}s_i x^i$ and $D^*(x)=D(1/x)$, leaving any other variables fixed. Let $X_0$ be a fair sign independent of the successive ratios $X_{i+1}/X_i$, which are independent signs of mean $x$. Write
+\[
+ F_s(x,y^2)=\E\prod_{i=0}^{n-1}(1+y s_iX_i),\qquad
+ \nu(s,w)=\ord_{z=0}(F_w(x,z)-F_s(x,z))
+\]
+over $\Q(x)$, with $\ord 0=\infty$. The characteristic function of the signed sum at $u$ is $\cos^n(u)F_s(x,-\tan^2 u)$. Taking logarithms at zero shows that $\nu=k<\infty$ means the first unequal cumulant has order $2k$. All comparisons are polynomial in $x$.
+
+For equal lengths the autocorrelation class $\AC(s)$ fixes $S_s S_s^*$, equivalently the second cumulant. Normalize the first sign to one and retain distinct normalized reversals. At $n=3^a$, let $K_t$ be the least positive integer bounding all finite $\nu(s,w)$ with $|\AC(s)|\ge 2^{a-t}$, uniformly in $a$. Existence follows from \cite{cutoff}. The construction in \cite{finite} gives $K_t\ge t+1$ for $t\ge1$. We prove the sharp bound on the leading family of \cite{large} by removing the fixed-table hypothesis of \cite{depth}.
+
+Let $\J_k(s)$ consist of normalized words of the same length agreeing with $s$ in all cumulants through order $2k$, equivalently in $F$ through degree $k$ in $z$. Thus $\J_1(s)=\AC(s)$. Write $\TC(s)$ for the full response class. A special numerical correlation may hide a difference detected over $\Q(x)$.
+
+\head{The rule for arbitrary orientations}
+Read ternary positions from least to most significant, starting at zero. Choose $t$ disjoint pairs $(l,r)$ of positions, $l<r$. With each pair associate a sign table $T$ of size $3\times3$, of rank greater than one. Require that simultaneous reversal of both indices gives neither $T$ nor $-T$. Call such a table admissible. We may normalize its first entry to one. For slot $i$ with digits $i_j$, multiply the entries $T(i_r,i_l)$ over the pairs and the corresponding entries of
+\[
+ h_\varepsilon=(1,\varepsilon,-1),\qquad\varepsilon=\pm1
+\]
+at all unpaired positions. Call these positions free. A table has type I if at least two rows differ in aperiodic autocorrelation and type II otherwise.
+
+An orientation reverses both indices of any chosen tables and reverses any chosen triples. We ignore a total sign, so a reversed $h_\varepsilon$ becomes $h_{-\varepsilon}$. We also allow auxiliary marked single positions carrying arbitrary prescribed triples and their reversals. The marks are these positions and the paired endpoints. Throughout, consecutive marks have at least four free positions between them. Without auxiliary positions the resulting orientations give precisely one autocorrelation class of size $2^{a-t}$ by \cite[Sections 3--4]{large}.
+
+Compare two orientations $s,w$. Give both endpoints of $p=(l_p,r_p)$ the bit $e_p=1$ if the table was reversed between them, and zero otherwise. Give each single position its reversal bit except that palindromic triples are left uncolored. Write $e(j)$ for the bit at a colored position. Define the depth of a pair recursively by
+\begin{equation}\label{eq:depth}
+ d_p=\begin{cases}
+  1 & \text{for type I},\\
+  1+\min\{d_b:l_b<l_p<r_b\}&\text{for type II},
+ \end{cases}\qquad \min\varnothing=\infty.
+\end{equation}
+The recursion moves strictly down in lower endpoints. A pair has a \emph{conflict} if some colored $j$ with $l_p<j<r_p$ has $e(j)\ne e_p$.
+
+\begin{theorem}\label{th:main}
+For arbitrary orientations with the stated spacing,
+\[
+ \boxed{\displaystyle\quad \nu(s,w)=1+\min_{p\ {\rm with\ a\ conflict}}d_p .\quad}
+\]
+Every finite value is at most $t+1$. The bound is attained for every $t\ge1$.
+\end{theorem}
+
+For example take endpoints in order $l_1,l_2,r_1,r_2$ with types I, II respectively. Reversing table two alone first changes cumulant four, since $l_2$ is inside pair one. Reversing just the free digits between $r_1$ and $r_2$ first changes cumulant six. Reversing everything from $l_1$ to $r_2$ gives the same full response.
+
+\begin{corollary}\label{cor:graph}
+Without auxiliary positions, put one vertex per pair and one per free digit. For $b\ge0$, join every pair $p$ with $d_p\le b$ to the vertex of each position strictly inside it. Let $c_b$ count connected components, including isolated vertices. Then
+\[
+ |\J_{b+1}(s)|=2^{c_b},\qquad |\TC(s)|=2^{c_t}.
+\]
+There are $2^{a-t-c_b}$ distinct truncated responses in the class. For $b\ge1$ the largest family whose distinct members have pairwise $\nu=b+1$ has size $2^{c_{b-1}-c_b}$.
+\end{corollary}
+\begin{proof}
+The reversal bits must be constant on every component, and these conditions suffice. All finite depths are at most $t$. For the last claim the family lies in a single $\J_b$ class and can take exactly one representative of each of its $\J_{b+1}$ subclasses.
+\end{proof}
+
+\head{Sufficiency by products along runs}
+For a block $U$ of length $h$, write $z=y^2$ and use the slot product
+\begin{equation}\label{eq:mat}
+ M_U=\prod_i\begin{pmatrix}1&yU_i\\xyU_i&x\end{pmatrix}
+ =\begin{pmatrix}a&y b\\y c&d\end{pmatrix}
+ =\begin{pmatrix}F_U& yx^{h-1}G_U^*\\xyG_U&x^h F_U^*\end{pmatrix}.
+\end{equation}
+Here $G_U(x,0)=S_U$, and $F_U,G_U$ have $x$-degree at most $h-1$. A positive $z$-degree in $F_U$ has no constant term in $x$. These facts follow by expanding paths between matrix entries. Transposing the product with the fixed off-diagonal scaling gives $G_{\rev U}=x^{h-1}G_U^*$. Also
+\begin{equation}\label{eq:norm}
+ F_U F_U^*-zG_U G_U^*=(1-z)^h.
+\end{equation}
+All ratios of $G$'s are units in $\Q(x)[[z]]$.
+
+Fix $K\ge1$ and suppose every pair with $d_p<K$ is free of conflicts. We prove $F_s=F_w\bmod z^{K+1}$. Call these pairs active. Color each uncolored singleton inside an active interval by its bit. Overlapping active intervals have the same bit because an endpoint of one is inside the other. Color any remaining singletons arbitrarily. Divide the positions into maximal runs of equal bit.
+
+\paragraph{At a cut between runs.}
+For each assignment of the digits at and above position $j$, take the lower block of length $3^j$ in $s$. If the cut just below $j$ separates two runs, all these blocks have common $F$ modulo $z^K$. For $K=1$ this is automatic. Otherwise each crossing pair $l_p<j\le r_p$ has $d_p\ge K$ and is type II. Its rows up to sign are $h_+,h_-$, both occurring. Indeed the lags of $(u,v,w)$ are $v(u+w),uw$. Equal lags with $u=w$ force proportional rows, contrary to admissibility.
+
+Thus up to a total sign the assignments change only free orientations at the exposed low positions $l_p$. The fixed-table theorem \cite[Theorem 1]{depth} says that a change at any set of free positions first affects degree one plus the minimum depth of a pair covering a changed position, using the remaining complete pairs. Removing pairs cannot decrease their depths. For each $l_p$ the minimum covering depth was already at least $K-1$ by \eqref{eq:depth}. Spacing is preserved, proving the assertion.
+
+\paragraph{Induction across a run.}
+Index the higher assignments by $\lambda_0,\lambda_1$, grouped by bit. For $w$ reflect the indices of bit one, meaning $i\mapsto2-i$. At the bottom this aligns the two slot signs after a single global sign adjustment. They factor as $\sigma_0(\lambda_0)\sigma_1(\lambda_1)$ because each table uses positions of only one color.
+
+At the bottom and after each run we maintain the following statements for the two aligned lower blocks $U,V$.
+\begin{itemize}
+\item Their diagonals agree modulo $z^{K+1}$ for each assignment.
+\item Modulo $z^K$, the off-diagonal coefficients in \eqref{eq:mat} satisfy
+\[
+ (b_U,c_U)=(b_0 b_1,c_0 c_1),\qquad
+ (b_V,c_V)=(b_0 c_1,c_0 b_1),
+\]
+where $b_i,c_i$ are units depending only on $\lambda_i$.
+\end{itemize}
+For single slots take $(b_0,c_0)=(\sigma_0,x\sigma_0)$ and $b_1=c_1=\sigma_1$. Before a run the diagonals are common across assignments modulo $z^K$, by the cut assertion or the single-slot formula. The determinant $x^h(1-z)^h$ implies that $(b_0c_0)(b_1c_1)$ is common modulo $z^{K-1}$. The assignments range independently, so each product is common to that precision.
+
+For a run of zeros multiply the child matrices in the same order. In a diagonal path each pair of off-diagonal steps supplies $z b_1 c_1$ times factors of color zero, since $\lambda_1$ stays fixed. Thus the two products have equal diagonals modulo $z^{K+1}$. For an off-diagonal path, remove $y$ and the one excess factor $b_1$ or $c_1$, interchanged for $V$. Every additional pair contributes $z b_1 c_1$, independent of $\lambda_1$ modulo $z^K$. The same holds for each diagonal step, so the remaining sum depends only on the remaining assignment of color zero. It is a unit by \eqref{eq:mat}. For a run of ones the children in $V$ occur in reverse order. Transpose its product, restoring forward order with coefficients $(c_0 b_1,b_0 c_1)$. The preceding argument now interchanges the external factors of color zero. Transposing back gives exactly the stated form. At the top the diagonal conclusion proves sufficiency.
+
+\head{Reading a pair in the same orientation}
+For necessity we will condition down to the highest disagreement in a conflicting interval. At an aligned pair we can pass agreement to each row. At a reversed pair we need a different step, proved in Section 5, that compares two assignments of the higher digits. Write \emph{through $k$} for equality modulo $z^{k+1}$. To condition on a top digit we need both $F$ and the ratio of the two $G$'s. All reversals of actual blocks below are raw reversals, with signs retained.
+
+\paragraph{One position.}
+Adjoining the digit $h_\epsilon$ above a block of length $h$ concatenates $U,\epsilon U,-U$. Writing $\delta=x^h(1-z)^h$ and $E=d^2-a^2$, multiplication gives
+\[
+ a'=a^3-zdbc,\qquad G'=(\epsilon\delta-E)G.
+\]
+If two $F$'s agree through $k-1$, with difference $D$ at $k\ge1$, the new difference is $3D-x^{2h}(D+D^*)$ for either choice of orientations. This map is injective by support. The relative change at $k$ of the $G$ multiplier for the same orientation is
+\begin{equation}\label{eq:L}
+ L_{\epsilon,h}(D)=\frac{2(D-x^{2h}D^*)}{1+\epsilon x^h-x^{2h}},
+ \qquad L_{\epsilon,h}(D)^*=L_{-\epsilon,h}(D).
+\end{equation}
+Here relative change means the coefficient at $z^k$ of the quotient of the new multiplier by the old one. For any fixed outer triple the $G$ multiplier depends only on $a,d,\delta$, by factoring out one lower-left step and using $zbc=ad-\delta$. Thus when the outer triples agree one can pass a ratio through $k$ down to the child if its diagonals agree through $k$. An outer triple compared with itself or its reversal preserves the order of the inner response difference by \cite[Theorem 6]{structure}.
+
+\paragraph{Poles.}
+For $h$ a power of three the two denominators in \eqref{eq:L} are irreducible over $\Q$. Modulo two each becomes $\Phi_{3h}(x)$, irreducible since $2$ has order $2h$ modulo $3h$ (lift $4=1+3$ by cubing). They are distinct in characteristic zero, and denominators at other levels have roots of different moduli. A nonzero $D$ supported in $[1,h-1]$ gives a genuine pole, since $D-x^{2h}D^*$ has disjoint parts and degree below $2h$. Ratios of $G$'s for blocks of length at most $h$ are regular there coefficient by coefficient, as their constant denominators have degree below $h$.
+
+\paragraph{A gap of four positions.}
+Take inputs of length $L$ and adjoin $g=4$ free digits in increasing order. Put
+\[
+ X=x^L,\quad m=3^g=81,\quad N=mL,\quad Y=X^m,\quad h_j=L3^j,
+\]
+\[
+ P(v)=3-v^2-v^{-2},\qquad
+ P_j=\prod_{b=0}^{j-1}P(X^{3^b})=3^j+P_{j,+}+P_{j,-},
+\]
+where the subscripts denote strictly positive and negative parts in $X$. A first diagonal difference $D$ becomes
+\begin{equation}\label{eq:D}
+ D_j=3^jD+P_{j,+}(D+D^*)
+\end{equation}
+after $j$ digits. Indeed the sum with its star is multiplied by $P_j$ and positive powers recover the diagonal difference. This also follows by iterating the one-position formula.
+
+\begin{lemma}\label{lem:peel}
+Suppose the top digit belongs to a pair oriented alike in $U,V$. Denote by $U_i,V_i$ the three inputs just below the top four free digits below that pair's upper endpoint, indexed by its row $i$. If $F_U,F_V$ agree through $s+1$ for $s\ge1$, then
+\begin{enumerate}
+\item $F_{U_i},F_{V_i}$ agree through $s+1$ for each $i$, both before and after the four digits.
+\item $G_{V_i}/G_{U_i}$ is common in $i$ through $s$, both before and after the four digits. The common ratio after them agrees with $G_V/G_U$ through $s$.
+\item If any of the four orientations differ, all $F_{U_i}$ agree with each other through $s$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Keep one total sign for each parent. The input symbols have the form $B f_i$ and $B' f_i$ with $f_i$ the same row polynomial evaluated at $x^{3^l}$ for the low position $l$. Other factors are equal or reversed. Thus the inputs agree rowwise through degree one in $F$ and their $G$ ratios are common through zero.
+
+Induct for $k=1,\ldots,s$, starting with rowwise $F$ agreement through $k$, common input ratios through $k-1$, and, if the gap changes, agreement among the $F_{U_i}$ through $k-1$. By \eqref{eq:norm} the common ratio has norm one through $k-1$. It extends to a series $R$ with $RR^*=1$ by dividing a lift by the square root of its norm with constant term one. The three-row test \cite[Lemma 3]{depth} now applies with this $R$ and the stated input agreements. It gives rowwise $F$ agreement through $k+1$ and common ratios after the gap through $k$.
+
+For a changed gap put $A=[z^k](F_{U_i}-F_{U_0})$. Compare the after-gap ratios for $i$ and zero by division. At degree $k$ the change from the input quotient is
+\[
+ \sum_{j\ {\rm changed}}\big(L_{-\epsilon_j,h_j}(A_j)-L_{\epsilon_j,h_j}(A_j)\big),
+\]
+where $\epsilon_j$ is the orientation in $U$ and $A_j$ is given by \eqref{eq:D}. This follows from \eqref{eq:L} since the inputs agree rowwise through $k$. The input quotient is regular at all displayed poles. Hence each $A_j$ at a changed digit vanishes, forcing $A=0$. In all cases the input ratios are therefore common through $k$. The diagonal equality propagates through the gap.
+
+Finally the common ratio after the gap has norm one through $s$ by \eqref{eq:norm}. In the lower-left entry of the product for the parent, each paired off-diagonal step cancels this ratio with its star, leaving one copy through $s$. This proves the parent assertion.
+\end{proof}
+
+\head{Reading a reflected pair}
+Here a \emph{context} means a fixed assignment of higher positions, leaving a lower word. We need to compare two such contexts at a pair where the orientations differ.
+
+\begin{lemma}\label{lem:reflect}
+Let $(U_\lambda,V_\lambda)$, $\lambda=0,1$, be two comparisons with the same layout, the same top table in $U$ and its reversal in $V$. The four free positions immediately below the top have orientations independent of $\lambda$ on each side. Lower factors may vary with $\lambda$, with the two words in each comparison related by orientations as before. For an integer $s\ge1$ assume
+\[
+ F_{V_\lambda}=F_{U_\lambda}\ \text{through }s+1,\qquad
+ G_{V_\lambda}/G_{U_\lambda}\ \text{is common in }\lambda\ \text{through }s.
+\]
+Then for each row $i$ of the top table the inputs $U_{0i},U_{1i}$ below the four positions have equal $F$ through $s$.
+\end{lemma}
+
+\begin{proof}
+Set $W_\lambda=\rev V_\lambda$ without normalizing the sign. This aligns the top table. Use the notation of Lemma~\ref{lem:peel} for $U_\lambda,W_\lambda$ and let $\epsilon_j,\delta_j$ denote their respective gap orientations. Thus $\delta_j=\epsilon_j$ means a flip in the original comparison. Absorb each sign from reversing a triple into the inputs uniformly across rows. Write
+\[
+ S_{U_{\lambda i}}=B_\lambda f_i,\qquad
+ A=\sum_{i=0}^2 Y^i f_i,\qquad A^\dagger=Y^2 A^*,
+\]
+where $f_i$ is the row polynomial at $x^{3^l}$ and $l$ is the lower endpoint. When $Y$ is treated as independent, star inverts both $x$ and $Y$.
+
+\paragraph{Induction on degree.}
+For $k=1,\ldots,s$ suppose that through $k-1$ the two contexts agree in input $F$ row by row and their input $G$ ratios are common across rows. The symbols give the base case. Suppress the $U$ on input subscripts and write
+\[
+ F_{1i}-F_{0i}=z^kD_i+O(z^{k+1}),\quad
+ \frac{G_{1i}}{G_{0i}}=Q(1+z^kJ_i+O(z^{k+1})),\qquad Q=\frac{G_{10}}{G_{00}}.
+\]
+Thus $J_0=0$. Put $C_i=D_i+D_i^*$. Equation \eqref{eq:norm} gives $QQ^*=1\bmod z^{k-1}$ and
+\begin{equation}\label{eq:C}
+ C_i=\kappa f_i f_i^*,\qquad
+ \kappa=B_0B_0^*[z^{k-1}](QQ^*-1).
+\end{equation}
+At $k=1$ the coefficient on the right may be nonzero when the input symbols have different norms.
+
+Use $D_{ij}=3^jD_i+P_{j,+}C_i$ and let a hat denote the output after the four positions. By \eqref{eq:L} and \eqref{eq:D},
+\[
+ \widehat D_i=D_{ig},\qquad
+ \widehat J_i=J_i+\sum_{j=0}^{g-1}L_{\epsilon_j,h_j}(D_{ij}),
+\]
+where the after-gap ratios are still measured relative to the original $Q$. Write the parent ratio $G_{U_1}/G_{U_0}=Q(1+z^k T+O(z^{k+1}))$. Then
+\begin{equation}\label{eq:T}
+ AT=\sum_i Y^i f_i\left(\widehat J_i+
+ \sum_{r>i}\widehat D_r+\sum_{r<i}\widehat D_r^*\right)
+ +Y P_g f_0 f_2 C_1/f_1 .
+\end{equation}
+Indeed for three blocks with entries $a_i,d_i$ and polynomials $g_i$ denoting their $G$'s after the gap, the parent polynomial is
+\[
+ g_0a_1a_2+d_0g_1a_2+d_0d_1g_2+zYg_0g_1^*g_2 .
+\]
+Subtract $Q$ times the old expression from the new one and divide by $Q$. The cubic product already costs $z$ and contributes via $[z^{k-1}](QQ^*-1)$. The symbols in context zero are $B_0 f_i$ times the common gap symbol of norm $P_g$. Dividing by the parent symbol gives \eqref{eq:T} using \eqref{eq:C}.
+
+\paragraph{The comparison with the reversed parent.}
+Put
+\[
+ R_\lambda=G_{W_{\lambda 0}}/G_{U_{\lambda 0}},\qquad
+ Z=\frac{G_{W_{10}}^*G_{U_{00}}}{G_{U_{10}}G_{W_{00}}^*}
+   =(R_1/R_0)^* Q^*/Q .
+\]
+Here $W_{\lambda 0}$ is the input at row zero in context $\lambda$. By Lemma~\ref{lem:peel}, $G_{W_\lambda}/G_{U_\lambda}$ through $s$ is $R_\lambda$ times the quotient of the gap multipliers for row zero. Rowwise diagonal agreement allows these multipliers to be evaluated on the $U$ inputs with orientations $\delta$ and $\epsilon$. Now
+\[
+ \frac{G_{V_\lambda}}{G_{U_\lambda}}
+ =x^{3N-1}\left(\frac{G_{W_\lambda}}{G_{U_\lambda}}\right)^*
+        \frac{G_{U_\lambda}^*}{G_{U_\lambda}} .
+\]
+Dividing the identity at context one by that at zero gives $Z=1\bmod z^k$ and, with $Z_k=[z^k](Z-1)$,
+\begin{equation}\label{eq:master}
+ 0=Z_k+T^*-T+
+ \sum_{j=0}^{g-1}\left(L_{\delta_j,h_j}(D_{0j})-L_{\epsilon_j,h_j}(D_{0j})\right)^* .
+\end{equation}
+In particular $Z_k$ has numerator and denominator of radius at most $L-1$, where radius is the largest absolute exponent in $x$. Indeed subtract the denominator of $Z$ from the numerator, extract degree $k$ and divide by the constant denominator.
+
+\paragraph{Two small linear independence tests.}
+Write $\phi=(1+\sqrt5)/2$, $v=\pm\phi$. Work at $x^{27L}=v$, so $X^{27}=v$ and $Y=v^3$. This quotient over $\Q(v)$ is a field, since a root has degree $54L$ over $\Q$ by the irreducibility above and generates $v$. Put
+\[
+ \theta=P_{3,+}-v^2P_{3,-},\qquad \eta=v^{-2}P_{3,+}-v^2P_{3,-}.
+\]
+In $\Q(v)[X]/(X^{27}-v)$ we use the following two lists, each independent over $\Q(v)$.
+\begin{align*}
+ &X^i,\ X^iP_{3,+},\ X^iP_{3,-} &&(0\le i\le3),\\
+ &X^i,\ X^i\eta &&(0\le i\le7).
+\end{align*}
+The first list is part of \cite[Lemma 2]{depth}. For the second take $v=\phi$ and reduce modulo 11 at $\phi=4$. Expand $P_3$ before taking its positive and negative parts. In each column reduce $X^{27q+r}$ to $4^q X^r$, $0\le r<27$. Use the eight monomials first, then the eight shifts of $\eta$, in increasing order. On rows $0,\ldots,15$ ordinary elimination without swaps gives eight unit pivots followed by
+\[
+ 5,\ 10,\ 3,\ 2,\ 1,\ 10,\ 5,\ 5
+\]
+with determinant $2$ modulo 11. This proves independence since $\phi$ is an algebraic unit. Substituting $-X$ treats negative $v$ in both tests.
+
+Thus a relation on the first list's three unshifted functions with Laurent coefficients of radius at most $2(L-1)$ forces those coefficients to vanish before reduction. Multiply by $X^2$ and separate residues of exponents modulo $L$. Each residue has degree at most three in $X$. For the second list use radius $4(L-1)$ and multiply by $X^4$.
+
+\paragraph{Regularity of the table denominator.}
+At any of the gap poles $A$ and $A^*$ are units. Indeed the full symbol $B_0 A$ times the gap symbol reduces modulo two to $1+x+\cdots+x^{3N-1}$, which is squarefree. The gap already accounts for the reductions of the pole polynomials. A shared root in characteristic zero would force divisibility by the corresponding irreducible and a repeated factor modulo two. The same argument applies to the reciprocal symbol. All input denominators in $J_i,Z_k$ are regular there by degree.
+
+\paragraph{All four original positions flip.}
+Now $\delta=\epsilon$. Multiply \eqref{eq:master} by $1+\epsilon_3 X^{27}-X^{54}$ and set $x^{27L}=v=\epsilon_3\phi$. Only the last multiplier in $T$ can contribute, since its star has the opposite denominator. Clearing $A$ leaves
+\[
+ 0=\sum_i v^{3i}f_i
+       \big(27(D_i-v^2D_i^*)+\theta C_i\big).
+\]
+The first independence test applies since $\deg f_i\le L-1$. It yields
+\[
+ 0=\sum_i v^{3i}f_i C_i=\kappa\sum_i v^{3i} f_i^2 f_i^* .
+\]
+The last sum is nonzero. Evaluate at $x=1$ and reduce modulo two in $\Z[\phi]$. Each row sum is odd and $v^3=1$ there. Hence $\kappa=0$, so all $D_i$ vanish by positive support.
+
+\paragraph{Some but not all original positions flip.}
+Here $\delta\ne\epsilon$, so Lemma~\ref{lem:peel} gives $D_i=D$ independent of $i$. The $L$ terms in \eqref{eq:T} then factor out of the average over rows. At an originally flipped position $j$, $\delta_j=\epsilon_j$ and \eqref{eq:master} retains the difference of the two opposite multipliers. Its pole is unique, forcing $D_{ij}=0$ and hence $D=0$.
+
+\paragraph{No original position flips.}
+Again $D_i=D$ and $C_i=C$. Now $\delta_j=-\epsilon_j$ at every position. The $L$ terms cancel identically in \eqref{eq:master} by \eqref{eq:L}. Make this cancellation before evaluating at $x^{27L}=\phi$. At this evaluation $Y=v^3$ with $v=\phi$, $P_g=0$ and
+\[
+ \widehat D^*=-\widehat D,\qquad
+ \widehat D=81D+(\eta-27v^2)C .
+\]
+Indeed $P_{g,+}=3P_{3,+}-v^2P_3$ there by support, and $P(v)=0$. Write
+\[
+ \tau=\frac{\sum_i Y^i f_i J_i}{A},\qquad
+ \mathcal W=A_Y A^\dagger-A(A^\dagger)_Y,
+\]
+with formal derivatives taken before substitution. Equation \eqref{eq:master} becomes
+\begin{equation}\label{eq:eta}
+ 0=Z_k+\tau^*-\tau+
+ \frac{2Y\mathcal W}{A A^\dagger}\widehat D .
+\end{equation}
+In fact the diagonal term in row $i$ of \eqref{eq:T} reduces to $(2-2i)\widehat D$. In the starred expression the weights are reversed and $\widehat D$ changes sign.
+
+We detail the radius bound for clearing \eqref{eq:eta}. Write $u=L-1$, $f=\deg f_i$ and $H=B_0 B_1 f_0$, of degree $2u-f$. Then
+\[
+ H f_i J_i=[z^k](G_{1i}G_{00}-G_{0i}G_{10})
+\]
+has degree at most $2u$. Clear $H H^* A A^*$ and the constant denominator $S_{W_{00}}^*S_{U_{10}}$ of $Z$. With $Y$ independent, $HA$ has $x$-degree at most $2u$, so each coefficient in the first three terms has radius at most $3u$. The same bound holds for the multiplier of $\widehat D$ since $A^\dagger=Y^2 A^*$ and differentiation in $Y$ does not affect $x$-degree. Thus after inserting $\widehat D$ the coefficients on $1,\eta$ have radius at most $4u$. The second independence test yields
+\[
+ \mathcal W(x,v^3) C=0
+\]
+as a Laurent identity, since the other cleared factors are nonzero.
+
+The polynomials $A$ and $A^\dagger$ are coprime in $\Q(x)[Y]$. Before substituting the row variable $x^{3^l}$, the table is irreducible in its two variables. Its reduction modulo two is a product of two irreducible quadratics in separate variables. Any factorization over $\Q$ may be taken integral and preserves both degrees on reduction by the unit corner coefficients. A split would give rank one. Admissibility makes the two irreducibles nonassociate, hence coprime. A B\'ezout identity over the rational function field in the row variable survives the substitution.
+
+Thus $\mathcal W$ is nonzero and at most quadratic in $Y$. Differentiation gives $\mathcal W(x,Y)=Y^2\mathcal W(1/x,1/Y)$. A root $v^3$ identically in $x$ would give another root $v^{-3}$ and by conjugation a third root $-v^{-3}$. Hence $C=0$ and $D=0$.
+
+\paragraph{Closing the induction.}
+In all three cases the original rational identity reduces to $Z_k+\tau^*-\tau=0$. Clear the same denominators as above. The coefficient radii are at most $3u$. Distinct powers of $Y=x^{81L}$ have disjoint bands, so the identity holds with $Y$ independent. Coprimality forces $A$ to divide $\sum_iY^i f_i J_i$ in $\Q(x)[Y]$. Since $J_0=0$ and the numerator has degree at most two, it vanishes. Thus the ratios are common through $k$ and the induction is complete.
+\end{proof}
+
+\head{Why every finite conflict is detected}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+Suppose the least depth of a conflict is $b<\infty$ and that $F_s,F_w$ agree through $b+1$. Choose a conflicting pair $q$ of depth $b$ with largest possible upper endpoint among the ties. Reverse the entire second word if needed to make $e_q=0$. This complements all colored bits and preserves conflicts. Let $j$ be the highest position of bit one strictly inside $q$.
+
+\paragraph{Conditioning above $q$.}
+Discard higher single positions by the outer-triple rule. At any higher paired upper endpoint with bit zero, use Lemma~\ref{lem:peel} and retain a chosen row, leaving the four digits in place. At a paired upper endpoint with bit one, first reverse the second current word, use the lemma and then reverse its retained child back. This compares row $i$ with row $2-i$ of the reversed table. The exposed triple at the low endpoint is reversed, and all other lower orientations are restored. Only $F$ agreement is needed at these steps.
+
+If $j$ is a low endpoint exposed this way, choose a nonpalindromic row. Such a row exists. Otherwise that pair would be type I by rank, with a conflict at $r_q$ of depth one and higher upper endpoint, contradicting the choice of $q$. All newly exposed triples can be treated as auxiliary marks, so spacing persists.
+
+\paragraph{Conditioning from $q$ down to $j$.}
+Use Lemma~\ref{lem:peel} at $q$ and retain all three rows. Between $r_q$ and $j$ all remaining upper endpoints and colored singletons have bit zero. Continue down to just above $j$ using the same lemma or the fixed outer triple rule. A newly exposed low endpoint from a zero pair also has bit zero if colored. At each stage $F$ agrees through $b+1$ in every comparison and the $G$ ratio is common across the retained contexts through $b$. Use the actual signed children, with identical outer triples on both sides when discarding a singleton. This preserves the ratio without a separate normalization per context.
+
+Now vary only the row at $q$. We show that two choices must give a difference in $F$ through $b$ on the first side below $j$. If $j$ is itself a paired upper endpoint, take any fixed row there and measure below its four free digits. Otherwise measure immediately below $j$.
+
+For type I choose rows of different autocorrelation. Other symbol norms cancel, giving degree one. For type II choose opposite $h$ orientations at $l_q$. Trace a shortest path in \eqref{eq:depth} from $q$ to a type I pair. All its predecessors have smaller depth, hence are conflict-free and have bit zero successively, since each covers the next lower endpoint. Their low endpoints lie below $l_q$. Their upper endpoints must lie below $j$, since none can cover $j$ or own it. If $j$ is a paired upper endpoint, these predecessors are also below its four free digits by spacing. Thus the whole path after $q$ survives in the lower comparison. Removing other pairs cannot shorten it. Treat $l_q$ as free and all other exposed rows as fixed. By \cite[Theorem 1]{depth} the first difference is exactly at degree $b$.
+
+\paragraph{Contradiction at $j$.}
+For a paired upper endpoint Lemma~\ref{lem:reflect} with $s=b$ contradicts this difference. In the remaining case $j$ is a reversed nonpalindromic triple, hence $h_\epsilon$ up to sign. The two lower comparisons still have rowwise $F$ agreement through $b+1$ by the outer-triple rule. If $D$ is the difference at degree $b$ between the two first-side lower blocks, the quotient of the two parent $G$ ratios has at degree $b$ the contribution
+\[
+ L_{-\epsilon,h}(D)-L_{\epsilon,h}(D),\qquad h=3^j,
+\]
+in addition to the input quotient coefficient. Indeed the multiplier quotient between contexts is one through $b-1$ and the parent ratios agree through $b$, forcing the input quotient to be one through $b-1$ as well. Any sign from the triple can be absorbed into the corresponding input. The input quotient is regular at both poles, whereas the displayed difference has a pole. This is impossible.
+
+Sufficiency with $K=b$ and the contradiction give the claimed order. If there is no finite conflict apply sufficiency for every $K$. The sharp examples are given below.
+\end{proof}
+
+\head{Attainable orders and a sharp probability}
+Assume there are no auxiliary positions. A free digit has depth equal to the minimum $d_p$ among pairs containing it strictly. Denote the number of free digits of depth $b$ by $n_b$. Let $C_b$ count components of the graph of Corollary~\ref{cor:graph} restricted to the $t$ paired vertices. Write $M_b$ for the largest size of a family with pairwise $\nu=b+1$.
+
+\begin{proposition}\label{prop:attain}
+For $b\ge1$,
+\[
+ M_b=2^{n_b+C_{b-1}-C_b},\qquad
+ M_b>1\quad\Longleftrightarrow\quad n_b>0 .
+\]
+Every attainable finite separation order is witnessed by changing a single free digit with all tables fixed.
+\end{proposition}
+\begin{proof}
+A free vertex either is isolated or joins a single component on the paired vertices. Indeed two active intervals containing it overlap and hence are directly adjacent. The formula follows by subtracting component counts.
+
+If $n_b>0$ a flip there suffices. Suppose $n_b=0$ and consider a pair $p$ with $d_p=b$. Each gap between consecutive endpoints inside $[l_p,r_p]$ contains a free digit. Every such gap must therefore be covered by a pair of depth below $b$. Choose one such covering pair per gap. Consecutive covering intervals coincide or overlap, as they cannot end and start at the same endpoint. They thus belong to one earlier component. The first extends past $l_p$ and the last past $r_p$, since neither endpoint belongs to the covering pairs. Every intervening endpoint is strictly inside at least one covering interval. Thus $p$ and all its interior vertices were already in that component. No new edge merges components.
+\end{proof}
+
+\begin{theorem}\label{th:limit}
+Fix $t\ge1$. Sample uniformly among normalized autocorrelation classes at length $3^a$ of size at least $2^{a-t}$. With probability $1-O_t(1/a)$ every pair in the class has $\nu\le t+1$ or $\nu=\infty$. The limiting probability of at least one pair with $\nu=t+1$ is
+\[
+ \boxed{\displaystyle \frac{102\cdot12^{t-1}}{(2t-1)!!\,114^t}.}
+\]
+The same limit holds for any fixed required family size at least two. For size at least $2^{\lceil\alpha a\rceil}$ with fixed $0<\alpha<1$, multiply by $(1-\alpha)^{2t}$.
+\end{theorem}
+\begin{proof}
+The class counts in \cite[Sections 3--5]{large} give the spaced family with probability $1-O_t(1/a)$, since bounded gaps lose one power of $a$. This input uses \cite[Lemma A.1]{fathi}. The orientation theorem itself is independent of that counting input. For a fixed placement the matching and table classes are uniform among $(2t-1)!!\,114^t$ choices with $102$ classes of type I and $12$ of type II per pair. The first assertion follows from Theorem~\ref{th:main}.
+
+By Proposition~\ref{prop:attain} we need a free position of depth $t$. We recall the chain argument of \cite[Theorem 5]{depth}. Number pairs by increasing low endpoint. A shortest path must use all pairs, starting in this numbering with type I and continuing with type II. We need $l_{i+1}<r_i$ for $i<t$ and $r_i<l_{i+2}$ for $i\le t-2$ to exclude shortcuts. The witnessing digit must be inside pair $t$ and above $r_{t-1}$ when $t>1$. Thus the endpoint order starts at $l_1$, appends $l_i,r_{i-1}$ for $2\le i\le t$, and ends at $r_t$. Conversely this order with those types gives depth $t$ throughout the last interior gap, proving sharpness.
+
+All pair vertices in this chain are connected by stage $t-1$, including trivially for $t=1$. Hence $M_t=2^{n_t}$ with $n_t$ exactly the last interior gap length. There are $102\cdot12^{t-1}$ qualifying choices. For a required gap $h\ge4$, the fraction of spaced placements is
+\[
+ \binom{a-4(2t-2)-h}{2t}\Big/\binom{a-4(2t-1)}{2t}.
+\]
+This tends to one for fixed $h$ and to $(1-\alpha)^{2t}$ for $h=\lceil\alpha a\rceil$.
+\end{proof}
+
+For example at $t=2$ the limiting probability of finding at least one pair first distinguished at cumulant six is $34/1083$. For this exact limit the earlier argument \cite{depth} required a family of at least three words.
+
+\head{Scope and verification}
+Katz, Rahman and Ward \cite{katz} treat ambiguity under aperiodic autocorrelation. Factor reversals also occur in the reconstruction of substring compositions \cite{ach,fathi} and in the equality of ribbon Schur functions \cite{billera}. These settings concern different records. Digital control of telegraph noise and higher-order spectral estimation are studied in \cite{dong}. Here the observable is the first difference in coupling at symbolic correlation.
+
+Within this series, the component construction of \cite[Proposition 3]{large} acts on polynomial factors and relates ordinary and full classes. The fixed-table result \cite{depth} already gives the exponential limit in Theorem~\ref{th:limit}. The contribution here is the explicit constraint at each truncation, including changes of the paired factors. It gives the exact family sizes, removes the family-size restriction in the limiting probability and leaves only the exceptional configurations for the worst-case question $K_t=O(t)$. A vanishing proportion alone gives no uniform bound on those configurations.
+
+The accompanying \texttt{orientation\_checks.py} verifies the second minor modulo 11 and the component and attainment calculations through five pairs. It compares 100 pairs by full integer edge polynomials at lengths 81 and 243, deliberately testing smaller gaps. At a modular correlation it tests all 16 masks below a reflected inner pair at five depths. The full run adds 8,640 comparisons on two and three pairs and 180 chain comparisons through six pairs. These samples can repeat. Agreement at one modular correlation through degree six cannot certify a polynomial identity. The proofs require no numerical assumption.
+\begingroup
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{11}
+\bibitem{ach} J. Acharya, H. Das, O. Milenkovic, A. Orlitsky and S. Pan.
+\href{https://arxiv.org/abs/1403.2439}{String reconstruction from substring compositions}. arXiv:1403.2439.
+\bibitem{billera} L. J. Billera, H. Thomas and S. van Willigenburg.
+\href{https://arxiv.org/abs/math/0405434}{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions}. Adv. Math. 204 (2006), 204--240.
+\bibitem{dong} W. Dong, G. A. Paz-Silva and L. Viola.
+\href{https://arxiv.org/abs/2304.03735}{Resource-efficient digital characterization and control of classical non-Gaussian noise}. arXiv:2304.03735.
+\bibitem{fathi} K. Fathi.
+\href{https://doi.org/10.5281/zenodo.25112025}{How many strings share a substring record? The sharp power bound and independent reversals}. Zenodo preprint, 2026.
+\bibitem{structure} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/results-2026-12-17/structure.pdf}{Peak contrast, length bounds and product structure for binary telegraph controls}. Research note, 2026.
+\bibitem{large} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/stabilization-2026-12-17/extremal.pdf}{Large classes of binary words with identical autocorrelation or telegraph response}. Preprint, 2026.
+\bibitem{finite} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/finite-2026-12-17/finite.pdf}{Finite cumulant classes of binary controls under telegraph noise}. Preprint, 2026.
+\bibitem{cutoff} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/cutoff-2026-12-17/cutoff.pdf}{A uniform cumulant cutoff from large autocorrelation classes}. Preprint, 2026.
+\bibitem{depth} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/depth-2026-12-17/depth.pdf}{Exact separation orders for matched ternary controls}. Preprint, 2026.
+\bibitem{katz} D. J. Katz, A. Rahman and M. J. Ward.
+\href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}. IEEE Trans. Inform. Theory 71 (2025), 3194--3202.
+\end{thebibliography}
+\endgroup
+
+\paragraph{Availability and disclosure.}
+The \href{https://github.com/kanami-strinova/telegraph-response/tree/orientations-2026-12-17}{project repository} contains the source and verification code. AI tools assisted with the research, proofs, internal review, writing and code. This preprint has not undergone external peer review.
+\end{document}

@@ -1,6 +1,8 @@
 # Cumulant separation and exact response classes for binary controls under telegraph noise
 
-**kanami-strinova** · Six English preprints and a research note · 17 December 2026
+**kanami-strinova** · Seven English preprints and a research note · 17 December 2026
+
+**[Interval constraints for telegraph response classes (PDF, 12 pages)](orientations.pdf)** · [LaTeX source](orientations.tex) · [Verification](#orientation-checks)
 
 **[Exact separation orders for matched ternary controls (PDF, 9 pages)](depth.pdf)** · [LaTeX source](depth.tex) · [Verification](#depth-checks)
 
@@ -22,6 +24,22 @@ $$W_s(g,r)=\mathbb E\exp\left(ig\sum_{j=1}^n s_j X_j\right).$$
 
 How many cumulants are needed to distinguish two responses? Which words have identical responses for **all** couplings and correlations?
 
+## Interval constraints for telegraph response classes
+
+[Theorem 1](orientations.pdf) allows all paired tables and free digits to reverse simultaneously. Use $t$ disjoint pairs of ternary positions with at least four free positions between consecutive endpoints. Each pair carries a $3\times3$ sign table of rank greater than one, whose simultaneous row and column reversal equals neither the original table nor its negative. A free position carries $(1,\pm1,-1)$.
+
+To compare two words, mark positions by whether they were reversed, using one bit for both endpoints of each pair. A pair has a **conflict** if a different bit occurs strictly between its endpoints. Its depth $d_p$ is one if two rows have different autocorrelations. Otherwise take one plus the smallest depth of any pair strictly covering its lower endpoint. An empty minimum is infinite.
+
+$$\nu=1+\min_{p\text{ with a conflict}}d_p.$$
+
+Finite $\nu$ means first unequal cumulant $2\nu$. Infinite $\nu$ means equal full responses. For a cutoff through cumulant $2b+2$, join every pair of depth at most $b$ to the pair or free digit at each interior position. The reversal bits must be constant on connected components. With $c_b$ components, each truncated class has exactly $2^{c_b}$ words. **Every attainable finite order already occurs with a single free digit changed.**
+
+For fixed $t\ge1$, the sharp bound $2t+2$ covers a fraction $1-O_t(1/a)$ of the autocorrelation classes of size at least $2^{a-t}$ at length $3^a$, sampled uniformly by class. Theorem 6 gives the limiting probability that even one pair requires the last order,
+
+$$\frac{102\cdot12^{t-1}}{(2t-1)!!\,114^t}.$$
+
+At $t=2$ this is $34/1083$ (about 3.14%). The probability uses the [earlier class count](extremal.pdf) and its small-factor input. The orientation criterion is independent of that count. **The uniform worst-case question $K_t=O(t)$ remains open** for the exceptional classes. All comparisons are identities in the correlation. The paper received AI-assisted internal review and has not undergone external peer review.
+
 ## Exact separation orders for matched ternary controls
 
 [Theorem 1 of the depth paper](depth.pdf) gives a sharp linear bound inside a fixed set of oriented tables. Pair $2t$ ternary positions using $t$ admissible sign tables, leaving at least four free digits between consecutive endpoints. Hold the tables fixed. Each remaining digit supplies $(1,\pm1,-1)$. For arbitrary simultaneous changes at free positions $J$, the first unequal cumulant has order
@@ -30,13 +48,13 @@ $$2\left(1+\min_{j\in J}\mathrm{dep}(j)\right).$$
 
 At position $j$ consider pairs $(l,r)$ with $l<j<r$. A pair whose rows have different autocorrelations offers depth one. A pair with equal row autocorrelations offers one plus the depth at $l$. Take the least offered depth, with an empty minimum equal to infinity. Infinite depth gives identical responses. **The maximum finite order is $2t+2$**, attained on an overlapping chain.
 
-For fixed $t\ge1$, these matched classes account for a fraction tending to one of the autocorrelation classes of size at least $2^{a-t}$ at length $3^a$. Each such matched class has $2^t$ choices of table orientations. Within the whole class, agreement through cumulant order $2t+2$ leaves at most $2^{t-1}$ different responses. **The worst-case question $K_t=O(t)$ remains open** across different table orientations and outside the spaced family.
+Each matched class has $2^t$ choices of table orientations. The fixed-table argument left up to $2^{t-1}$ possible full responses after agreement through cumulant order $2t+2$. The [orientation paper](orientations.pdf) reduces this to one.
 
 For $0<\alpha<1$, Theorem 5 gives the exact limiting fraction of qualifying classes containing at least $2^{\lceil\alpha a\rceil}$ words that first separate pairwise at cumulant order $2t+2$. The fraction tends to
 
 $$ (1-\alpha)^{2t}\frac{102\cdot12^{t-1}}{(2t-1)!!\,114^t}. $$
 
-For a fixed family size greater than $2^{t-1}$, omit the first factor. At $t=2$, the limiting fraction of qualifying classes containing three words first distinguished pairwise at order six is $34/1083$. For a single pair that value remains a lower bound. This AI-assisted preprint has not undergone external peer review.
+The depth paper also gives the limit without the first factor for fixed family sizes greater than $2^{t-1}$. The [orientation paper](orientations.pdf) extends this to every fixed size of at least two.
 
 ## A cutoff from the initial autocorrelation class
 
@@ -129,6 +147,14 @@ B = --++++--++++++---- -++-+--++-+-+--+-+ ++----++------++++
 ## Reproducibility
 
 Run the commands from the repository root with Python 3.10 or newer and assertions enabled.
+
+### Orientation checks
+
+~~~bash
+python orientation_checks.py --full
+~~~
+
+[orientation_checks.py](orientation_checks.py) imports [depth_checks.py](depth_checks.py). It checks the reflected-pair minor modulo 11, the component and attainable-order formulas on 32,054 typed matchings, and 100 exact comparisons at lengths 81 and 243. It also checks all 16 masks below a reflected inner pair at five depths. The full run adds 8,640 cross-table and 180 chain comparisons at a modular correlation through degree six. Short exact examples intentionally use smaller gaps. Sampled comparisons may repeat and modular ties cannot prove polynomial equality. Omit `--full` for smaller modular samples.
 
 ### Depth checks
 
@@ -274,9 +300,17 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild each PDF by passing its source to Tectonic, for example `tectonic depth.tex`. The [depth-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17) tag adds the sharp bound for fixed tables and the exact family-size limit. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild each PDF by passing its source to Tectonic, for example `tectonic orientations.tex`. The [orientations-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/orientations-2026-12-17) tag gives the all-orientation criterion and the exact single-pair limit. The [depth-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17) tag adds the sharp bound for fixed tables and the exact family-size limit. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
+@misc{kanami2026orientations,
+  author = {{kanami-strinova}},
+  title = {Interval constraints for telegraph response classes},
+  year = {2026},
+  note = {Preprint, 17 December 2026},
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/orientations-2026-12-17/orientations.pdf}
+}
+
 @misc{kanami2026depth,
   author = {{kanami-strinova}},
   title = {Exact separation orders for matched ternary controls},
@@ -338,9 +372,13 @@ The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](http
 
 ## 中文摘要
 
+[电报响应等价类的区间约束](orientations.pdf)允许配对表和自由位同时翻转。在相邻端点间至少有四个自由位的匹配族中，把同一张表的两个端点标上相同的翻转位。如果一对端点之间出现不同的翻转位，就称该对有冲突。行自相关不全相同的配对深度为一，其余配对的深度等于覆盖其低端点的配对最小深度加一。空集取无穷。首差累积量阶数等于最浅冲突深度加一再乘二。没有有限深度的冲突时，两个响应全阶相同。
+
+每个截断阶的等价类大小由连通分量数精确给出。所有可能的有限首差阶数，都能通过单独翻转一个自由位实现。固定 $t\ge1$，在长度 $3^a$、大小至少为 $2^{a-t}$ 的自相关类中按类等权抽样，有 $1-O_t(1/a)$ 比例的类满足整个类的首差累积量阶数一旦有限就至多为 $2t+2$。存在至少一对恰需最后一阶的极限概率为 $102\cdot12^{t-1}/((2t-1)!!\,114^t)$。当 $t=2$ 时为 $34/1083$。一般的最坏情形 $K_t=O(t)$ 仍未证明。
+
 [配对构型的首差阶数](depth.pdf)给出了精确的线性界。在 $t$ 对三进制位构成的匹配中，相邻端点之间至少留四个自由位，固定各配对表的方向。任意多段自由位同时翻转时，首差累积量阶数为最小变化深度加一再乘二，最大有限值恰为 $2t+2$。深度可直接由配对位置及行自相关是否相同算出。
 
-对固定 $t\ge1$，这类构型在满足大小门槛的自相关类中所占比例趋于一。同一构型允许改变配对表方向时，到 $2t+2$ 阶仍相同的序列至多留下 $2^{t-1}$ 种全响应。一般的 $K_t=O(t)$ 仍未证明。定理 5 将上一稿中指数规模序列族的概率下界提升为精确极限。以 $t=2$ 为例，能选出至少三条序列两两首次在六阶分开的类所占比例趋于 $34/1083$。若只要求存在一对，该数仍是下界。
+该稿定理 5 将指数规模序列族的概率下界提升为精确极限。对固定规模，该稿的结论要求规模大于 $2^{t-1}$，后续的[区间约束定理](orientations.pdf)已将这一限制放宽到至少两条。
 
 [初始自相关类的统一判别阶数](cutoff.pdf)回答了上一稿留下的问题。固定非负整数 $t$，在长度 $3^a$ 下，若某条序列的普通非周期自相关类有至少 $2^{a-t}$ 个成员（固定首符号），则存在只依赖于 $t$ 的有限界 $K_t$。任何与它的累积量到 $2K_t$ 阶都一致的同长度序列，必与它全阶一致。比较按相关系数的多项式恒等式进行。无需假定高阶仍有很多序列相同。证明没有给出显式上界，已知 $t\ge1$ 时必有 $K_t\ge t+1$。
 
