@@ -1,6 +1,8 @@
 # Cumulant separation and exact response classes for binary controls under telegraph noise
 
-**kanami-strinova** · Seven English preprints and a research note · 17 December 2026
+**kanami-strinova** · Eight English preprints and a research note · 17 December 2026
+
+**[Polynomial-length separation of telegraph responses and a rigidity theorem for odd lengths (PDF, 11 pages)](doubling.pdf)** · [LaTeX source](doubling.tex) · [Verification](#doubling-and-odd-stack-checks)
 
 **[Interval constraints for telegraph response classes (PDF, 12 pages)](orientations.pdf)** · [LaTeX source](orientations.tex) · [Verification](#orientation-checks)
 
@@ -23,6 +25,20 @@ For a stationary symmetric two-state Markov chain with nearest-neighbor correlat
 $$W_s(g,r)=\mathbb E\exp\left(ig\sum_{j=1}^n s_j X_j\right).$$
 
 How many cumulants are needed to distinguish two responses? Which words have identical responses for **all** couplings and correlations?
+
+## Polynomial length and odd stacks
+
+[Theorem 1](doubling.pdf) gives balanced binary controls of **polynomial length for every prescribed first unequal cumulant**. Let $\nu=k$ mean the first unequal cumulant has order $2k$ as a polynomial in the correlation. In particular $k\ge2$ gives identical aperiodic autocorrelation.
+
+The ordinary lift sends $(n,k)$ to $(6n,k+1)$. A new four-block identity sends it to $(36n,2k+1)$. Reading the bits of $k+1$ gives
+
+$$n=O(k^{\log_2 216}),\qquad n=4\cdot36^j\quad\text{when }k=2^{j+1}-1.$$
+
+For example, two doublings give $5\,184$ slots and first separation at cumulant fourteen. The same pair works simultaneously for $0<|r|\le1/2$. For any prescribed $0<\rho<1$, repeating each slot $\lceil\log(1/2)/\log\rho\rceil$ times covers $0<|r|\le\rho$. The result concerns exact separation and gives no lower bound on the measured contrast.
+
+**Odd-length rigidity (Theorem 4 and Corollary 6).** Stack an odd number of odd-length rows with identical autocorrelations. Insert the same run of at least two ternary digits above each row, then change any nonempty subset of their orientations, keeping the rows fixed. If the earliest difference between rows has index $k$, the two resulting words have index exactly $k+1$. Full equality among the rows gives full equality of the two words. The theorem also covers one inserted digit under an additional hypothesis.
+
+At length $3^a$, when the initial class has at least $2^{a-t}$ normalized words, these comparisons have finite index at most $1+K_{t-1}$ or full equality. Section 5.1 gives an example outside the disjoint matching family at length $2\,187$. **The general question $K_t=O(t)$ is open.** Arbitrary pairs may change both the rows and the gap, or have rows with different autocorrelations. The doubling construction has even output length. This AI-assisted preprint has not undergone external peer review.
 
 ## Interval constraints for telegraph response classes
 
@@ -112,7 +128,7 @@ $$\sup_g|\Delta W|\sim |D_k|\left(\frac{10k}{3eV}\right)^k,\qquad |g_{\rm opt}|\
 
 The peak has $N$-th root tending to $|r|^{1/5}$. The effective variance $3V/5$ comes from this particular recursion. For general pairs with polynomial matching and $k\ge2$, Proposition 1 gives $\sup_g|\Delta W|\le 2|r|^{2k}$.
 
-* **Length and arithmetic.** Theorem 4 improves the necessary length to $n>5.928678k-3.591$ for $k\ge2$. Theorem 5 gives the sharp universal divisor $2^{2k-1}$ of every coefficient of the response difference. Section 3.1 gives a realizable difference whose higher powers cannot be realized at any length. The existence of polynomial-length constructions remains open.
+* **Length and arithmetic.** Theorem 4 improves the necessary length to $n>5.928678k-3.591$ for $k\ge2$. Theorem 5 gives the sharp universal divisor $2^{2k-1}$ of every coefficient of the response difference. Section 3.1 gives a realizable difference whose higher powers cannot be realized at any length. The [doubling paper](doubling.pdf) resolves the polynomial-length existence question.
 * **Product controls.** In $A\otimes U$, the signs of $A$ select copies of $U$ or $-U$. At fixed factor lengths, the first difference of two such products occurs at the earlier of the two factor differences. Theorem 6 also proves that every full response partner has the same block shape. With the first signs normalized, the two factor classes can be chosen independently.
 
 All manuscripts are AI-assisted and have not undergone external peer review.
@@ -147,6 +163,17 @@ B = --++++--++++++---- -++-+--++-+-+--+-+ ++----++------++++
 ## Reproducibility
 
 Run the commands from the repository root with Python 3.10 or newer and assertions enabled.
+
+### Doubling and odd-stack checks
+
+~~~bash
+python doubling_checks.py
+python odd_gap_checks.py
+~~~
+
+[The doubling checks](doubling_checks.py) verify the universal polynomial identity, 168 full integer comparisons and 256 modular tests through $k=64$. [The odd-stack checks](odd_gap_checks.py) cover the determinants, 33 integer comparisons, the length-2187 example, and 66,592 modular comparisons. Run with [depth_checks.py](depth_checks.py) and [chain_checks.py](chain_checks.py) in the same directory. Agreement at one modular evaluation cannot establish a polynomial identity.
+
+To generate a small pair in Python, use `from doubling_checks import words` and then `x, y = words(7)`. For large orders inspect `list(recipe(k))` after importing `recipe` from the same module. Materializing the full words can use substantial memory.
 
 ### Orientation checks
 
@@ -300,9 +327,17 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild each PDF by passing its source to Tectonic, for example `tectonic orientations.tex`. The [orientations-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/orientations-2026-12-17) tag gives the all-orientation criterion and the exact single-pair limit. The [depth-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17) tag adds the sharp bound for fixed tables and the exact family-size limit. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild each PDF by passing its source to Tectonic, for example `tectonic doubling.tex`. The [doubling-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/doubling-2026-12-17) tag adds the polynomial-length construction and odd-stack theorem. The [orientations-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/orientations-2026-12-17) tag gives the all-orientation criterion and the exact single-pair limit. The [depth-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/depth-2026-12-17) tag adds the sharp bound for fixed tables and the exact family-size limit. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
+@misc{kanami2026doubling,
+  author = {{kanami-strinova}},
+  title = {Polynomial-length separation of telegraph responses and a rigidity theorem for odd lengths},
+  year = {2026},
+  note = {Preprint, 17 December 2026},
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/doubling-2026-12-17/doubling.pdf}
+}
+
 @misc{kanami2026orientations,
   author = {{kanami-strinova}},
   title = {Interval constraints for telegraph response classes},
@@ -372,6 +407,10 @@ The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](http
 
 ## 中文摘要
 
+[多项式长度构造与奇数长度刚性定理](doubling.pdf)解决了不限制长度形状时的多项式构造问题。对任意 $k\ge1$，存在两条平衡符号序列，首次在第 $2k$ 阶累积量分开，长度为 $O(k^{\log_2 216})$。四块恒等式把首差指标从 $k$ 提到 $2k+1$，长度乘以 36。若 $k=2^{j+1}-1$，只需 $4\cdot36^j$ 个槽。预先给定任意 $0<\rho<1$，长度再乘一个只依赖 $\rho$ 的常数，同一对序列便能在整个 $0<|r|\le\rho$ 上同时成立。尚未证明多项式长度下可用一对序列覆盖整个 $0<|r|<1$。
+
+定理 4 说明，在奇数个同自相关的奇数长度子块上插入同一段至少两个三进制自由位，仅改变该段的任意非空一组方向时，首差指标恰好比子块之间的最早首差多一。若子块全阶相同，所得序列也全阶相同。在 $3^a$ 长度、初始自相关类至少为 $2^{a-t}$ 的条件下，推论 6 把这种有限首差限制在 $1+K_{t-1}$ 以内。第 5.1 节给出长度 2187 的非配对构型。倍增构造输出偶数长度，奇数定理仍有行与翻转位置的限制，一般的 $K_t=O(t)$ 仍未解决。
+
 [电报响应等价类的区间约束](orientations.pdf)允许配对表和自由位同时翻转。在相邻端点间至少有四个自由位的匹配族中，把同一张表的两个端点标上相同的翻转位。如果一对端点之间出现不同的翻转位，就称该对有冲突。行自相关不全相同的配对深度为一，其余配对的深度等于覆盖其低端点的配对最小深度加一。空集取无穷。首差累积量阶数等于最浅冲突深度加一再乘二。没有有限深度的冲突时，两个响应全阶相同。
 
 每个截断阶的等价类大小由连通分量数精确给出。所有可能的有限首差阶数，都能通过单独翻转一个自由位实现。固定 $t\ge1$，在长度 $3^a$、大小至少为 $2^{a-t}$ 的自相关类中按类等权抽样，有 $1-O_t(1/a)$ 比例的类满足整个类的首差累积量阶数一旦有限就至多为 $2t+2$。存在至少一对恰需最后一阶的极限概率为 $102\cdot12^{t-1}/((2t-1)!!\,114^t)$。当 $t=2$ 时为 $34/1083$。一般的最坏情形 $K_t=O(t)$ 仍未证明。
@@ -394,11 +433,11 @@ The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](http
 
 定理 8 给出了单边判别结论。只要一个序列所在的全响应类有至少 $2^{a-t}$ 个成员，就存在只依赖于 $t$ 的有限界 $K_t$，使任何同长度序列与它的累积量若到 $2K_t$ 阶都相同，则全阶相同。这里比较的是关于相关系数的多项式，所得界很大。定理 12 进一步证明，在只保留一对不相邻三进制位的主导构型中，四阶已经足够。若中间有 $g$ 个可删位，114 个自相关类中有 12 个全阶不分裂，其余 102 个各分成 $2^g$ 个全响应类。
 
-[研究笔记](structure.pdf)将首差为第 $2k$ 阶的必要长度加强到 $n>5.928678k-3.591$（$k\ge2$），并证明响应差的每个整数系数都被 $2^{2k-1}$ 整除，这个统一公因子最优。上述首差按相关系数的多项式恒等式定义。多项式长度构造仍未解决。
+[研究笔记](structure.pdf)将首差为第 $2k$ 阶的必要长度加强到 $n>5.928678k-3.591$（$k\ge2$），并证明响应差的每个整数系数都被 $2^{2k-1}$ 整除，这个统一公因子最优。上述首差按相关系数的多项式恒等式定义。后续的[倍增论文](doubling.pdf)给出了多项式长度构造。
 
 对于原有平衡递归族，在固定 $0<|r|<1$、$k$ 增长时，最佳耦合满足 $|g|\sim\sqrt{10k/(3V)}$，其中 $V$ 为共同方差，耦合取基本区间内的代表。最大相干差的 $N$ 次方根仍趋于 $|r|^{1/5}$。对于固定内外层长度的克罗内克积控制，首差阶等于两层首差阶的最小值，所有全响应等价伙伴均保持原分块结构。
 
-[英文续稿](extensions.pdf)给出长度下界 $n\ge4.56956k-0.863$，多项式长度构造仍未解决。在固定非零内点相关系数、固定 $k\ge2$ 下，整块重复能线性放大首差累积量，优化耦合后的最大相干差则可达到 $N^{1-k}$ 的量级。若 $k$ 也增加，相干差有对所有长度统一成立的指数上界。连续时间下，任意固定有限组独立平稳对称电报源的加权和都保留完整等价类。更一般的三态链可以破坏该性质。
+[英文续稿](extensions.pdf)给出长度下界 $n\ge4.56956k-0.863$。在固定非零内点相关系数、固定 $k\ge2$ 下，整块重复能线性放大首差累积量，优化耦合后的最大相干差则可达到 $N^{1-k}$ 的量级。若 $k$ 也增加，相干差有对所有长度统一成立的指数上界。连续时间下，任意固定有限组独立平稳对称电报源的加权和都保留完整等价类。更一般的三态链可以破坏该性质。
 
 [合并英文稿](manuscript.pdf)研究离散平稳对称电报噪声。对每个正整数 $k$，存在同一对长度 $N_k=4\cdot6^{k-1}$ 的平衡控制序列，在所有 $0<|r|<1$ 上恰好从第 $2k$ 阶开始可辨。即使固定这样的相关系数，只要不限制长度，就不存在统一的有限判别阶数。对这族构造，首差累积量绝对值的 $N_k$ 次方根趋于 $|r|^{1/5}$。
 
