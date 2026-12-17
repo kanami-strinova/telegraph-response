@@ -1,6 +1,8 @@
 # Cumulant separation and exact response classes for binary controls under telegraph noise
 
-**kanami-strinova** · Four English preprints and a research note · 17 December 2026
+**kanami-strinova** · Five English preprints and a research note · 17 December 2026
+
+**[A uniform cumulant cutoff from large autocorrelation classes (PDF, 14 pages)](cutoff.pdf)** · [LaTeX source](cutoff.tex) · [Verification](#cutoff-checks)
 
 **[Finite cumulant classes of binary controls under telegraph noise (PDF, 15 pages)](finite.pdf)** · [LaTeX source](finite.tex) · [Verification](#finite-cumulant-checks)
 
@@ -18,6 +20,18 @@ $$W_s(g,r)=\mathbb E\exp\left(ig\sum_{j=1}^n s_j X_j\right).$$
 
 How many cumulants are needed to distinguish two responses? Which words have identical responses for **all** couplings and correlations?
 
+## A cutoff from the initial autocorrelation class
+
+Fix the first sign to $+1$ when counting words, retaining distinct reversals. Write $\mathcal A(s)$ for the class sharing the aperiodic autocorrelation of $s$. Let $\mathcal J_k(s)$ fix the cumulants through order $2k$ as polynomials in $r$, and let $\mathcal T(s)$ fix the full response. Then $\mathcal J_1(s)=\mathcal A(s)$.
+
+[Theorem 1 of the cutoff paper](cutoff.pdf) gives a finite $K_t$ for every fixed nonnegative integer $t$. At every length $3^a$,
+
+$$|\mathcal A(s)|\ge 2^{a-t}\quad\Longrightarrow\quad \mathcal J_{K_t}(s)=\mathcal T(s).$$
+
+The initial class size suffices even if only two words still agree at a higher order. The proof gives no explicit $K_t$. The earlier construction below requires $K_t\ge t+1$ for $t\ge1$. The statement concerns polynomial identities in $r$ and leaves open the minimum length needed for a prescribed first difference.
+
+**Theorem 2** bounds the first finite difference for any pair sharing a set of removable ternary digits with at most a fixed number of digits left over. A removable digit supplies an independent factor $(1,\pm1,-1)$, whose orientation can differ between words. The proof uses rotations by roots of unity, algebraic independence of truncated power series and a Wronskian for changes of orientation deep inside a long run. Section 7 derives the required digits from the class size using [Fathi's Lemma A.1](https://doi.org/10.5281/zenodo.25112025). Theorem 2 is independent of that input. The preprint received AI-assisted internal review and has not undergone external peer review.
+
 ## Finite cumulant classes
 
 [Finite cumulant classes of binary controls under telegraph noise](finite.pdf) studies a truncated class $\mathcal J_k(s)$, which records cumulants through order $2k$ as polynomials in the correlation. Fix the first sign and take length $3^a$. Then $\mathcal J_1$ is the autocorrelation class and $\mathcal T$ is the full response class.
@@ -26,7 +40,7 @@ How many cumulants are needed to distinguish two responses? Which words have ide
 
 $$|\mathcal J_k(s)|\ge2^{a-t}\quad\Longrightarrow\quad \mathcal J_k(s)=\mathcal T(s).$$
 
-The size condition is checked after truncation. The bound is very large. Whether a uniform cutoff holds knowing only $|\mathcal J_1(s)|\ge2^{a-t}$ remains open for $t\ge2$.
+This earlier result gives a computable but very large bound with the size condition checked after truncation. The [cutoff paper](cutoff.pdf) resolves the initial-class question left open there.
 
 * **Delayed separation (Theorem 2).** Among autocorrelation classes of size at least $2^{a-t}$ sampled uniformly, the lower limit of the fraction containing a pair first distinguished at order $2t+2$ is at least
 
@@ -97,6 +111,21 @@ B = --++++--++++++---- -++-+--++-+-+--+-+ ++----++------++++
 ## Reproducibility
 
 Run the commands from the repository root with Python 3.10 or newer and assertions enabled.
+
+### Cutoff checks
+
+~~~bash
+python -m pip install sympy
+python rotation_checks.py
+python elimination_checks.py
+~~~
+
+| Program | Independent check |
+|---|---|
+| [rotation_checks.py](rotation_checks.py) | Symbolic digit and Jacobian identities, ten steps of the linear recurrence, Lie ranks through degree 12, and 398 phase determinant checks |
+| [elimination_checks.py](elimination_checks.py) | For 256 balanced products in each of 16 cases, direct modular lower bounds match the grouped upper bounds of 84 or 182 |
+
+These finite checks exercise parts of the proof. The uniform conclusion uses the algebraic argument in the paper.
 
 ### Finite cumulant checks
 
@@ -219,9 +248,17 @@ python factor_paths.py ./affine27
 
 ### Manuscript and earlier versions
 
-Rebuild each PDF by passing its source to Tectonic, for example `tectonic extremal.tex`. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the uniform cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
+Rebuild each PDF by passing its source to Tectonic, for example `tectonic cutoff.tex`. The [cutoff-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17) tag adds the initial-class cutoff and its checks. The [finite-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/finite-2026-12-17) tag adds the truncated-class theorem and crossing construction. The [stabilization-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/stabilization-2026-12-17) tag includes the full-class cutoff, eventual polynomiality and fourth-order classification. The [extremal-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/extremal-2026-12-17) tag preserves the earlier 14-page large-class paper and its checks. The [results-2026-12-17](https://github.com/kanami-strinova/telegraph-response/tree/results-2026-12-17) tag preserves the preceding three-document version. For a reproducible citation, include the Git commit identifier of the version consulted.
 
 ```bibtex
+@misc{kanami2026cutoff,
+  author = {{kanami-strinova}},
+  title = {A uniform cumulant cutoff from large autocorrelation classes},
+  year = {2026},
+  note = {Preprint, 17 December 2026},
+  url = {https://github.com/kanami-strinova/telegraph-response/blob/cutoff-2026-12-17/cutoff.pdf}
+}
+
 @misc{kanami2026finite,
   author = {{kanami-strinova}},
   title = {Finite cumulant classes of binary controls under telegraph noise},
@@ -267,7 +304,11 @@ The earlier [research note](paper.pdf) ([source](paper.tex), [first commit](http
 
 ## 中文摘要
 
-[有限阶判别续稿](finite.pdf)把大类的判别条件推进到有限阶。长度为 $3^a$ 时，固定非负整数 $t$，存在只依赖于 $t$ 的有限界 $K(t)$。当 $k\ge K(t)$，若前 $2k$ 阶累积量一致的序列仍有至少 $2^{a-t}$ 条，它们全阶都相同。判别使用关于相关系数的多项式。所得界很大，仅根据初始自相关类大小推断统一阶数上界的问题在 $t\ge2$ 时仍未解决。
+[初始自相关类的统一判别阶数](cutoff.pdf)回答了上一稿留下的问题。固定非负整数 $t$，在长度 $3^a$ 下，若某条序列的普通非周期自相关类有至少 $2^{a-t}$ 个成员（固定首符号），则存在只依赖于 $t$ 的有限界 $K_t$。任何与它的累积量到 $2K_t$ 阶都一致的同长度序列，必与它全阶一致。比较按相关系数的多项式恒等式进行。无需假定高阶仍有很多序列相同。证明没有给出显式上界，已知 $t\ge1$ 时必有 $K_t\ge t+1$。
+
+定理 2 对任意共享一组可删三进制位的序列对成立，只需剩余位数有界。证明用单位根旋转控制长间隔的泰勒系数，并用朗斯基行列式处理间隔内部稀疏的方向变化。由自相关类大小推出可删位条件时，使用了 [Fathi 预印本的引理 A.1](https://doi.org/10.5281/zenodo.25112025)。定理 2 独立于该引理。
+
+[有限阶判别续稿](finite.pdf)把大类的判别条件推进到有限阶。长度为 $3^a$ 时，固定非负整数 $t$，存在只依赖于 $t$ 的有限界 $K(t)$。当 $k\ge K(t)$，若前 $2k$ 阶累积量一致的序列仍有至少 $2^{a-t}$ 条，它们全阶都相同。判别使用关于相关系数的多项式。这个较早的结论给出了可计算但很大的上界。
 
 对每个固定正整数 $t$，在规模至少为 $2^{a-t}$ 的自相关类中，存在正比例的类能选出多条序列，前 $2t$ 阶相同，到 $2t+2$ 阶才两两分开。按类等权计数，$t=2$ 时需要六阶才能区分至少一对序列的类所占比例的下极限至少为 $34/1083$，约为 3.14%。
 

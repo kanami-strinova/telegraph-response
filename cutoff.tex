@@ -1,0 +1,510 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00686B}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={A uniform cumulant cutoff from large autocorrelation classes},
+ pdfauthor={kanami-strinova}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A cutoff from large autocorrelation classes}
+\fancyhead[R]{\small\color{ink}kanami-strinova}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{3pt}\linespread{1.08}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\head}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\AC}{\mathcal A}
+\newcommand{\TC}{\mathcal T}
+\newcommand{\dg}{^\dagger}
+\newcommand{\hm}{\mathcal M}
+\newcommand{\thresh}{\Lambda}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathbb A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}A uniform cumulant cutoff from large\\[3pt]autocorrelation classes}\\[11pt]
+{\large\href{https://github.com/kanami-strinova}{kanami-strinova}}\\[3pt]
+{\small Research preprint \enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+
+\begin{abstract}
+For binary controls of length $3^a$, fix an integer $t\ge0$. If a word has at least $2^{a-t}$ normalized realizations of its aperiodic autocorrelation, its full symmetric telegraph response is determined among all words by cumulants up to an order depending only on $t$. The correlation is a polynomial variable. We prove a stronger statement for words with a bounded number of ternary digits outside separate three-letter factors. The main step establishes algebraic independence of finite Taylor data for long products by rotating the base variable by roots of unity of order a power of three. A Wronskian handles orientation discrepancies that escape every fixed initial segment. The proof gives no explicit upper bound.
+\end{abstract}
+
+\head{The initial size condition}
+Let $s\in\{\pm1\}^n$, $S_s(x)=\sum_{j=0}^{n-1}s_j x^j$ and $D^*(x)=D(1/x)$. In counting words normalize $s_0=1$ and retain distinct normalized reversals. Write $\AC(s)$ for the class fixing $S_s S_s^*$. Let $X_0$ be a fair sign and let $X_{j+1}/X_j$ be independent signs of mean $x$, independent of $X_0$. Set
+\[
+ F_s(x,y^2)=\E\prod_{j=0}^{n-1}(1+ys_j X_j),\qquad
+ \nu(s,w)=\ord_{z=0}(F_s(x,z)-F_w(x,z)).
+\]
+The order is over $\Q(x)$, with $\ord 0=\infty$. The coefficient of $z$ gives the positive lags of the ordinary autocorrelation. Since the characteristic function of $\sum_j s_j X_j$ at $u$ is $\cos^n(u)F_s(x,-\tan^2 u)$, finite $\nu=k$ means that the first unequal cumulant has order $2k$, by taking logarithms at zero.
+
+\begin{theorem}\label{th:main}
+For each integer $t\ge0$ there is a finite $K_t$ such that at every length $n=3^a$ and for any two words of this length,
+\[
+ \boxed{\quad |\AC(s)|\ge2^{a-t},\qquad F_s\ne F_w
+       \quad\Longrightarrow\quad \nu(s,w)\le K_t.\quad}
+\]
+\end{theorem}
+The maximum normalized class size at this length is $2^a$ \cite{large}. The hypothesis concerns only the initial autocorrelation class. No assumption on the number of words agreeing at any higher order is needed.
+
+Index slots by their ternary digits from least to most significant. Write $h_\varepsilon=(1,\varepsilon,-1)$, $\varepsilon=\pm1$. Call a digit removable if it supplies a separate factor $h_\varepsilon$ to the sign table, with a fixed orientation independent of every other digit.
+
+\begin{theorem}[Bounded number of remaining digits]\label{th:core}
+For each fixed $r$ the finite values of $\nu(s,w)$ are bounded over pairs at lengths $3^a$ having a common set of at least $a-r$ removable digits. The orientations on this set can be arbitrary and different for the two words. The two residual sign tables can also be arbitrary.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{th:main}]
+If the autocorrelations differ, the order is one. Otherwise apply the deletion result of \cite[Section 4, equation (2)]{large}. The removable set is common to the class, and at most
+\[
+ R_t=\left\lfloor\frac{t\log\Lambda}{\log(\Lambda/3)}\right\rfloor,\qquad
+ \Lambda=3+1/324,
+\]
+digits remain. Theorem~\ref{th:core} applies. The small-factor input in the deletion result is Fathi's integral-quotient classification \cite[Lemma A.1]{fathi}. Section~\ref{sec:reduction} gives the reduction directly for these lengths. Theorem~\ref{th:core} does not use the classification.
+\end{proof}
+
+\paragraph{What changes from earlier cutoffs.}
+Earlier results for such cutoffs assume a large class at full response \cite[Theorem 8]{large} or at the order being tested \cite[Theorem 1]{finite}. Neither hypothesis controls a pair isolated inside a small subclass. Theorem~\ref{th:main} covers these pairs too. The overlapping pairs of \cite[Theorem 2]{finite} require $K_t\ge t+1$ for $t\ge1$. We do not determine the optimal dependence on $t$.
+
+\head{The transfer problem}
+For an arbitrary block $U$ of length $L$ use
+\begin{equation}\label{eq:slot}
+ M_U=\prod_j\begin{pmatrix}1&U_jy\\xU_jy&x\end{pmatrix}
+ =\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ a=F_U,\quad d=x^L F_U^*.
+\end{equation}
+Here $\delta=\det M_U=x^L(1-z)^L$, $z=y^2$ and the star inverts $x$ alone. Conditioning on the first sign gives the upper-left entry, and exchanging coordinates gives the lower-right entry. The off-diagonals start with $yS_{U^\rev}$ and $xy S_U$ for ordinary reversal $\rev$. The coefficient of $z$ in $bc/\delta$ is therefore $S_U S_U^*\ne0$.
+
+Write $H\otimes U$ for the concatenation of the signed copies $H_iU$. A single digit $h_\varepsilon$ above $U$ acts by
+\begin{equation}\label{eq:step}
+ a'=a^3-dbc,\quad d'=d^3-abc,\quad
+ b'=(\varepsilon\delta+d^2-a^2)b,\quad
+ c'=(\varepsilon\delta-d^2+a^2)c .
+\end{equation}
+This follows by multiplying the three matrices. A \emph{gap} is a consecutive run of removable digits. For $g$ digits write $H=h_{\varepsilon_{g-1}}\otimes\cdots\otimes h_{\varepsilon_0}$ in the order giving digit zero first in the iteration.
+
+\paragraph{Tests.}
+Use a fixed finite list of same-length input blocks labelled by one of two source words. A test is a homogeneous polynomial with fixed complex coefficients in their matrix entries. In each monomial require an equal number of $b$ and $c$ entries separately for each source, across all its blocks. Such tests evaluate in $\C[x,z]$. We allow a source to be absent. The difference of two upper-left entries is a test. Substitution of products of a common fixed length preserves this balance and homogeneity, since the excess of the two off-diagonal step counts of a path is determined by its endpoints. Each child inherits its source label.
+
+\paragraph{Strategy.}
+Suppose a test vanishes to orders tending to infinity. We remove one long gap by showing that the test then reduces to finitely many tests on the lower blocks, also vanishing to orders tending to infinity. The reduction must preserve exact zero in the reverse direction. A difficulty is that the lower blocks need not have the same response, even within one source. We let their distinct responses serve as distinct points of a formal change of coordinates.
+
+
+\subsection{Coordinates at the diagonal}
+Put $X=x^L$ and use formal coordinates
+\[
+ p=\log\frac{a}{(1-z)^{L/2}},\qquad q=\frac{bc}{\delta},\qquad
+ Z=X e^{-2p},\qquad E=\frac{d^2-a^2}{\delta}=Z(1+q)^2-Z^{-1}.
+\]
+Both $p,q$ vanish at $z=0$. For the moment take them to be independent variables and regard $X$ as an indeterminate. The step \eqref{eq:step} is
+\begin{align}
+ p'&=3p+\log(1-Z^2q(1+q)),\qquad q'=q(1-E^2),\label{eq:f}\\
+ r'&=r+\varepsilon H_X(p,q),\qquad X'=X^3,\notag\\
+ H_X(p,q)&=\tfrac12\log\left(\frac{1-E}{1+E}
+        \frac{1+E_0}{1-E_0}\right),\qquad E_0=X-X^{-1}.\notag
+\end{align}
+The auxiliary additive coordinate $r$ records half the logarithm of the change of $c/b$, with its value at $p=q=0$ removed. The omitted multiplier depends on the source and gap but is common to all blocks of that source. It cancels in balanced tests. We use one copy of $r$ for each orientation string tracked. The $p,q$ map is independent of the orientations.
+
+Write $f_j$ for the composition of the first $j$ steps, including the increments of the auxiliary coordinates, with base arguments $X,X^3,\ldots,X^{3^{j-1}}$. On $q=0$ the first component is $3^j p$. Put
+\begin{equation}\label{eq:pj}
+ P(X)=3-X^2-X^{-2},\qquad P_j(X)=\prod_{l=0}^{j-1}P(X^{3^l}).
+\end{equation}
+Then the coefficient of $q$ in the second component at the origin is $P_j(X)$.
+
+\paragraph{The group of truncated changes.}
+Fix $N\ge2$. An $N$-jet means that terms of total degree greater than $N$ in $p,q$ are discarded. Use the group $\G_N$ of jets
+\begin{equation}\label{eq:group}
+ p\mapsto p+qA(p,q),\qquad q\mapsto qB(p,q),\qquad
+ r_i\mapsto r_i+C_i(p,q)\quad(1\le i\le s),
+\end{equation}
+with $B(0,0)\ne0$, $C_i(0,0)=0$ and $s=1$ or $2$. Products are compositions, the right factor acting first. These coefficients are free coordinates on an open subset of affine space. Write $L_m$ for scaling the first coordinate alone by $m$. Thus $J_j=L_{3^{-j}} f_j$ belongs to $\G_N$.
+
+\head{A genericity theorem for long gaps}\label{sec:density}
+Fix a nonprincipal ultrafilter $\U$ on the positive integers. A statement holds \emph{almost always} if its index set belongs to $\U$. We use sequences modulo this equivalence, with operations termwise. A nonzero element of a field ultraproduct has an inverse by inverting on the set where it is nonzero. All limit statements below are along $\U$. In particular a sequence of nonnegative integers is either fixed almost always or tends to infinity.
+
+Let $g\to\infty$ be a sequence of gap lengths. In
+\[
+ \mathcal E=\prod_{\U}\C(X)
+\]
+let $\Gamma=\bigcup_{j\ge1}\mu_{3^j}$ act by $X\mapsto\omega X$ for ordinary complex roots of unity $\omega$. Let $K=\mathcal E^\Gamma$. This field contains all sequences of complex scalars, and $X^{3^g}$, since each fixed rotation eventually fixes this power. The indeterminate $X$ is transcendental over $K$ by its infinite orbit.
+
+For each fixed position $l$ the sign in a string is fixed almost always. Use these signs as its limiting infinite string. For two strings call the limiting signs mixed if their relative sign takes both values infinitely often.
+
+\begin{theorem}[Generic jets]\label{th:jets}
+Track one orientation string or two with mixed limiting signs. For every fixed $N\ge2$ the free coordinates of $J_g$ are algebraically independent over $K(X)$.
+\end{theorem}
+
+\paragraph{Why rotations enter.}
+For $\omega^{3^j}=1$ the base points after the first $j$ steps coincide. All subsequent steps are identical functions at the two bases. Hence
+\begin{equation}\label{eq:right}
+ J_g(\omega X)=J_g(X)\,J_j(X)^{-1}J_j(\omega X).
+\end{equation}
+Here $J_j$ uses the fixed limiting signs. This identity is in the ultraproduct for every fixed $j$. It allows us to use a family of rational functions of ordinary bounded degree for each rotation, even though the full $J_g$ has unbounded complexity.
+
+We give the proof in three steps. First an algebraic relation would reduce the group of possible left translations. Then we exclude reductions visible to certain scalar and affine coordinates by counting poles. Finally a Lie algebra calculation shows that those coordinates suffice.
+
+\subsection{The group of left translations}
+We spell out the descent used in the proof. We use basic facts about linear algebraic groups in characteristic zero \cite[Theorems 3.23 and 3.34, Corollary 3.25]{milne}, including closedness of homomorphic images and surjectivity of the differential of a surjective homomorphism.
+
+We may extend constants to an algebraic closure $k$ of $K$. Indeed $K$ is relatively algebraically closed in $\mathcal E$. Any element algebraic over $K$ has a finite orbit and the divisible abelian group $\Gamma$ has no nontrivial finite quotient. In characteristic zero this makes $\mathcal E$ and $k$ linearly disjoint over $K$. To see it, work first with any finite Galois extension of $K$ in $k$ and use the trivial intersection criterion. Thus in $E=\mathcal E k$ the fixed field is $k$, by expansion in a basis of each finite constant extension. Extend the rotations by fixing $k$.
+
+Let $J=J_g$ and let $\mathcal Z$ be its algebraic locus over $k(X)$ in $\G_N$, namely the zero set of all regular functions over $k(X)$ vanishing at $J$. It is irreducible over $k(X)$. By \eqref{eq:right}, the right translate
+\[
+ \mathcal H=\mathcal Z_E J^{-1}
+\]
+is invariant under every rotation, acting on coefficients. It is therefore defined over $k$. Indeed, for each degree bound take the space of relations in affine coordinates, including an inverse for $B(0,0)$. Its reduced row echelon basis in a fixed monomial order is unique, hence has fixed coefficients. Together these bases define $\mathcal H$.
+
+This descended variety is a subgroup. For $h\in\mathcal H(k)$ we have $hJ\in\mathcal Z$, hence $h\mathcal Z\subseteq\mathcal Z$ by the definition of the locus. Equality follows by irreducibility and dimension. Consequently $h\mathcal H=\mathcal H$. Since $1\in\mathcal H$, this gives a subgroup on $k$-points, and hence a closed algebraic subgroup over the algebraically closed field $k$.
+
+We will use the following consequence. If a regular function $u$ over $k$ is invariant under left translation by $\mathcal H$, then $u(J)\in k(X)$. Indeed $u$ is constant on $\mathcal Z_E=\mathcal H_E J$. If $1,u$ were linearly independent in the coordinate ring over $k(X)$, they would remain so after scalar extension. Here reducedness is preserved in characteristic zero. Our goal is to show $\mathcal H=\G_N$.
+
+
+\subsection{Coordinates detected by the rotation factors}
+For a jet $T$ in \eqref{eq:group} use the multiplicative character $b(T)=B(0,0)$, and the additive characters
+\[
+ b_m(T)=[p^m]\log\frac{B(p,0)}{b(T)}\quad(1\le m<N),\qquad
+ c_{im}(T)=[p^m]C_i(p,0)\quad(1\le m\le N).
+\]
+They are characters because $p$ is unchanged on $q=0$. Two further coordinates form a vector $v=(v_1,v_2)$ with
+\begin{equation}\label{eq:affine}
+ v(TS)=v(S)+b(S)v(T).
+\end{equation}
+For $T:(p,q)\mapsto(p',q')$, set $v_1=A(0,0)$ and
+\[
+ v_2=[q]\log\left(\frac{q}{q'}\det\frac{\partial(p',q')}{\partial(p,q)}\right)
+ \bigg|_{p=0}.
+\]
+The expression inside the logarithm is the Jacobian relative to $dp\wedge dq/q$ and equals one on $q=0$. Thus the chain rule gives \eqref{eq:affine}. Both coordinates are defined already for $N=2$.
+
+We record their values on the prefixes. Let $P_{j,+}$ denote the strictly positive part in $X$ of $P_j$.
+\begin{align}
+ b(J_j)&=P_j,\qquad
+ v_1(J_j)=3^{-j}P_{j,+},\label{eq:av}\\
+ v_2(J_j)&=\sum_{l=0}^{j-1}\frac{4P_l(X)}{3P(X^{3^l})}.\notag
+\end{align}
+Indeed \eqref{eq:f} gives the recurrence $v_1(J_{l+1})=v_1(J_l)-3^{-l-1}X^{2\cdot3^l}P_l$. The positive part of $P_{l+1}$ is $3P_{l,+}-X^{2\cdot3^l}P_l$ by support. For $v_2$, after dividing the matrix by $\sqrt\delta$ one has $ad=1+q$ and $da\wedge dd=dp\wedge dq$ in these normalized entries. The ordinary Jacobian of $(a,d)\mapsto(a^3-dq,d^3-aq)$ is $3(1-E^2)+4q$ by expansion. The Jacobian relative to $dp\wedge dq/q$ is therefore $3+4q/(1-E^2)$. Scaling the output $p$ by $3^{-j}$ removes the constant factor $3^j$ from the product, giving \eqref{eq:av}.
+
+\paragraph{The multiplicative and additive coordinates.}
+The projection of $\mathcal H$ to the torus $b$ is full. Otherwise $b^e$ would be left invariant for some $e>0$, giving $u=b(J)^e\in k(X)^\times$. By \eqref{eq:right}, $u/P_j^e$ would be invariant under $\mu_{3^j}$ for every $j$. This is impossible. The four roots of $P$ are $\pm\phi,\pm\phi^{-1}$ with $\phi=(1+\sqrt5)/2$. At a point
+\begin{equation}\label{eq:roots}
+ X^{3^{j-1}}=\xi,\qquad \xi\in\{\phi,-\phi,\phi^{-1},-\phi^{-1}\},
+\end{equation}
+only the last factor of $P_j$ vanishes, and it has a simple zero. A rotation by a primitive $3^j$-th root moves it to a point where none vanish. This follows from the distinct absolute values at different levels for the ordinary complex roots. For large $j$ these points and their rotations avoid every prescribed finite set in $k^\times$ since their moduli change with $j$. Thus the orders of $u/P_j^e$ at the two points cannot agree.
+
+The additive characters have full joint image as well. Otherwise a nonzero linear combination $L$ vanishes on $\mathcal H$, so $u=L(J)\in k(X)$ and $u-L(J_j)$ is invariant under $\mu_{3^j}$. Let $m$ be the largest index occurring. On the diagonal the changes in the logarithms are sums over $0\le l<j$ of functions of $X^{3^l}e^{-2\cdot3^l p}$, from $\log P$ and the signed half-logarithm in \eqref{eq:f}. Only the last summands have poles at \eqref{eq:roots}.
+
+At a simple zero of $P$, the singular part of the half-logarithm is that of $\log P$ times $+1/2$ if $E_0=1$ and $-1/2$ if $E_0=-1$, before multiplying by the sign. The $p^m$ coefficient of $\log P$ has an exact pole of order $m$ there, by factoring out the simple zero. Thus cancellation at both kinds of roots forces the coefficient of $b_m$ to vanish if present, and
+\[
+ \sum_i \varepsilon_{i,j-1}\,[c_{im}]L=0
+\]
+for all sufficiently large $j$, where the bracket denotes the coefficient in $L$. For one string this suffices. For two mixed strings the sign vectors span $k^2$ on every tail. Both cases contradict the definition of $m$.
+
+\paragraph{The two affine coordinates.}
+The image of $\mathcal H$ under $(b,v)$ contains the entire translation plane at $b=1$. If its translation subgroup were proper, choose a nonzero linear functional $\lambda$ killing it. In the quotient with coordinates $(b,\lambda v)$ the projection to $b$ is then bijective, so the image is commutative. By \eqref{eq:affine}, comparing with a fixed element with $b\ne1$ yields $\lambda v=c(1-b)$ on $\mathcal H$ for some $c\in k$. Thus $\lambda v+c b$ is left invariant. Its value $u$ at $J$ lies in $k(X)$ and
+\[
+ \frac{u-\lambda v(J_j)}{P_j}
+\]
+is invariant under $\mu_{3^j}$ by \eqref{eq:right} and \eqref{eq:affine}.
+
+At the last-level roots \eqref{eq:roots} the last summand of $v_2(J_j)$ has a simple pole and all others are regular. Rotation to a regular point therefore forces the $v_2$ coefficient of $\lambda$ to vanish. The remaining claim would require $u$ to agree with a fixed nonzero multiple of $3^{-j}P_{j,+}$ at all $4\cdot3^{j-1}$ points. Clearing the fixed denominator of $u$ gives degree at most $3^j-1+O(1)$, forcing identity for every large $j$. This contradicts the increasing degree of $P_{j,+}$.
+
+\subsection{Generation of the jet group}
+We detail the Lie algebra step to address the possibility of relations invisible in the preceding projections. The weight-zero projection of $\mathcal H$ to $b,b_m,c_{im}$ is full jointly. The image is closed and both projections are full. For any root of unity $\zeta$ of order $n$ lift it to $(\zeta,u)$ in the image. Then $(1,nu)$ and hence $(1,u)$ belong to it, since a closed additive subgroup contains the line through each of its points by density of integer multiples. Thus $(\zeta,0)$ belongs to the image. These points are Zariski dense in the torus, and the additive projection finishes the argument.
+
+We compute brackets as commutators of derivations. Reversing the overall sign for point transformations gives the same Lie subalgebras. Filter the Lie algebra by giving $q$ weight one and $\partial_q$ weight minus one. The weight-zero part is
+\[
+ b(p)q\partial_q+\sum_i D_i(p)\partial_{r_i}
+\]
+with $\deg b\le N-1$, $\deg D_i\le N$ and $D_i(0)=0$. It is abelian. At positive weight $l$ the vector fields have the form
+\begin{equation}\label{eq:fields}
+ q^l\left(a(p)\partial_p+c(p)q\partial_q+\sum_i d_i(p)\partial_{r_i}\right)
+\end{equation}
+with degrees at most $N-l$ for $a,d_i$ and $N-l-1$ for $c$. Negative degree means zero.
+
+
+Let $\mathfrak h=\Lie(\mathcal H)$ and take the associated graded algebra for the descending weight filtration. The weight-zero projection is full. The derived algebra of $\mathfrak h$ has weight at least one and surjects onto the affine translation plane, since this is true of the derived algebra of the full affine image. On weight one the translation coordinates linearize to
+\[
+ (a(0),e(0)),\qquad e=c+a' .
+\]
+Indeed the infinitesimal Jacobian relative to $dp\wedge dq/q$ is the divergence for that form. No higher weight enters these two coordinates.
+
+Bracketing a weight-one field with $b(p)q\partial_q$ on the left sends $(a,c)$ to $(ba,bc-ab')$, hence $(a,e)$ to $(ba,be)$. Take two fields with independent values at zero. The matrix of their two columns $(a,e)$ has invertible determinant modulo $p$, so it is invertible over $k[p]/(p^N)$ after lifting the $e$ entries arbitrarily at degree $N-1$. Reducing the second row modulo $p^{N-1}$ shows that every permitted pair $(a,e)$ occurs. A bracket with $D_i(p)\partial_{r_i}$ produces the pure phase coefficient $-a D_i'$. Taking $a$ a unit yields arbitrary $d_i$. This proves fullness at weight one.
+
+Finally bracket $q\partial_p$ with \eqref{eq:fields}. At weight $l+1$ the new coefficients are
+\[
+ (a'-c,\ c',\ d_i').
+\]
+These range over the entire next weight by integration in $p$, first choosing $c$ and then $a$. All formulas respect total-degree truncation. Thus $\mathfrak h$ has full dimension. Since $\G_N$ is irreducible and algebraic groups are smooth in characteristic zero, $\mathcal H=\G_N$. This proves Theorem~\ref{th:jets}. \hfill$\square$
+
+\paragraph{Interpretation.}
+The conclusion concerns relations of fixed finite degree over a particular field. For a fixed finite gap all jet entries are rational functions of one variable. Independence in the ultraproduct says that no fixed algebraic relation with coefficients in $K(X)$ survives along the family. The proof does not evaluate a formal identity at a numerical correlation.
+
+
+\head{When two limiting strings become parallel}\label{sec:sparse}
+Two sources may have limiting orientations that agree everywhere except for a finite prefix, possibly after negating the second string. Absorb any such fixed prefix into the input blocks. We can thus assume that for some $\tau\in\{\pm1\}$ and each fixed $l$ the signs eventually satisfy $\varepsilon_{2,l}=\tau\varepsilon_{1,l}$ along $\U$. A mismatch means a failure of this relation in an actual finite gap.
+
+If there are no mismatches almost always, then the auxiliary increments are exactly $C_2=\tau C_1$ and we apply Theorem~\ref{th:jets} to one string. If the earliest mismatch is a bounded distance from the top, we can remove a fixed number of top digits first, leaving this same exact case. There remains the case in which the first mismatch $h$ satisfies
+\[
+ h\longrightarrow\infty,\qquad g-h\longrightarrow\infty .
+\]
+
+Write $m=3^g$. Let $(P,Q)$ temporarily denote the actual output coordinates of $f_g$ on $p,q$ before scaling by $L_{1/m}$. This map is formally invertible, having invertible triangular linear part. Define the relative increment $W$ in output coordinates by
+\begin{equation}\label{eq:W}
+ W(P,Q)=\tau C_2(p,q)-C_1(p,q).
+\end{equation}
+Throughout, a series in an ultraproduct is formed coefficient by coefficient. The linear terms used in inversion have nonzero determinant there. All coefficients of $W$ belong to $K$. Indeed for each fixed rotation with $\omega^{3^j}=1$ the contribution of the first $j$ steps to the right side is zero almost always. After cancellation of these steps by the inverse $p,q$ map, $W$ depends on $X$ only through $X^{3^j}$ and is unchanged by the rotation.
+
+\begin{lemma}\label{lem:wronskian}
+In the remaining case the functions
+\[
+ e^{aP+bW(P,0)},\qquad (a,b)\in\Z^2 ,
+\]
+are linearly independent over $K$. The assertion remains valid after any field extension of the coefficients.
+\end{lemma}
+
+\begin{proof}
+On the diagonal $q=0$ we have $P=mp$. Put
+\[
+ R(X)=\prod_{\text{mismatches }l}
+ \left(\frac{1-X^{3^l}+X^{-3^l}}{1+X^{3^l}-X^{-3^l}}\right)^{-\varepsilon_{1,l}} .
+\]
+In each finite gap, \eqref{eq:f} gives
+\[
+ e^{W(P,0)}=\frac{R(X e^{-2P/m})}{R(X)}.
+\]
+The orbit of $R$ under $X\mapsto\omega X$, $\omega^m=1$, has size at least $3^{g-h}$. Indeed the zeros or poles of modulus $\phi^{1/3^h}$ all come from the first mismatch. At that modulus one of the two sets $X^{3^h}=\phi$ and $X^{3^h}=-\phi$ consists of zeros and the other of poles. A stabilizing rotation must satisfy $\omega^{3^h}=1$.
+
+Fix a finite list of distinct pairs $(a,b)$ of size $D$. In the rational function field $\C(T)$ the functions
+\[
+ T^{-ma}R(T^2)^b
+\]
+are linearly independent over $\C$ almost always. Indeed the orbit of $R(T^2)$ under $T\mapsto\omega T$ has the same lower bound because $m$ is odd. Its degree over $\C(T^m)$ therefore exceeds the spread of the $b$ indices eventually. After grouping by $b$ the distinct powers of $T^m$ give the rest.
+
+Their Wronskian for the derivation $T\,d/dT$ is a nonzero rational function, by the characteristic-zero Wronskian criterion \cite{wronskian}. Substitute $T=\sqrt X e^{-P/m}$ and divide each column by its value at $P=0$ (the value of the function, before differentiation). The first $D$ rows of derivatives of orders zero through $D-1$ at $P=0$ still have nonzero determinant, since $X$ is symbolic and the row scalings are nonzero. This is the derivative matrix of the functions in the statement. Its determinant is nonzero in the ultraproduct, hence in $K$, as required.
+\end{proof}
+
+In particular the extra phase can be separated even when a single mismatch moves far from both ends. This case would be missed by checking only the fixed positions of the two strings.
+
+
+\head{Eliminating a gap from a test}\label{sec:eliminate}
+A sequence of polynomials in $y$ is called zero to every fixed order if, for each fixed degree, the coefficient is zero almost always. This is equality to zero in the coefficientwise series over the ultraproduct, and need not mean exact polynomial equality for almost every index. The distinction is essential.
+
+Consider a fixed finite list of lower blocks $U_i$ of a common length $L$ which may vary with the index. They carry source labels $s(i)\in\{1,2\}$. A gap of length $g\to\infty$ acts by $H_{s(i)}\otimes U_i$. There is just one sign string per source. After any fixed end adjustments of Section~\ref{sec:sparse}, we use one of three cases.
+\begin{samepage}
+\begin{enumerate}
+\item One source, or two with mixed limiting signs.
+\item Two sources with $\varepsilon_{2,l}=\tau\varepsilon_{1,l}$ throughout.
+\item Two sources with the first mismatch tending to infinity in distance from both ends.
+\end{enumerate}
+\end{samepage}
+
+\begin{proposition}\label{prop:pull}
+Let a fixed test on the output matrices be zero to every fixed order. Then there is a finite list of fixed tests on the lower matrices, each zero to every fixed order, such that if they vanish exactly almost always, so does the original test.
+\end{proposition}
+
+\subsection{Keeping the coefficients of the lower blocks}
+Embed $\mathcal E$ in $\mathcal F=\prod_\U\C(x)$ by $X=x^L$. Let $F_0$ be the field generated by sequences of polynomials in $x$ of degree at most $cL$ for some fixed $c$ depending on the sequence. It contains $X$, all scalar sequences and all fixed-order coefficients of the lower matrices. Put $F=K F_0$ inside $\mathcal F$.
+
+The independence of Theorem~\ref{th:jets} persists over $F$. For a putative polynomial relation, clear denominators so that the coefficients are finite sums of products of elements of $K$ and polynomials of degree $O(L)$. Split these polynomials into powers $x^i$ times polynomials in $X$, $0\le i<L$. The coefficients for each residue give a separate relation because all jet entries and $K$ are rational functions of $X$ termwise. If a coefficient is nonzero, choose at each relevant index a residue where it is nonzero. The chosen residue may vary, as the corresponding scalar sequences still lie in $K$. The bounded degrees in $X$ give a nontrivial relation over $K(X)$, a contradiction.
+
+We may take the algebraic closure $\overline F$ inside an algebraically closed overfield of $\mathcal F$ without changing independence. All the fixed-order coefficients of $p_i,q_i$ for the lower blocks lie in $F_0$. Here $p_i,q_i$ mean the formal series in \eqref{eq:f} at input $i$, with $z=y^2$. Partition the inputs into groups $\lambda$ by equality of the series $p_i$ in the coefficientwise limit. Then $q_i$ also agrees within each group. Indeed $p_i=p_j$ means that each fixed coefficient of $F_{U_i}-F_{U_j}$ is zero almost always. The same holds after inversion of $x$. Apply \eqref{eq:slot} and the determinant. Denote the common pair by $p_\lambda,q_\lambda$. In particular $q_\lambda$ has order exactly two in $y$.
+
+Include in the list of lower tests the differences of upper-left entries within each group. These are zero to every fixed order. Their later exact vanishing will ensure that the same groups can be used for the finite words.
+
+\subsection{Formal evaluation at the distinct input points}
+Write $(P_\lambda,Q_\lambda)$ for the output of the unscaled $p,q$ map at input $(p_\lambda,q_\lambda)$. Let $R_\lambda=\sqrt{Q_\lambda}$, and use $C_{\lambda,s}$ for the additive increment of source $s$ at that input. The formal variables used as independent output coordinates will be
+\[
+ P_\lambda,\quad R_\lambda,\quad
+ C_{\lambda,1}\ \text{and, only in the mixed case, } C_{\lambda,2}.
+\]
+For one source use label one. In the parallel case take $C_{\lambda,2}=\tau C_{\lambda,1}$. In the sparse case take
+\begin{equation}\label{eq:sparse}
+ C_{\lambda,2}=\tau(C_{\lambda,1}+W(P_\lambda,R_\lambda^2)).
+\end{equation}
+These expressions have zero constant terms. We justify carefully why the indicated variables may be treated as independent in a formal identity.
+
+\begin{lemma}\label{lem:sub}
+If a formal series in the indicated independent output variables, with coefficients in $\overline F[[y]]$, vanishes after substitution of the actual output series, then it is the zero formal series. Square roots are chosen as below.
+\end{lemma}
+
+\begin{proof}
+Write the general output as
+\[
+ P=mp+q A(p,q),\qquad
+ R=\sqrt q\,B_1(p,q),\qquad C_s=C_s(p,q)
+\]
+for the independent phases. Here $m=3^g\in K^\times$, the series $B_1$ is a square root of $B$ from \eqref{eq:group}, and $A$ includes the output scaling by $m$. Choose one square root of $B(0,0)$ in the overfield for the whole list and choose a square root of $q_\lambda$ in $y\overline F[[y]]$ for each group. The free coefficients of $A,B_1,C_s$ are algebraically independent over $\overline F$. This follows at each finite order by Theorem~\ref{th:jets}, the residue argument and the triangular change from $B$ to $B_1$ with nonzero constant term, using a sufficiently high jet. In the sparse case we use only the first string for this independence, with the coefficients of $W$ already in $K$.
+
+After substitution each fixed coefficient in $y$ is a polynomial in finitely many of these free coefficients. It must vanish identically as a polynomial. With $h$ input groups we may therefore specialize to
+\[
+ A=A_0(p),\qquad B_1=B_0(p),\qquad C_s=q D_s(p),
+\]
+where $A_0,B_0,D_s$ are independent polynomials of degree less than $h$ with indeterminate coefficients. These specializations are used only in polynomial identities.
+
+First translate each variable $P_\lambda$ by $mp_\lambda$, an automorphism of the formal series ring since $p_\lambda$ has zero constant term in $y$. After that translation the displayed specialization acts by linear substitution on the output variables. Its matrices are the Vandermonde matrix on the distinct $p_\lambda$, with rows multiplied by $q_\lambda$ or $\sqrt{q_\lambda}$. They are invertible over $\overline F((y))$. Comparing each homogeneous degree in the indeterminates of the specializing polynomials proves injectivity. In this comparison each coefficient of $y$ involved only finitely many terms before passing to the Laurent field. This proves the lemma.
+\end{proof}
+
+The nonzero multipliers $q_\lambda$ need not have uniformly bounded inverses as polynomials in $x$. They are inverted only over a field at the final linear substitution. Likewise the argument requires no uniform bound on the orders of differences $p_\lambda-p_{\lambda'}$ between distinct groups.
+
+
+\subsection{Separating the monomials}
+Put $Y=X^m\in K$ and $D_\lambda=\sqrt{\delta}\sqrt{q_\lambda}$, so $D_\lambda^2=b_i c_i$ for any member of the group. Dividing every output matrix by the common $\sqrt{\delta^m}$, we can use the following entries in a test.
+\begin{equation}\label{eq:output}
+ \begin{pmatrix}
+ Y^{-1/2}e^{P_\lambda}&
+ R_\lambda(b_i/D_\lambda)e^{-C_{\lambda,s(i)}}\\
+ R_\lambda(c_i/D_\lambda)e^{C_{\lambda,s(i)}}&
+ Y^{1/2}(1+R_\lambda^2)e^{-P_\lambda}
+ \end{pmatrix}.
+\end{equation}
+Take $\sqrt Y=(\sqrt X)^m$. The diagonal formulas follow from the definitions. Write $E_l$ for $E$ at step $l$ along the orbit, and put $U_s^\pm=\prod_{l<g}(\varepsilon_{s,l}\pm E_l)$. On dividing by the determinant square root, \eqref{eq:step} multiplies the normalized off-diagonals by $U_s^+,U_s^-$ respectively. Now $U_s^+U_s^-=B$ and
+\[
+ U_s^\pm/B_1=\big(U_s^\pm(0,0)/B_1(0,0)\big)e^{\mp C_s}
+\]
+by \eqref{eq:f}. The two constant factors are reciprocal and common to all inputs from that source. They cancel by balance. Since $R_\lambda=\sqrt{q_\lambda}B_1(p_\lambda,q_\lambda)$, this proves \eqref{eq:output} for use in a homogeneous test. Both $b_i/D_\lambda$ and $c_i/D_\lambda$ are units in $\overline F[[y]]$.
+
+Expand each monomial, including the factors $1+R_\lambda^2$. For each group let $a_\lambda$ be the number of top-left minus bottom-right entries, let $r_\lambda$ be the total number of off-diagonals plus twice the number of selected $R_\lambda^2$ terms, and let $e_{\lambda,s}$ be the number of lower-left minus upper-right entries from source $s$. Apart from a coefficient in $\overline F[[y]]$, the result has the form
+\begin{equation}\label{eq:mon}
+ \prod_\lambda R_\lambda^{r_\lambda}
+ \exp\left(a_\lambda P_\lambda+\sum_s e_{\lambda,s} C_{\lambda,s}\right).
+\end{equation}
+In the parallel case retain only $e_{\lambda,1}+\tau e_{\lambda,2}$ for the phase label. In every other case retain the separate labels.
+
+\begin{proof}[Proof of Proposition~\ref{prop:pull}]
+By Lemma~\ref{lem:sub} the zero relation holds formally in the independent output variables. The expressions \eqref{eq:mon} for distinct retained labels $(r,a,e)$ are linearly independent over the coefficient field $\overline F((y))$.
+
+For one source, mixed signs or parallel signs this is independence of powers in $R$ and exponentials of distinct linear forms, by comparison of derivatives at zero. In the sparse case first group by $e_{\lambda,1}+\tau e_{\lambda,2}$ using the independent $C_{\lambda,1}$. The remaining exponent for each group is
+\[
+ a_\lambda P_\lambda+\tau e_{\lambda,2} W(P_\lambda,R_\lambda^2).
+\]
+Take a componentwise minimal vector of $R$ powers in the finite relation. Its coefficient uses only $W(P_\lambda,0)$ and the terms with that same vector. By Lemma~\ref{lem:wronskian}, applied in each separate variable $P_\lambda$, all its coefficients vanish. Remove this vector and repeat. This proves independence also in the sparse case.
+
+For each retained label the coefficient in question is a sum with common scalar factor
+\[
+ Y^{-\sum_\lambda a_\lambda/2}\prod_\lambda D_\lambda^{-r_\lambda}.
+\]
+After removing it, each summand consists of the original scalar, the product of the selected off-diagonal entries $b_i,c_i$ of the lower blocks, and one factor $b_{i_\lambda}c_{i_\lambda}$ for each selected $R_\lambda^2$ from a diagonal, for any fixed representative $i_\lambda$. This is a fixed lower test of degree $\sum_\lambda r_\lambda$ after summation. It is balanced within each source. The label fixes the degree even when the numbers of selected diagonal terms differ.
+
+These tests vanish to every fixed order by the coefficient identities. If they and the earlier within-group equalities vanish exactly almost always, the same expansion proves exact vanishing of the original test. Indeed we can reapply \eqref{eq:output} at each such finite index with its own actual formal series, since the input diagonals agree within each group. In the parallel case the exact phase relation holds. In the other cases the separate phase labels were retained, so no independence at a finite index is required. There are only finitely many labels. This proves the proposition.
+\end{proof}
+
+\head{Returning to finite words}
+\begin{proof}[Proof of Theorem~\ref{th:core}]
+Assume a sequence of counterexamples with finite orders tending to infinity. Take their common removable sets and partition the digits into the remaining digits and intervening gaps, including the two ends. There are at most $r+1$ gaps. Along $\U$ we may fix the number of remaining digits, their sign tables in each word, and the sizes and orientations of all bounded gaps. All other gaps have lengths tending to infinity.
+
+More generally, take a fixed test on finitely many same-length blocks whose digits have this form, with common placement and the same gap orientations within each source. The sign tables outside the gaps can differ across blocks. We show by induction on the number of unbounded gaps that vanishing to every fixed order implies exact vanishing almost always. With no such gaps, all lengths are bounded and the conclusion follows by degree.
+
+At the highest unbounded gap, make the end adjustments of Section~\ref{sec:sparse}. In detail, either the two limiting strings are mixed or their relative sign is eventually constant. In the latter case remove a fixed bottom prefix to make the limiting relation constant everywhere. If actual mismatches persist almost always, their first position now tends to infinity. Its distance from the top is either bounded, allowing a fixed top suffix to be removed, or tends to infinity. These adjustments add only a bounded number of digits to the fixed data. All such data may again be fixed along $\U$.
+
+Expand all digits above this gap as products of a fixed number of matrices. Each matrix is now a gap product applied to a lower block, with the sign of its upper assignment included in the lower block. This produces a fixed test by the path rule of Section 2. Proposition~\ref{prop:pull} reduces it to finitely many tests below the gap. The lower blocks inherit the same source labels and the same remaining unbounded gaps. Induction gives exact vanishing almost always for each lower test, hence for the original one.
+
+Apply this to the difference of the two upper-left entries of the whole words. We obtain exact equality almost always, contradicting finiteness of every order in the counterexample sequence.
+\end{proof}
+
+\begin{corollary}
+For any sequence of pairs at lengths $3^a$ with finite first differences tending to infinity, both autocorrelation class sizes divided by $2^a$ tend to zero.
+\end{corollary}
+\begin{proof}
+Otherwise a fixed deficit applies along a subsequence, contrary to Theorem~\ref{th:main}.
+\end{proof}
+
+
+\head{The reduction at powers of three}\label{sec:reduction}
+For clarity we give a direct specialization of the deletion argument of \cite{large}. This isolates the external input from \cite{fathi}. Modulo two,
+\[
+ S_s=\prod_{j=0}^{a-1}(1+x^{3^j}+x^{2\cdot3^j}).
+\]
+These are distinct irreducibles by the Frobenius orbit criterion, since the order of 2 modulo $3^{j+1}$ is $2\cdot3^j$ (by induction from $4=1+3$). They are reciprocal. Thus every integral irreducible factor, normalized to start with one, has the same reduction as its normalized reversal. Every choice of reversals has $3^a$ odd coefficients with squared sum $3^a$, by preservation of autocorrelation. Hence every choice gives signs. By squarefreeness no two distinct irreducible factors can be reversals of one another. Unique factorization gives $|\AC(s)|=2^d$, with $d$ the number of nonreciprocal factors.
+
+Let $P,Q$ be two orientations of such a factor with Mahler measure $\mu$ (the geometric mean of $|P|$ on the unit circle) satisfying $\mu^2\le\Lambda$. Order them so $P-Q$ starts with $2x^h$, possible because switching in the full word first changes a coefficient by two and the complementary product starts with one. As in \cite[Theorem 7.2]{fathi}, reflect interior roots across the unit circle and rescale to get a real polynomial $J$ with $J(0)=\mu$, no interior zeros and $|J|=|P|$ on the circle. There are no unit-circle roots of a nonreciprocal irreducible, since any such root would also be a root of the reversal. By Parseval,
+\[
+ U=\frac{\mu(P+Q)}{2J},\qquad V=\frac{\mu(P-Q)}{2x^h J}
+\]
+have combined squared coefficient norm $\mu^2$. Both start with one, and $T=U/V$ has integral coefficients by reduction modulo two and division by a unit. Lemma A.1 of \cite{fathi} then gives, up to inversion, $1$, $1\pm w$, $1\pm w+w^2$ or $(1-w^2)/(1\pm w^3)$ for $w=x^j$, $j>0$. Reversing $P,Q$ exchanges them up to the same sign, so $T^*=-x^{-2h}T$. This leaves $1-v$ and $(1-v+v^2)/(1-v)$ with $v=x^{2h}$. Substituting in $P/Q=(T+x^h)/(T-x^h)$ gives the coprime orientations $1\pm u-u^2$ or $1\pm u-u^2\mp u^3+u^4$ with $u=x^h$. The latter have roots of order divisible by five modulo two, impossible here. In the former case squarefreeness forces $h$ odd, and a root of order $3h$ forces $h=3^j$.
+
+Write the two words as $(1\pm x^h-x^{2h})D$. Their difference bounds every coefficient of $D$ by one in absolute value. Its reduction modulo two is supported exactly where digit $j$ is zero, proving removability throughout the class. The shifts $0,h,2h$ of this support are disjoint. Removing all these factors leaves a slice with squared norm $3^r$ for $r$ remaining digits. It still contains $d-(a-r)\ge r-t$ nonreciprocal factors of squared Mahler measure greater than $\Lambda$. Multiplicativity and the geometric mean inequality give $3^r\ge\Lambda^{r-t}$, as required.
+\head{Related work and checks}
+
+\paragraph{What information is measured?}
+Katz, Rahman and Ward \cite{katz} study coincidence of ordinary autocorrelations. Higher correlation data can also be used for reconstruction, as in the triple correlation problem of Jaming and Kolountzakis \cite{jaming}. The data here have a different indexing. Independence of the successive flips gives
+\[
+ [z^k]F_s=\sum_{0\le i_1<\cdots<i_{2k}<n}
+ s_{i_1}\cdots s_{i_{2k}}\,
+ x^{(i_2-i_1)+\cdots+(i_{2k}-i_{2k-1})}.
+\]
+All tuples with the same sum of alternating gaps contribute to a single coefficient. Ramon \cite{ramon} uses control sequences to reconstruct spectra of telegraph noise. Here the law is specified and the question is which controls it distinguishes. Theorem~\ref{th:main} requires comparison as polynomials in $x$. It gives neither a cutoff at an arbitrary prescribed correlation nor a lower bound for the size of a measured signal.
+
+\paragraph{Difference equations.}
+Descent to a group of translations is standard in Picard--Vessiot theory, including the group-action setting of \cite{amano}. Algebraic independence for Mahler equations and rational obstructions to Mahler summation are studied in \cite{dhr,arreche}. Our products use the bases $X^{3^l}$, with arbitrary orientations varying both along the product and with the word. The specific calculation here identifies the full group of finite jets over the rotation-fixed field by two affine coordinates and a weight filtration. Passing back to finite words also requires distinguishing changes of orientation invisible in any fixed prefix.
+
+\paragraph{Finite checks.}
+The accompanying \texttt{rotation\_checks.py} verifies the digit formulas symbolically, tests Lie generation through degree 12 and checks phase determinants. In \texttt{elimination\_checks.py} take the four normalized three-letter blocks in each source. For the 256 products $b_i c_j b'_k c'_l$ after a gap, grouping lower polynomials as in Section~\ref{sec:eliminate} gives rank upper bounds of 84 for parallel orientations (either sign) and 182 using separate phases. Modular evaluation of direct matrix products attains these ranks at gap lengths 4, 6, 10 and 20 for the stated parallel choices, alternating relative signs and a single middle mismatch. These are checks on selected examples. The proofs do not rely on numerical extrapolation.
+\begingroup
+\setlength{\parskip}{2pt}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{amano} K. Amano and A. Masuoka.
+\href{https://doi.org/10.1016/j.jalgebra.2004.12.006}{Picard--Vessiot extensions of artinian simple module algebras}.
+J. Algebra 285 (2005), 743--767.
+
+\bibitem{arreche} C. E. Arreche and Y. Zhang.
+\href{https://arxiv.org/abs/2308.16765}{Twisted Mahler discrete residues}.
+Int. Math. Res. Not. 2024 (23), 14259--14288.
+
+\bibitem{wronskian} A. Bostan and P. Dumas.
+\href{https://arxiv.org/abs/1301.6598}{Wronskians and linear independence}.
+Amer. Math. Monthly 117 (2010), 722--727.
+
+\bibitem{dhr} T. Dreyfus, C. Hardouin and J. Roques.
+\href{https://arxiv.org/abs/1507.03361}{Hypertranscendence of solutions of Mahler equations}.
+J. Eur. Math. Soc. 20 (2018), 2209--2238.
+
+\bibitem{fathi} K. Fathi.
+\href{https://doi.org/10.5281/zenodo.25112025}{How many strings share a substring record? The sharp power bound and independent reversals}.
+Zenodo preprint, 12 December 2026.
+
+\bibitem{jaming} P. Jaming and M. N. Kolountzakis.
+\href{https://nyjm.albany.edu/j/2003/9-12.pdf}{Reconstruction of functions from their triple correlations}.
+New York J. Math. 9 (2003), 149--164.
+
+\bibitem{large} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/99085d655154954e8e5197d241928f43bdb6635f/extremal.pdf}{Large classes of binary words with identical autocorrelation or telegraph response}. Preprint, 2026, version 99085d6.
+
+\bibitem{finite} kanami-strinova.
+\href{https://github.com/kanami-strinova/telegraph-response/blob/8119a50708381af542fbcbcf27863dbf04902569/finite.pdf}{Finite cumulant classes of binary controls under telegraph noise}. Preprint, 2026, version 8119a50.
+
+\bibitem{katz} D. J. Katz, A. Rahman and M. J. Ward.
+\href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}. arXiv:2308.07467.
+
+\bibitem{milne} J. S. Milne.
+\href{https://www.jmilne.org/math/Books/iAG2022.pdf}{Algebraic Groups}. Cambridge University Press, corrected reprint, 2022.
+
+\bibitem{ramon} G. Ramon.
+\href{https://arxiv.org/abs/1909.06424}{Trispectrum reconstruction of non-Gaussian noise}.
+Phys. Rev. B 100 (2019), 161302.
+\end{thebibliography}
+\endgroup
+
+\paragraph{Availability and disclosure.}
+The \href{https://github.com/kanami-strinova/telegraph-response/tree/cutoff-2026-12-17}{project repository} provides the source and checks. AI tools assisted with the research, proofs, internal review, writing and code. This preprint has not undergone external peer review.
+\end{document}
