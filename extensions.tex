@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00686B}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Length, contrast and identifiability of binary controls under telegraph noise},
+ pdfauthor={kanami-strinova}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Length, contrast and identifiability under telegraph noise}
+\fancyhead[R]{\small\color{ink}kanami-strinova}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{3.2pt}\linespread{1.10}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\join}{\mathbin{\Vert}}
+\newcommand{\head}[1]{\section{\color{ink}#1}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diff}{\Delta}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Length, contrast and identifiability of binary\\[3pt]
+controls under telegraph noise}\\[11pt]
+{\large\href{https://github.com/kanami-strinova}{kanami-strinova}}\\[4pt]
+{\small Research preprint \enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+\begin{abstract}
+We study binary controls with matching low-order cumulants. In the discrete symmetric telegraph model we obtain a necessary length of at least $4.56956k-0.863$ for a first difference at order $2k$, $k\ge2$, as a polynomial in the correlation. The proof uses the same response polynomial at two different expansion points. At fixed $0<|r|<1$ the peak coherence difference is exponentially small in the number of matched even orders, uniformly in length. For fixed $k\ge2$ the sharp length scale is $N^{1-k}$ along explicit balanced families, even though signed repetition amplifies the leading cumulant difference linearly. For continuous-time integrated noise we prove that a fixed finite weighted sum of independent stationary symmetric telegraph sources with positive rates and nonzero weights, probed over the coupling, determines the full discrete response polynomial of the control. We give a three-state counterexample to a broader invariance and derive the leading scale under refinement at fixed duration. Polynomial-length constructions remain open.
+\end{abstract}
+
+\head{Three questions and a common polynomial}
+Take a uniform initial sign $X_1$ and write $X_{i+1}=\epsilon_i X_i$ for independent signs of mean $r\in[-1,1]$, independent of $X_1$. For a word $s\in\{\pm1\}^n$ define
+\[
+ Y_s=\sum_i s_iX_i,\qquad W_s(g,r)=\E e^{igY_s},\qquad
+ F_s(r,y^2)=\E\prod_i(1+ys_iX_i).
+\]
+Use $z=y^2$. By symmetry all odd moments vanish. Let $\Delta$ denote the first word minus the second at equal length. Since $W_s=\cos^n(g)F_s(r,-\tan^2g)$, we have
+\begin{equation}\label{eq:lead}
+ \Delta F=z^kD(r)+O(z^{k+1})\quad\Longrightarrow\quad
+ \Delta\kappa_j=0\ (j<2k),\qquad \Delta\kappa_{2k}=(2k)!\,D(r).
+\end{equation}
+Indeed taking $\log W$ preserves its first differing Taylor coefficient at zero. For polynomial assertions $D\ne0$ means a nonzero polynomial. At a fixed $r$ a zero of $D$ may delay the difference.
+
+The construction of \cite{base} achieves exact order $2k$ at every $0<|r|<1$ with $4\cdot6^{k-1}$ slots. We ask how short a pair can be, how observable its difference is, and what survives when each slot contributes an integral. Sections~\ref{sec:length}--\ref{sec:repeat} concern discrete samples. Section~\ref{sec:ct} treats the continuous-time inverse problem.
+
+The distinction between a Taylor coefficient and an observable difference is central. Measuring the characteristic function at a tunable coupling probes its value on the real axis. Increasing a high derivative at the origin can leave the entire real-axis difference small. Our bounds quantify both quantities and specify whether the order, correlation, slot width or total duration is held fixed.
+
+\newpage
+\head{A length obstruction from the expansion at unity}\label{sec:length}
+Let $e_i=s_i s_{i+1}$ for $1\le i<n$. For a subset $I$ of edges, let $\nu(I)$ count its nonempty runs of consecutive edges. The endpoint bijection between runs and even subsets of slots gives
+\begin{equation}\label{eq:run}
+ F_s(r,z)=\sum_I r^{|I|}z^{\nu(I)}\prod_{i\in I}e_i .
+\end{equation}
+Indeed the expected product of signs at sorted times $i_1,\ldots,i_{2h}$ is $r^{\sum_{j=1}^h(i_{2j}-i_{2j-1})}$ by cancellation of the independent increments. In particular $[z]F_s$ records the aperiodic autocorrelations at every positive lag.
+
+\begin{theorem}\label{th:length}
+Suppose $\Delta F\ne0$ and $k=\ord_{z=0}\Delta F\ge2$ over $\Z[r]$. Put $m=\ord_{z=1}\Delta F$ and $L_m=[w^m]\Delta F(r,1-w)$. Then $m\ge k$, every coefficient of $L_m$ is divisible by $2^{2k-1}$, and
+\begin{equation}\label{eq:bound}
+ n\ge 4k+2,\qquad
+ 5^n\ge\frac{383}{1536}\left(1600\cdot\frac{383}{384}
+                         \left(\frac{96}{97}\right)^2\right)^k .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The two words have equal autocorrelations. In particular their edge signs have the same sum, so the polynomial
+\[
+ P(r)=F_s(r,1)=\prod_{i=1}^{n-1}(1+r e_i)
+\]
+is common and $m\ge1$. At $p$ selected edges there can be at most $\min(p,n-p)$ runs. Since every nonzero row $[r^p]\Delta F$ is divisible by $z^k(1-z)^m$, we obtain
+\begin{equation}\label{eq:range}
+ k+m\le p\le n-k-m.
+\end{equation}
+At $r=\pm1$ a path is deterministic up to an overall sign. The second moment determines the absolute sum on that path, so $\Delta F(\pm1,z)=0$. Hence $r^{k+m}(1-r^2)$ divides $\Delta F$ and $n\ge2(k+m)+2$.
+
+\smallskip\noindent\textbf{Run starts.}
+Write $x=(1-r)/(1+r)$, $b=r/(1-r^2)$ and set
+\[
+ V(x)=x^m(1+x)b^{-m} L_m(r)/P(r).
+\]
+We claim $V\in\Z[x]$ with degree at most $2m+1$. In \eqref{eq:run} the coefficient of $w^m$ at $z=1-w$ marks $m$ of the run starts and contributes a common sign $(-1)^m$. Marked starts cannot be adjacent. Each forces a selected edge and, unless it is the first edge, an unselected predecessor. These constraints involve disjoint edge sets. All unforced edges sum freely, so division by $P$ leaves one local factor per start.
+
+\newpage
+After taking out $b$ per start, the factors for $i>1$ and $i=1$, respectively, are
+\[
+ \frac{e_i(1-r^2)}{(1+r e_i)(1+r e_{i-1})}\in\{x,-x^{-1},1,-1\},
+ \qquad e_1-r\in\left\{\frac{2x}{1+x},\frac{-2}{1+x}\right\}.
+\]
+Thus $x^m(1+x)$ clears all denominators with the stated degree bound.
+
+\smallskip\noindent\textbf{Divisibility.}
+By \eqref{eq:range}, $V$ vanishes to order at least $k$ at $x=1$ ($r=0$). It also vanishes to order at least $k$ at $x=-1$ ($r=\infty$), since $L_m/P=O(r^{1-k-m})$, $b^{-m}=O(r^m)$ and $1+x=O(r^{-1})$. Hence $V=(1-x^2)^k U(x)$ for a nonzero $U\in\Z[x]$ of degree at most $2m+1-2k$. In particular $m\ge k$. Substituting back gives
+\begin{equation}\label{eq:div}
+ (1-r^2)^{2m}L_m
+ =2^{2k-1}r^{k+m}P(r)A(r),\qquad
+ A(r)=(1+r)^{2m+1-2k}U\left(\frac{1-r}{1+r}\right).
+\end{equation}
+Here $A\in\Z[r]$, and $(1-r^2)^{-2m}\in\Z[[r]]$, proving the divisibility.
+
+\smallskip\noindent\textbf{Bounding a nonzero row.}
+For the extreme powers $p_-,p_+$ of $L_m$, equation~\eqref{eq:div} gives $p_-+n-p_+=4m+1+\ord_0 A-\deg A\le4m+1$. Choose $p$ from these two powers so that $p'=\min(p,n-p)\le2m$. Write $f=[r^p]\Delta F=z^k(1-z)^m g(z)$. Expanding $(1-z^{-1})^{-m}$ at infinity, retaining the polynomial part and summing its coefficients, gives
+\[
+ [r^p]L_m=g(1)=(-1)^m\sum_{j\ge0}\binom{m+j}{j}[z^{k+m+j}]f .
+\]
+Indeed a term of degree $k+m+j$ uses the first $j+1$ coefficients of the series. The number of $p$-edge subsets with $h$ runs is $\binom{p-1}{h-1}\binom{n-p}{h}$ by choosing run lengths and gaps. Thus $|[z^h]f|\le2\binom{p'}h\binom{n-p'}h$.
+
+For $0<u<v$ with $uv<1$, put $B(t)=(1+t)/t$. The product of binomials is at most $B(u)^{2m}B(v)^{n-2m}(uv)^h$, using $\binom{a}{h}\le B(t)^a t^h$ and $B(u)>B(v)$. Therefore
+\[
+ 4^{k-1}\le |g(1)|/2\le B(u)^{2m}B(v)^{n-2m}
+                 (uv)^{k+m}(1-uv)^{-m-1}.
+\]
+At $u=1/96$, $v=1/4$, increasing $m$ by one multiplies the right side by $(97/5)^2/383<1$. Replacing $m$ by $k$ and rearranging gives \eqref{eq:bound}.
+\end{proof}
+
+The logarithm of the second bound gives $n\ge4.56956k-0.863$. In particular, define
+\[
+ K(n)=\max\left(1,\left\lfloor
+ \frac{n\log5-\log(383/1536)}
+ {\log(1600\cdot(383/384)(96/97)^2)}
+ \right\rfloor\right).
+\]
+Agreement through cumulant order $2K(n)$ as polynomials in $r$ forces full equality. Otherwise the first unequal order would contradict \eqref{eq:bound}. For example, at length 54 it suffices to check through order 24, compared with the direct degree bound of 54. This is a sufficient cutoff. It leaves a linear-to-exponential gap in the construction problem.
+
+\newpage
+\head{What the first unequal cumulant can reveal}\label{sec:signal}
+In this section $r$ is fixed, $|r|<1$, and the length is $N$. Define the peak contrast
+\[
+ \mathcal P=\sup_{g\in\mathbb R}|W_A(g,r)-W_B(g,r)|.
+\]
+Matching lower cumulants only at this $r$ suffices for both bounds below. In particular they apply to pairs satisfying polynomial matching. Absolute differences are $\pi$-periodic since $Y_s\equiv N\pmod2$.
+
+\begin{theorem}[An order bound uniform in length]\label{th:unif}
+If the cumulants of orders below $2k$ agree, $k\ge1$, then
+\[
+ \mathcal P\le 2\exp\left(-\frac{(1-|r|)^2}{(1+r^2)e\pi^2}\,k\right).
+\]
+\end{theorem}
+\begin{proof}
+Write $a=|r|$, $b=(1-a)/(1+a)$ and $d=(1-a^2)/(1+a^2)$. For any $2k$ indices, including repeated times, the absolute joint moment is the product of $a^{|i-j|}$ over the adjacent pairs in sorted order. It is bounded above by the sum of these products over all pairings of the labeled indices. Expanding $Y_s^{2k}$ and summing first for each pairing gives
+\[
+ \E Y_s^{2k}\le(2k-1)!!\left(\sum_{i,j=1}^N a^{|i-j|}\right)^k
+ \le(2k-1)!!(N/b)^k .
+\]
+Since the first $2k-1$ moments agree, Taylor's integral remainder for the complex exponential on the real axis yields
+\begin{equation}\label{eq:taylor}
+ |\Delta W|\le\frac{2}{k!}\left(\frac{Ng^2}{2b}\right)^k
+ \le 2\left(\frac{eNg^2}{2bk}\right)^k .
+\end{equation}
+
+For a second estimate, condition on all even sites. The odd sites become independent. At an interior odd site $i$ the conditional variance is
+\[
+ V_i=1-\frac{4r^2}{(1+r^2)^2}\,\mathbf1_{\{X_{i-1}X_{i+1}=1\}},
+\]
+by multiplying the two transition probabilities. Its expectation is $d$. These variances are independent since the products $X_{i-1}X_{i+1}=\epsilon_{i-1}\epsilon_i$ use disjoint increments. An odd endpoint has constant conditional variance $1-r^2\ge d$ (or $1$ for $N=1$). Concavity of the square root and at least $N/2$ odd sites give
+\begin{equation}\label{eq:tail}
+ |W_s|\le \prod_{i\ {\rm odd}}\E\sqrt{1-V_i\sin^2g}
+ \le \exp(-Nd\sin^2g/4).
+\end{equation}
+Reduce to $|g|\le\pi/2$. For $g^2\le bk/(eN)$ use \eqref{eq:taylor} to get $2^{1-k}$. Outside this range use \eqref{eq:tail} and $\sin^2g\ge4g^2/\pi^2$. Since $bd=(1-a)^2/(1+a^2)$, both bounds imply the claim.
+\end{proof}
+
+\newpage
+\subsection{The peak at fixed order}
+When $k$ is fixed, a Gaussian expansion yields a finer estimate. Such expansions for integer-valued functionals of inhomogeneous Markov chains are well established \cite[Section 3.2, Lemma 13]{dh}. We include a direct proof to track uniformity over words and to relate the estimate to the exact constructions in Section~\ref{sec:repeat}.
+
+\begin{proposition}\label{prop:peak}
+Fix $k\ge2$ and $|r|<1$. For equal-length words whose lower cumulants agree, write $V=\kappa_2(A;r)=\kappa_2(B;r)$ and $D=\Delta\kappa_{2k}/(2k)!$. Uniformly over these pairs as $N\to\infty$,
+\begin{equation}\label{eq:peak}
+ \mathcal P=|D|\left(\frac{2k}{eV}\right)^k+O_{r,k}(N^{-k})
+             =O_{r,k}(N^{1-k}).
+\end{equation}
+The error is additive. In particular the display gives no relative estimate when $D$ is very small.
+\end{proposition}
+\begin{proof}
+The conditional variance computation and the second moment bound above give $Nd/2\le V\le N/b$. Put $yG_s=\E[X_1\prod_i(1+ys_iX_i)]$ with argument $(r,y^2)$ understood. Starting at $(F,G)=(1,0)$, prepending a sign $\sigma$ gives
+\[
+ (F,G)\longmapsto(F+\sigma r y^2G,\ \sigma F+rG).
+\]
+For $f=yG/F$, the update is $(\sigma y+rf)/(1+\sigma yr f)$. On the complex disk $|y|\le b$ it preserves $|f|\le1$, since $b+a=1-ab$. Each multiplier $1+\sigma yr f$ of $F$ has analytic logarithm bounded in modulus by $-\log(1-ab)$. Thus the branch of $\log F$ at zero is $O_r(N)$ there.
+
+Write $t=\tan g$ with $|g|<\pi/2$. Near zero,
+$L_s=\log W_s=\log F_s(r,-t^2)-(N/2)\log(1+t^2)$.
+On $|t|\le b/2$, Cauchy's estimates on a strictly larger disk give $|D|=O_{r,k}(N)$ and
+\[
+ L_s=-Vt^2/2+O_r(Nt^4),\qquad
+ \Delta L=(-1)^kDt^{2k}+O_{r,k}(Nt^{2k+2}).
+\]
+For real $t$ in this range the logarithms are real. Both $L_s$ and $-Vt^2/2$ are at most $-c_r Nt^2$ for some $c_r>0$ by \eqref{eq:tail}. Use
+\[
+ \Delta W=\Delta L\int_0^1\exp\big((1-u)L_B+uL_A\big)\,du .
+\]
+Replacing $\Delta L$ by its leading term and the exponential by $e^{-Vt^2/2}$ costs at most a constant times
+$(N|t|^{2k+2}+N^2|t|^{2k+4})e^{-c_r Nt^2}=O_{r,k}(N^{-k})$.
+For $|t|>b/2$ the characteristic functions and the approximating term are exponentially small in $N$. The absolute leading term is maximized at $t^2=2k/V$. This proves \eqref{eq:peak}.
+\end{proof}
+
+\newpage
+\head{Signed repetition and sharpness}\label{sec:repeat}
+For a block $s$ of length $n$, let $s^{[M,\eta]}$ denote concatenation of the blocks $\eta^j s$, $0\le j<M$, with $\eta=\pm1$. Its length is $N=Mn$. The chain runs continuously across block boundaries. In this section the initial lower-order equalities hold as identities in $r$.
+
+\begin{lemma}\label{lem:rep}
+Suppose $\Delta F=z^kD+O(z^{k+1})$. For $q=\eta r^n$ write
+\[
+ U_M=\frac{1-q^M}{1-q},\qquad T_M=\frac{M-U_M}{1-q},\qquad D^*(r)=D(1/r).
+\]
+The same repetition of both words preserves all lower equalities. Their new coefficient of $z^k$ is
+\begin{equation}\label{eq:repeat}
+ D_M=U_M D+T_M(D+qD^*).
+\end{equation}
+For $S_s=\sum_{i=1}^n s_i r^{i-1}$, the variance of a repeated word is
+\[
+ V_M=M V_1+2\eta r S_s S_{s^\rev}T_M .
+\]
+\end{lemma}
+\begin{proof}
+For $M_s$ the ordered product of the slot matrices
+$\left(\begin{smallmatrix}1&\sigma y\\r\sigma y&r\end{smallmatrix}\right)$, its diagonal entries are $F_s,r^nF_s(1/r,z)$ by path expansion and exchange of coordinates. Negating the block conjugates $M_s$ by $\operatorname{diag}(1,-1)$. Hence the repeated response polynomial is the upper left entry of $(M_s\operatorname{diag}(1,\eta))^M$. The determinant of the base matrix is $q(1-z)^n$, common to both words. Its trace difference begins with $z^k(D+qD^*)$ and its constant trace in $z$ is $1+q$.
+
+By Cayley--Hamilton, the differences have zero coefficients below $k$ by induction. At degree $k$ the recursion is
+\[
+ D_{M+2}=(1+q)D_{M+1}-qD_M+D+qD^*,\qquad D_0=0,\quad D_1=D .
+\]
+This gives \eqref{eq:repeat}. The covariance between signed blocks $h$ copies apart is $\eta r q^{h-1}S_s S_{s^\rev}$ for $h\ge1$. Summing with multiplicity $M-h$ proves the variance identity. The expressions $U_M,T_M$ and $qD^*$ are polynomials in $r$, interpreted by continuity where necessary.
+\end{proof}
+
+\subsection{The base pairs}
+For clarity we recall the data from \cite[Sections 3.1--3.2]{base} used below. Write $\join$ for concatenation, $L(T)=T\join T\join(-T)$, $R(T)=(-T)\join T\join T$, and
+\[
+ \Phi(U,V)=\big(L(U)\join L(V),R(U)\join R(V)\big).
+\]
+Start at $(U_0,V_0)=((-,+,-,+),(+,-,-,+))$ and iterate $\Phi$ to obtain $(U_i,V_i)$ of length $n_i=4\cdot6^i$. For $k\ge2$ take the output $\Phi(U_{k-2}^\rev,V_{k-2}^\rev)$ of length $n=4\cdot6^{k-1}$. These words are balanced and their coefficient $D$ is nonzero at every $0<|r|<1$.
+
+\newpage
+For the ordinary pair at step $i$ define $H_i=S_{U_i^\rev}S_{V_i}$, $H_i^R=r^{2n_i-2}H_i(1/r)$ and $K_i=D_i-r^{2n_i}D_i^*$, where $D_i=[z^{i+1}](F_{U_i}-F_{V_i})$. Here $D_i$ refers to the ordinary construction, distinct from the repeated coefficient in Lemma~\ref{lem:rep}. We use the identities
+\begin{align}
+ K_{i+1}&=-4r^{n_i+1}K_i(H_i+r^{6n_i}H_i^R),\nonumber\\
+ D&=-4r^{n_{k-2}+1}K_{k-2}H_{k-2}^R,\qquad
+ \frac{r^nD^*}{D}=-\frac{H_{k-2}}{H_{k-2}^R} .\label{eq:data}
+\end{align}
+The ratio follows from $K_i^*=-r^{-2n_i}K_i$. We have $H_0/H_0^R=-1$. For $i\ge1$,
+\[
+ \frac{H_i}{H_i^R}=\left(\frac{-1+x+x^2}{1+x-x^2}\right)^2\in[0,1),
+ \qquad x=r^{n_{i-1}},\quad 0<|r|<1 .
+\]
+
+\begin{theorem}\label{th:sharp}
+Use $\eta=+1$ for $k=2$ and $\eta=-1$ for $k\ge3$. For every $0<|r|<1$ these balanced repetitions first differ at order $2k$, and $D_M/D\ge M/2$. For $k\ge3$ the ratio is at most $2M$. At any fixed $k\ge2$ and fixed such $r$, $\mathcal P=\Theta_{r,k}(N^{1-k})$ along these lengths.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:repeat} the ratio equals $U_M+(M-U_M)\ell$, where
+\[
+ \ell=\frac{1-\eta H_{k-2}/H_{k-2}^R}{1-\eta r^n}.
+\]
+We have $0<U_M\le M$. For $k=2$, $\ell=2/(1-r^n)>1$. For $k\ge3$ it lies between $1/2$ and $2$. The claims follow since $U_M=O_{r,k}(1)$, $V_M=\Theta_r(N)$ and \eqref{eq:peak} has smaller error than its main term here.
+\end{proof}
+
+\paragraph{Growing order.}
+At fixed $0<|r|<1$ the base satisfies $\log|D|=(n/5)\log|r|+O_r(k)$ by \cite[Corollary 5 and proof]{base}. Take $M=n$, so $N=n^2$. The logarithms of $|D_M|$ and $|\Delta\kappa_{2k}|$ both equal $(\sqrt N/5)\log|r|+O_r((\log N)^2)$. Moreover
+\[
+ \mathcal P\ge\frac{(2k)!\,|D_M|}{(N+1)N^{2k}} .
+\]
+Indeed $\Delta W$ has at most $N+1$ Fourier coefficients, each bounded by $\mathcal P$, and its derivative of order $2k$ at zero has modulus $(2k)!\,|D_M|$. Thus $\log\mathcal P=o(N)$. This avoids exponential decay in total length by increasing the length budget. The per-slot coefficient $|D_M|/N$ remains comparable to $|D|/n$, and Theorem~\ref{th:unif} still bounds the peak in terms of $k$.
+
+Even the total coefficient can grow if one allows a much larger budget. For instance $M=\lceil e^{n^2}\rceil$ gives $\log |D_M|/\log N\to1$ at every fixed $0<|r|<1$. This uses doubly exponential length in $k$ and offers no improvement in the coefficient per slot.
+
+\newpage
+\head{Integrated telegraph signals at fixed rates}\label{sec:ct}
+Let $s(t)=s_i$ on slot $i$ of duration $\tau>0$. Let $X_j(t)$ be independent stationary symmetric telegraph processes, with flip rates $\gamma_j>0$, for $1\le j\le l$ and $1\le l<\infty$. Fix nonzero real weights $c_j$. Define
+\[
+ \mathcal W_s(g)=\E\exp\left(ig\int_0^{n\tau}s(t)\sum_{j=1}^l c_jX_j(t)\,dt\right).
+\]
+This includes a single fluctuator. The joint Markov chain has $2^l$ states. The weighted observation need not itself be Markov.
+
+\begin{theorem}[Identifiability from a fixed weighted sum]\label{th:ct}
+For every fixed choice of the above parameters and equal-length words $s,t$,
+\[
+ \mathcal W_s(g)=\mathcal W_t(g)\ \text{for all real $g$ near zero}
+ \quad\Longleftrightarrow\quad F_s(r,z)=F_t(r,z)\ \text{in }\Z[r,z].
+\]
+If the discrete first difference is $z^k D(r)$, the integrated cumulants agree below $2k$, with
+\begin{equation}\label{eq:ctD}
+ \frac{\Delta\kappa^{\rm int}_{2k}}{(2k)!}
+  =\sum_{j=1}^l\left(\frac{c_j\sinh(\gamma_j\tau)}{\gamma_j}\right)^{2k}
+     D(e^{-2\gamma_j\tau}).
+\end{equation}
+Thus any pair with $D$ nonvanishing on $(0,1)$ has the same first unequal order for every such weighted sum. The full response classes, including their affine structure from \cite{base}, are unchanged.
+\end{theorem}
+
+\subsection{The forward map}
+Exact propagators for telegraph dephasing are established \cite{bergli,chen}, as is product factorization for independent sources \cite{ramon}. For one source of unit weight and rate $\gamma$, the constant and sign functions form a basis in which the generator is $\operatorname{diag}(0,-2\gamma)$ and multiplication by the state swaps coordinates. The tilted propagator in a slot of sign $\sigma$ is
+\[
+ \exp\left(\tau\begin{pmatrix}0&ig\sigma\\ig\sigma&-2\gamma\end{pmatrix}\right)
+ =\begin{pmatrix}a&\sigma b\\ \sigma b&d\end{pmatrix}
+ =e^{-\gamma\tau}\begin{pmatrix}C+\gamma S&ig\sigma S\\ig\sigma S&C-\gamma S\end{pmatrix},
+\]
+where $\delta^2=\gamma^2-g^2$, $C=\cosh(\tau\delta)$ and $S=\sinh(\tau\delta)/\delta$ by continuity. The upper left entry of the ordered product is the stationary expectation. Expanding its paths, each off-diagonal pair contributes $b^2$ and a run spanning $p$ edges contributes $d^{p-1}$ in its interior. Equivalently,
+\begin{equation}\label{eq:change}
+ \mathcal W_s(g)=a^nF_s(R,Z),\qquad R=d/a,\qquad Z=b^2/(ad).
+\end{equation}
+This identity is used near zero, where both denominators are nonzero.
+
+\newpage
+We have $a(0)=1$, $R=e^{-2\gamma\tau}+O(g^2)$ and $Z=-g^2(\sinh(\gamma\tau)/\gamma)^2+O(g^4)$. Equation~\eqref{eq:ctD} follows by applying \eqref{eq:change} with $g$ replaced by $c_jg$, taking logarithms and summing. A real polynomial without zeros on $(0,1)$ has constant sign there, so cancellation cannot occur in this case. Equality of $F$ implies equality of $\mathcal W$, which extends to all $g$ by analyticity.
+
+\subsection{The reverse implication}
+A one-dimensional parameter curve need not determine a bivariate polynomial. The key fact here is the independence of exponential functions of different square-root combinations. This is a special case of the functional transcendence theorem of Ax \cite{ax}. One can pass to a rational basis of the exponents modulo constants and clear denominators. Here an elementary argument suffices.
+
+\begin{lemma}\label{lem:ind}
+For a finite set $\Lambda$ of distinct positive numbers put $x_\lambda=\sqrt{\lambda^2-g^2}$, using positive branches at zero, and let $K=\mathbb C(g,(x_\lambda)_{\lambda\in\Lambda})$. For distinct real vectors $\alpha$ the functions
+\[
+ \exp\left(\tau\sum_{\lambda\in\Lambda}\alpha_\lambda x_\lambda\right)
+\]
+are linearly independent over $K$, as germs at zero.
+\end{lemma}
+\begin{proof}
+Write the exponents as $f_j$. In a shortest nontrivial relation divide by the first term and differentiate. The field is closed under differentiation. If any coefficient remains nonzero, multiplication by $e^{f_1}$ gives a shorter relation. Hence each remaining term $A_j e^{f_j-f_1}$ is constant, $A_j\in K^\times$, which forces $e^{f_j-f_1}\in K$.
+
+A loop about $+\lambda$ flips only $x_\lambda$. Thus near infinity one can choose signs independently in $x_\lambda=\pm ig+O(g^{-1})$. For any nonzero difference of frequency vectors some choice gives a nonzero coefficient of $g$ in $f_j-f_1$. On that branch its exponential has an essential singularity at infinity. Every element of $K$ is meromorphic there, a contradiction.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:ct}]
+By sign symmetry take $a_j=|c_j|$ and group the sources by $\lambda_j=\gamma_j/a_j$, with distinct values forming $\Lambda$. For each $\lambda$ let $P_{s,\lambda}(h)$ denote the upper left entry of the product over slots of
+\[
+ \cosh h\,I+\frac{\sinh h}{x_\lambda}
+       \begin{pmatrix}\lambda&ig\sigma\\ig\sigma&-\lambda\end{pmatrix}.
+\]
+This is a Laurent polynomial in $e^h$ over $K$ with $P_{s,\lambda}(0)=1$. Removing the common scalar $\exp(-n\tau\sum_j\gamma_j)$ from the joint response gives $\prod_j P_{s,\lambda_j}(\tau a_j x_{\lambda_j})$.
+
+\newpage
+Expand the products for $s,t$ and group identical frequency vectors before applying Lemma~\ref{lem:ind}. Their coefficients agree separately. We may therefore replace the $\tau x_\lambda$ by independent formal variables $u_\lambda$. This works for arbitrary positive $a_j$, including incommensurable ones.
+
+Set all variables except $u_\lambda$ to zero. The products of $P_{s,\lambda}(a_j u_\lambda)$ and $P_{t,\lambda}(a_j u_\lambda)$ in this group coincide. In their formal logarithms the coefficient of each positive degree $m$ is multiplied by $\sum_{\lambda_j=\lambda}a_j^m>0$. Hence $P_{s,\lambda}(h)=P_{t,\lambda}(h)$ in $K[[h]]$.
+
+Now $v=\tanh h/x_\lambda$ is an invertible local change of formal variable. By the same path expansion as in \eqref{eq:change}, after dividing by the common upper left slot entry to the power $n$ we have equality of the two $F$'s at
+\[
+ R=\frac{1-\lambda v}{1+\lambda v},\qquad
+ Z=-\frac{g^2v^2}{1-\lambda^2v^2}.
+\]
+These two quantities are algebraically independent over $\mathbb C$. Indeed $v$ and $g^2$ are independent and are recovered rationally as
+\[
+ v=\frac{1-R}{\lambda(1+R)},\qquad
+ g^2=-\frac{4\lambda^2RZ}{(1-R)^2}.
+\]
+Thus $F_s=F_t$ as polynomials.
+\end{proof}
+
+\subsection{A three-state counterexample}
+The conclusion need not extend to general finite-state chains. Use unit slots and refresh a state in $\{-1,0,1\}$ to an independent uniform value at Poisson rate $\lambda=\log 2$, starting in stationarity. Compare
+\[
+ s=\mathtt{++-++---+},\qquad t=\mathtt{++---+--+}.
+\]
+These have identical $F$ by \eqref{eq:run} or \cite[Example 10]{base}. Their reset-chain integrated fourth cumulants differ by $(26\lambda-21)/(24\lambda^3)\ne0$.
+
+To see this, the two-point function is $(2/3)e^{-\lambda|u-v|}$ and at ordered times $u_1<\cdots<u_4$ the fourth moment is
+\[
+ \frac49e^{-\lambda(u_2-u_1+u_4-u_3)}
+ +\frac29e^{-\lambda(u_4-u_1)} .
+\]
+Condition on whether there is a refresh between the middle times, with no refresh in either outer gap. All other cases have zero contribution by symmetry. The variance and the first term agree for the two words by the single-source result at rate $\lambda/2$. In the second term the integral over the middle times is $\frac12(\int_{u_1}^{u_4}s(v)\,dv)^2$.
+
+\newpage
+Put $H_{ij}=\sum_{i<h<j}s_h$, $q=e^{-\lambda}$, and $J_l=\int_0^1 u^l e^{-\lambda u}\,du$. For endpoints in slots $i<j$ with lengths $u,v$ inside those two slots, the squared integral is $(s_i u+H_{ij}+s_j v)^2$. The equal-slot terms cancel, as do the $u^2,v^2$ terms by equal autocorrelations and the $uv$ terms by $s_i^2=s_j^2=1$. With
+\[
+ A_s=\sum_{i<j}q^{j-i-1}(s_i+s_j)H_{ij},\qquad
+ B_s=\sum_{i<j}q^{j-i-1}s_i s_jH_{ij}^2 ,
+\]
+direct summation gives $\Delta A=-21/32$, $\Delta B=5/16$. Consequently
+\[
+ \Delta\kappa_4^{\rm int}=\frac83(2J_0J_1\Delta A+J_0^2\Delta B)
+ =\frac{26\lambda-21}{24\lambda^3}.
+\]
+
+\head{Refining the slots at fixed duration}\label{sec:fixed}
+For the base pairs of Section~\ref{sec:repeat} let $n=4\cdot6^{k-1}$ and set $r=e^{-\beta/n}$ for fixed $\beta>0$. This changes the correlation with $k$. In continuous time this is the natural sampling regime for one unit-weight source at rate $\gamma$ over a fixed duration $T$, with $\beta=2\gamma T$ and $\tau=T/n$.
+
+\begin{proposition}\label{prop:duration}
+For the normalized leading coefficients of the base pairs as $k\to\infty$,
+\begin{align*}
+ |D(e^{-\beta/n})|
+    &=\Theta_\beta\left((\beta^2/96)^k\,18^{-k^2}\right),\\
+ \frac{|\Delta\kappa^{\rm int}_{2k}|}{(2k)!}
+    &=\Theta_{\beta,T}\left((3\beta^2 T^2/128)^k\,648^{-k^2}\right).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Put $B_i=H_i+r^{6n_i}H_i^R$. Equation~\eqref{eq:data} yields
+\[
+ |D|=4^{k-1}|K_0|r^{(n-4)/5+k-1}|H_{k-2}^R|\prod_{i=0}^{k-3}|B_i|.
+\]
+For $C_i=S_{U_i}+r^{3n_i}S_{V_i}$ let $C_i^R=r^{4n_i-1}C_i(1/r)$. From the seed,
+\begin{align*}
+ K_0&=-2r(1-r)^2(1-r^4),\quad B_0=(1-r)^3(1+r)(1+r^2)(1-r^{24}),\\
+ C_0&=-(1-r)[1+r^2-r^{12}(1-r^2)],\\
+ C_0^R&=(1-r)[1-r^2+r^{12}(1+r^2)] .
+\end{align*}
+Hence $|K_0|\sim8\beta^3/n^3$, $B_0\sim96\beta^4/n^4$, and both $|C_0|,|C_0^R|$ equal $(2\beta/n)(1+O_\beta(1/n))$.
+
+\newpage
+Write $p(x)=1+x-x^2$, $q(x)=-1+x+x^2$ and $x_i=r^{n_i}$. At each step both $C_i$ and $C_i^R$ are multiplied by $p(x_i)+x_i^{18}q(x_i)$, as follows by concatenation and reversal \cite[Section 3.1]{base}. This multiplier is positive with value 2 at $x_i=1$. Its ratio to 2 has logarithm $O_\beta(n_i/n)$ uniformly in the steps, by smoothness on $[e^{-\beta},1]$. For $i\ge1$,
+\[
+ H_i=q(x_{i-1})^2 C_{i-1}C_{i-1}^R,\qquad
+ H_i^R=p(x_{i-1})^2 C_{i-1}C_{i-1}^R.
+\]
+The multiplier $q(x_{i-1})^2+x_i^6p(x_{i-1})^2$ in $B_i$ is positive with limit 2 as $n_i/n\to0$. Since $\sum_{j<i}n_j<n_i/5$, we obtain
+\[
+ |H_i^R|=\frac{4\beta^2}{n^2}4^{i-1}e^{O_\beta(n_i/n)},\qquad
+ |B_i|=\frac{8\beta^2}{n^2}4^{i-1}e^{O_\beta(n_i/n)}.
+\]
+The accumulated logarithmic error is bounded because $\sum_{i=0}^{k-2} n_i/n<1/5$. Multiplication gives
+$|D|=\Theta_\beta(96\beta^{2k+3}2^{k^2}n^{-2k-3})$. Substituting $n=(2/3)6^k$ proves the first estimate. Equation~\eqref{eq:ctD} supplies an extra factor $(T/n)^{2k}\exp(O_\beta(k/n^2))$ for the second.
+\end{proof}
+
+Both estimates are subexponential in the slot count and faster than any power of its reciprocal. For the raw cumulant difference one must restore $(2k)!$. Refining slots at fixed duration does not yield a large high-order signal.
+
+\head{Checks and limits of the results}
+The programs accompanying this paper check separate parts of the argument.
+
+\paragraph{Length.}
+The script \texttt{valuation.py} compares a recurrence in $1-z$ with the marked-start calculation. It enumerates autocorrelation matches up to length 18 and tests longer constructions. For the sixth-order pairs of lengths 54, 72 and 144 it finds $m=8,14,28$, respectively, and coefficient gcds of $L_m$ equal to $64,32,32$. These examples show why the proof permits $m>k$.
+
+\paragraph{Repetition.}
+The script \texttt{repetition\_checks.py} uses integer-scaled raw moments at $r=\pm1/2,\pm4/5$ for blocks through length 864. Table~\ref{tab:rep} illustrates the limiting peak scale for the shorter 54-slot pair of \cite[Proposition 6]{base}. Its coefficient is
+\[
+ D=64r^{11}(1-r^2)^3(r^4-r^2+1)(3r^4+5r^2+3).
+\]
+Here $r^{54}D^*=-r^{18}D$, so $\eta=-1$ gives a positive linear slope by \eqref{eq:repeat}.
+
+\newpage
+For a fixed block write $v=\lim V_M/M$ and $d_0=\lim D_M/M$ using Lemma~\ref{lem:rep}. The prediction in the table is $M|d_0|(2k/(eMv))^k$ with $k=3$. We evaluate at $\tan^2 g=2k/(Mv)$ using integer matrix powers and subtract before rounding. This tests the leading term at the predicted coupling without numerical optimization over $g$.
+
+\begin{table}[ht]
+\centering
+\caption{Alternating repetition of the 54-slot pair at $r=1/2$.}\label{tab:rep}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Copies $M$ & 4 & 16 & 64 & 256\\
+\midrule
+Observed contrast / prediction & 1.266348 & 1.060872 & 1.014887 & 1.003701\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Continuous time.}
+The script \texttt{joint\_paths.py} uses the full eight-state generator of three sources, with rates $(1,2,2)$ and weights $(1,-2,1)$, and a rational tail bound on a matrix exponential series. This includes equal ratios $\gamma_j/|c_j|$ and a zero square-root frequency. The script \texttt{continuous\_checks.py} computes the three-state exception by a separate exact moment recursion. It also illustrates Proposition~\ref{prop:duration} using high-precision arithmetic.
+
+\paragraph{What remains open.}
+The arithmetic bound excludes very short pairs. We have neither a polynomial-length construction in $k$ nor a superpolynomial lower bound. Repetition attains the sharp order in length for fixed $k$ along multiples of the base length. It does not determine the best possible dependence on increasing $k$. Continuous identifiability assumes an exact response on an interval of couplings. It supplies no stability guarantee from finite noisy measurements.
+
+\paragraph{Availability.}
+The \href{https://github.com/kanami-strinova/telegraph-response}{public repository} contains the source, checks and companion manuscript. AI tools assisted with derivations, literature searches, drafting and verification. This preprint has not undergone external peer review.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{ax} J. Ax. \href{https://doi.org/10.2307/1970774}{On Schanuel's conjectures}. \emph{Ann. of Math.} \textbf{93} (1971), 252--268.
+\bibitem{bergli} J. Bergli and L. Faoro. \href{https://doi.org/10.1103/PhysRevB.75.054515}{Exact solution for the dynamical decoupling of a qubit with telegraph noise}. \emph{Phys. Rev. B} \textbf{75} (2007), 054515.
+\bibitem{chen} K. Chen and R.-B. Liu. \href{https://doi.org/10.1103/PhysRevA.82.052324}{Dynamical decoupling for a qubit in telegraph-like noises}. \emph{Phys. Rev. A} \textbf{82} (2010), 052324.
+\bibitem{dh} D. Dolgopyat and Y. Hafouta. \href{https://arxiv.org/abs/2203.15907}{Generalized Edgeworth expansions for integer-valued additive functionals of uniformly elliptic Markov chains}. arXiv:2203.15907.
+\bibitem{base} kanami-strinova. \href{https://github.com/kanami-strinova/telegraph-response/blob/c6890e906be9f8f636a7291d2067de4df4380c9a/manuscript.pdf}{Cumulant separation and exact response classes for binary controls under telegraph noise}. Companion preprint (2026).
+\bibitem{ramon} G. Ramon. \href{https://doi.org/10.1103/PhysRevB.92.155422}{Non-Gaussian signatures and collective effects in charge noise affecting a dynamically-decoupled qubit}. \emph{Phys. Rev. B} \textbf{92} (2015), 155422.
+\end{thebibliography}}
+\end{document}
